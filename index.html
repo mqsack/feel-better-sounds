@@ -35,7 +35,7 @@ h1,h2,p{margin:0}
 #beats{margin-bottom:14px}#beats h2{font-size:18px;margin-bottom:6px}#bandpick,#strength{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#strength{margin-top:6px}
 #bandpick button{min-height:54px;font-size:17px;line-height:1.2;padding:4px}#bandpick small{display:block;font-size:13px}
 .music #stage{min-height:150px}.music #circle,.music #cue{zoom:.72}
-#mine{padding:16px 20px 0}#mine h2{font-size:18px;margin-bottom:8px}
+#mine{padding:0 20px 12px}#minenote{font-size:15px}.mix small{display:block;font-size:14px}.mix button:first-child{min-height:60px;font-size:19px;font-weight:600;line-height:1.25}.mix small{font-weight:400}#mine h2{font-size:18px;margin-bottom:8px}
 .mix{display:flex;gap:8px;margin-bottom:8px}.mix button:first-child{flex:1;text-align:left;padding:8px 16px}.mix button+button{padding:0 14px}
 #home footer{padding:12px 20px 24px}
 #home footer button{width:100%}
@@ -73,14 +73,15 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 .lock{display:flex;align-items:center;gap:12px;min-height:44px}.lock input{width:24px;height:24px;accent-color:#fff;flex:none}
 #more{padding:8px 20px 32px;max-width:640px;margin:auto}#more h2{font-size:18px;margin-top:12px}#more .row{padding:8px 0 0}
 #more .solid{width:100%;margin-top:14px}
-#save{display:flex;gap:8px;margin-top:16px}#save input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#save button{padding:0 20px}
+#fav{min-height:52px;margin-bottom:6px}#favform{margin-bottom:6px}
+#save,#favform{display:flex;gap:8px}#save{margin-top:16px}#save input,#favform input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#save button,#favform button{padding:0 20px}
 #pnote{font-size:15px;margin-top:10px;min-height:22px}
 </style></head><body>
 
 <main id="home">
 <h1>How do you want to feel?</h1>
+<section id="mine" hidden><h2>My favorites</h2><div id="mixes"></div><p id="minenote" role="status"></p></section>
 <div id="feelings"></div>
-<section id="mine" hidden><h2>My mixes</h2><div id="mixes"></div></section>
 <footer><button id="openpower">Power mode: set your own frequencies</button>
 <p>For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor first if you have epilepsy or a seizure history.</p><p><a href="locktest.html" style="color:inherit">Sound stops when you lock your phone? Run the lock test</a></p></footer>
 </main>
@@ -105,6 +106,8 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <button id="pick" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.3A4 4 0 1 0 11 18V8h8v6.3A4 4 0 1 0 21 18V3Z"/></svg><span id="picktext"></span></button>
 <section id="beats" hidden><h2>Add beats</h2><div id="bandpick" role="group" aria-label="Beats"></div><div id="strength" role="group" aria-label="Beat strength"></div></section>
 <div id="lengths" role="group" aria-label="Length"></div>
+<button id="fav">Save as favorite</button>
+<form id="favform" hidden><input id="favname" maxlength="40" autocomplete="off" aria-label="Name this favorite"><button>Save</button></form>
 <div id="go"><button class="solid" id="play">Play</button><button id="stop" hidden>Stop</button></div>
 <p id="note" role="status"></p>
 </main>
@@ -191,7 +194,7 @@ function buttons(){
   const busy=!!player.getAttribute('src');
   $('play').textContent=!busy?'Play':!ready?'Loading':player.paused?'Play':'Pause'; $('stop').hidden=!busy;
   $('lengths').hidden=busy||!!current?.mix; $('pick').hidden=!DANE.length||!!current?.mix||!!current?.dane;
-  const t=track(); $('beats').hidden=!t; $('session').classList.toggle('music',!!t); $('strength').hidden=band<0;
+  const t=track(); $('beats').hidden=!t; $('session').classList.toggle('music',!!t); $('strength').hidden=band<0; if(current?.mix)$('favform').hidden=true; $('fav').hidden=!!current?.mix||!$('favform').hidden;
   all('#bandpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===band)); all('#strength button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===strength));
   $('picktext').textContent=picked?picked.title:'Add music'; const small=document.createElement('small'); small.textContent=picked?'Tap to change the music':DANE.length+' tracks by Dane J'; $('picktext').append(small);
   $('about').hidden=!!t; $('now').hidden=!t;
@@ -274,7 +277,7 @@ function frame(){
 $('feelings').innerHTML=FEELINGS.map((f,i)=>`<button data-i="${i}" style="--c:${f.c}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMin slice" fill="#fff" fill-opacity=".14" aria-hidden="true">${f.art}</svg><span>${f.name}</span></button>`).join('');
 function show(id){for(const v of['home','session','power','dane','choose'])$(v).hidden=v!==id;scrollTo(0,0);if(id==='power')refresh()}
 function open(item){
-  if(current!==item){stop();picked=null;band=-1} current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
+  if(current!==item){stop();picked=null;band=-1} $('favform').hidden=true; current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
   options(); show('session');
 }
 const daneItem=t=>({name:t.title,c:'#2f3d1c',dane:t,from:'dane'});
@@ -300,6 +303,10 @@ function options(){
   if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t)minutes='voice';
   $('lengths').innerHTML=options.map(([m,l])=>`<button data-m="${m}">${l}</button>`).join(''); lengths(); buttons();
 }
+function setUp(item,s){
+  open(item); picked=DANE.find(t=>t.id===s.sound)||null; if(track()){band=s.band>=0&&BANDS[s.band]?s.band:-1;strength=STRENGTH[s.strength]?s.strength:1} options();
+  if(all('#lengths button').some(b=>b.dataset.m===String(s.minutes))){minutes=s.minutes;lengths()}
+}
 function lengths(){all('#lengths button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(minutes)))}
 $('feelings').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(FEELINGS[b.dataset.i]);else if(e.target.closest('#opendane'))show('dane')};
 $('pick').onclick=choose; $('back4').onclick=()=>show('session');
@@ -307,12 +314,12 @@ $('bandpick').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&band!==+b.d
 $('strength').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&strength!==+b.dataset.s){strength=+b.dataset.s;rebeat()}};
 $('back3').onclick=()=>show('home');
 // Dane's tracks: his own section, and a choice under the feeling each one suits.
-const daneReady=fetch('dane.json').then(r=>r.ok?r.json():[]).then(list=>{
-  DANE=list; if(!list.length)return;
+const daneReady=fetch('dane.json').then(r=>r.ok?r.json():[]).then(tracks=>{
+  DANE=tracks; if(!tracks.length)return;
   $('feelings').insertAdjacentHTML('beforeend','<button class="wide" id="opendane" style="--c:#2f3d1c"><svg viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" aria-hidden="true"><path d="M60 30Q80 2 100 30T140 30T180 30T220 30M60 30Q80 58 100 30T140 30T180 30T220 30M60 30Q80 16 100 30T140 30T180 30T220 30M60 30Q80 44 100 30T140 30T180 30T220 30"/></svg><span>Danesounds</span></button>');
   const groups=[...FEELINGS.map(f=>[f.id,f.name]),['tunings','528, 432 and other tunings']];
-  for(const [id,name] of groups)$('tracks').append(...trackList(name,list.filter(t=>t.for===id),t=>open(daneItem(t))));
-  buttons();
+  for(const [id,name] of groups)$('tracks').append(...trackList(name,tracks.filter(t=>t.for===id),t=>open(daneItem(t))));
+  buttons(); list();
 }).catch(()=>{});
 $('lengths').onclick=e=>{const b=e.target.closest('[data-m]');if(b){minutes=+b.dataset.m||b.dataset.m;lengths()}};
 $('play').onclick=()=>{
@@ -413,13 +420,33 @@ $('screenoff').onclick=()=>{const m={...state};open({name:'Your mix',about:descr
 
 // ---------- saved mixes ----------
 let mixes=load(MKEY,[]); mixes=Array.isArray(mixes)?mixes.filter(x=>typeof x?.name==='string'&&valid(x.mix)):[];
+// Favorites: any session with its music, beat, strength and length. Kept in this browser only.
+const FKEY='favs-v1'; let favs=load(FKEY,[]); favs=Array.isArray(favs)?favs.filter(f=>typeof f?.name==='string'&&(typeof f.dane==='string'||FEELINGS.some(x=>x.id===f.id))):[];
+const favText=()=>{const t=track(), beat=t&&band>=0?BANDS[band][0]:''; return [current.dane?'':current.name,t?.title,beat].filter(Boolean).join(', ')};
+function favDetails(f){
+  const t=DANE.find(t=>t.id===(f.dane||f.sound)), length=f.minutes==='loop'?'on repeat':f.minutes==='voice'?'guided':f.minutes==='once'?'':f.minutes+' min';
+  return [f.dane?'':FEELINGS.find(x=>x.id===f.id).name,t?.title,t&&BANDS[f.band]?`${BANDS[f.band][0]} ${BANDS[f.band][1]} Hz, ${(STRENGTH[f.strength]||STRENGTH[1])[0]}`:'',length].filter(Boolean).join(', ');
+}
+function playFav(f){
+  const want=f.dane||f.sound, t=DANE.find(t=>t.id===want);
+  if(want&&!t)return $('minenote').textContent=DANE.length?'That track is no longer in the app.':'Still loading. Tap it again in a moment.';
+  $('minenote').textContent=''; stop(); setUp(f.dane?{...daneItem(t),from:'home'}:FEELINGS.find(x=>x.id===f.id),f); begin();
+}
+$('fav').onclick=()=>{$('favform').hidden=false;$('favname').value=favText().slice(0,40);buttons();$('favname').focus();$('favname').select()};
+$('favform').onsubmit=e=>{e.preventDefault(); const name=$('favname').value.trim(); if(!name)return $('favname').focus();
+  const f={name,sound:picked?.id,band,strength,minutes}; if(current.dane)f.dane=current.dane.id;else f.id=current.id;
+  const old=favs.findIndex(x=>x.name===name); if(old<0)favs.unshift(f);else favs[old]=f;
+  const kept=store(FKEY,favs); navigator.storage?.persist?.().catch(()=>{}); $('favname').blur(); $('favform').hidden=true; list(); buttons();
+  $('note').textContent=kept?`Saved. "${name}" is at the top of the first screen.`:'Kept for now, but this browser will not remember it.'};
+function row(name,details,play,drop){
+  const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'),m=document.createElement('small'); row.className='mix';
+  a.textContent=name; m.textContent=details; a.append(m); a.onclick=play; d.textContent='Remove'; d.setAttribute('aria-label','Remove '+name);
+  d.onclick=()=>{if(d.textContent!=='Sure?'){d.textContent='Sure?';setTimeout(()=>d.textContent='Remove',3000);return}drop();list()}; row.append(a,d); return row;
+}
 function list(){
-  $('mine').hidden=!mixes.length; $('mixes').replaceChildren(...mixes.map((x,i)=>{
-    const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'); row.className='mix';
-    a.textContent=x.name; a.onclick=()=>open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix});
-    d.textContent='Remove'; d.setAttribute('aria-label','Remove '+x.name);
-    d.onclick=()=>{if(d.textContent!=='Sure?'){d.textContent='Sure?';setTimeout(()=>d.textContent='Remove',3000);return}mixes.splice(i,1);store(MKEY,mixes);list()};
-    row.append(a,d); return row}));
+  $('mine').hidden=!mixes.length&&!favs.length;
+  $('mixes').replaceChildren(...favs.map((f,i)=>row(f.name,favDetails(f),()=>playFav(f),()=>{favs.splice(i,1);store(FKEY,favs)})),
+    ...mixes.map((x,i)=>row(x.name,describe(x.mix).replace(/\. Plays.*/,''),()=>{open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix})},()=>{mixes.splice(i,1);store(MKEY,mixes)})));
 }
 $('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
   if(!name){$('pnote').textContent='Give the mix a name first.';$('mixname').focus();return}
@@ -442,8 +469,7 @@ async function restore(s){
   if(!s?.view)return; await daneReady; if($('home').hidden)return; // they already moved on
   if(s.view!=='session')return show(s.view);
   const t=s.dane&&DANE.find(t=>t.id===s.dane), item=s.mix||(t?daneItem(t):FEELINGS.find(f=>f.id===s.id)); if(!item)return;
-  open(item); picked=DANE.find(t=>t.id===s.sound)||null; if(track()){band=s.band??-1;strength=s.strength??1} options();
-  if(all('#lengths button').some(b=>b.dataset.m===String(s.minutes))){minutes=s.minutes;lengths()}
+  setUp(item,s);
   if(s.playing)begin(s.at); else if(s.at)$('note').textContent='The app was updated, so this starts again from the beginning.';
 }
 const hot=window.claude?.hot; hot?.snapshot?.(snapshot); if(hot?.ready)hot.ready(restore); else restore(hot?.data);

@@ -38,8 +38,9 @@ anything from the private repo except finished sounds.
   re-encode, trim or tag them: the joins will click. Regenerate them in the private repo.
 - `music.mp3` and `waves.mp3` are power mode backgrounds with loop points in the code. Leave them as is.
 - The left and right channels carry different tones. Never convert to mono.
-- Saved mixes are in the browser under `mixes-v1` and `mix-v1`. Changing the keys or their shape loses
-  people's mixes.
+- Favorites (`favs-v1`) and power mode mixes (`mixes-v1`, `mix-v1`) are in each person's browser. Changing
+  the keys or their shape loses them. A favorite refers to a track by its `id`, a beat by its place in
+  `BANDS` and a strength by its place in `STRENGTH`, so do not rename ids or reorder those lists.
 - `window.claude` code at the end of the script is for a copy hosted on claude.ai. It does nothing here.
 
 ## Dane J's tracks
