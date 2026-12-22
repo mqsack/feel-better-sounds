@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Feel better sounds</title>
+<meta name="description" content="Pick how you want to feel, choose a length and press play. Sounds for headphones, with music by Dane J.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#17110f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#17110f;--ink:#fff8f1;--dim:#e3d3c7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;background:#fff3;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+h1,h2,p{margin:0}
+.solid{background:var(--ink);color:var(--bg);font-weight:600;font-size:19px;min-height:60px;border-radius:30px;padding:0 28px}
+.quiet{background:none;padding:0 12px;margin-left:-12px}
+#home{min-height:100%;display:flex;flex-direction:column}
+#home h1{font-size:clamp(28px,8vw,40px);line-height:1.1;font-weight:600;padding:22px 20px 16px}
+#feelings{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,1fr)}
+#feelings button{position:relative;overflow:hidden;border-radius:0;text-align:left;padding:16px;display:flex;align-items:end;background:var(--c);font-size:21px;font-weight:600;line-height:1.15}
+#feelings svg{position:absolute;inset:0;width:100%;height:100%}
+#feelings span{position:relative}
+#dane{min-height:100%;background:#2f3d1c}
+#feelings .wide{grid-column:1/-1}
+#dane>*{max-width:640px;margin-inline:auto;padding-inline:20px}
+#dane h1{font-size:34px;line-height:1.1}#dane h2{font-size:18px;margin:20px 0 8px}#dane a{color:inherit}
+#tracks{padding-bottom:32px}#tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;padding:8px 16px;margin-bottom:6px}
+#tracks small{flex:none;font-size:15px}
+#pick{margin:0 auto 12px}#pick select{font:inherit;color:inherit;width:100%;min-height:52px;border:2px solid #fff6;border-radius:12px;background:var(--c);padding:0 12px;margin-top:4px}
+#mine{padding:16px 20px 0}#mine h2{font-size:18px;margin-bottom:8px}
+.mix{display:flex;gap:8px;margin-bottom:8px}.mix button:first-child{flex:1;text-align:left;padding:8px 16px}.mix button+button{padding:0 14px}
+#home footer{padding:12px 20px 24px}
+#home footer button{width:100%}
+#home footer p{font-size:14px;color:var(--dim);margin-top:12px}
+#session{min-height:100%;background:var(--c);display:flex;flex-direction:column;padding:12px 20px 28px}
+#session>*{width:100%;max-width:520px;margin-inline:auto}
+#session h1{font-size:34px;line-height:1.1;margin-top:8px}
+#about{margin-top:10px}
+#stage{flex:1;min-height:230px;display:grid;place-items:center}
+#circle{grid-area:1/1;width:200px;height:200px;border-radius:50%;background:#fff3;transform:scale(.62)}
+#cue{grid-area:1/1;position:relative;font-size:24px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+#lengths{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
+#lengths button{min-height:52px;line-height:1.15}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#go{display:flex;gap:10px}#play{flex:1}#stop{min-height:60px;border-radius:30px;padding:0 24px}
+#note{font-size:15px;min-height:23px;margin-top:12px;text-align:center}
+#power>header{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:0 20px}
+#power h1{font-size:17px;font-weight:500;color:var(--dim)}
+#beat{display:block;font-size:42px;font-weight:600;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+#live{min-width:104px;min-height:56px;padding:0 20px}
+#back2{margin:8px 0 0 8px}
+#wave{display:block;width:100%;height:72px;margin-top:8px}
+#say{text-align:center;font-size:14px;color:var(--dim);padding:0 20px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:12px 16px}
+.row button{padding:6px 2px;line-height:1.2;font-size:15px}.row small{display:block;font-size:13px}
+#sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sides section{padding:14px 16px 16px}#sl{background:#a8331f}#sr{background:#17616a}
+#sides h2{font-size:18px}
+.hz{display:flex;align-items:baseline;gap:6px}
+.hz input{width:100%;border:0;border-bottom:2px solid #fff6;border-radius:0;background:none;font-size:32px;font-weight:600;padding:2px 0;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
+label{display:block;margin-top:8px;font-size:15px}
+input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#fff}
+.lock{display:flex;align-items:center;gap:12px;min-height:44px}.lock input{width:24px;height:24px;accent-color:#fff;flex:none}
+#more{padding:8px 20px 32px;max-width:640px;margin:auto}#more h2{font-size:18px;margin-top:12px}#more .row{padding:8px 0 0}
+#more .solid{width:100%;margin-top:14px}
+#save{display:flex;gap:8px;margin-top:16px}#save input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#save button{padding:0 20px}
+#pnote{font-size:15px;margin-top:10px;min-height:22px}
+</style></head><body>
+
+<main id="home">
+<h1>How do you want to feel?</h1>
+<div id="feelings"></div>
+<section id="mine" hidden><h2>My mixes</h2><div id="mixes"></div></section>
+<footer><button id="openpower">Power mode: set your own frequencies</button>
+<p>For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor first if you have epilepsy or a seizure history.</p></footer>
+</main>
+
+<main id="dane" hidden>
+<div style="padding:12px 20px 0"><button class="quiet" id="back3">Back</button></div>
+<h1>Danesounds</h1><p style="margin-top:10px">Drones and ambient music by Dane J. More on <a href="https://soundcloud.com/danesounds">SoundCloud</a>.</p>
+<div id="tracks"></div>
+</main>
+
+<main id="session" hidden>
+<div><button class="quiet" id="back">Back</button></div>
+<h1 id="name"></h1><p id="about"></p>
+<div id="stage"><div id="circle"></div><div id="cue" aria-live="off"></div></div>
+<label id="pick" hidden>Sound<select id="sound"></select></label>
+<div id="lengths" role="group" aria-label="Length"></div>
+<div id="go"><button class="solid" id="play">Play</button><button id="stop" hidden>Stop</button></div>
+<p id="note" role="status"></p>
+</main>
+
+<main id="power" hidden>
+<button class="quiet" id="back2">Back</button>
+<header><h1>Beat <output id="beat"></output></h1><button class="solid" id="live">Play</button></header>
+<svg id="wave" role="img" aria-label="How the two tones swell and fade together over one second"></svg>
+<p id="say"></p>
+<nav class="row" id="bands" aria-label="Beat starting points"></nav>
+<div id="sides"></div>
+<div id="more">
+<label class="lock"><input type="checkbox" id="lock"> Keep the beat when I change one side</label>
+<h2>Background</h2><div class="row" id="beds" role="group" aria-label="Background"></div>
+<label for="bl">Background level <output id="blo"></output></label><input id="bl" type="range" min="0" max="100">
+<button class="solid" id="screenoff">Play with screen off</button>
+<form id="save"><input id="mixname" maxlength="40" autocomplete="off" placeholder="Name this mix" aria-label="Name this mix"><button>Save</button></form>
+<p id="pnote" role="status"></p>
+</div></main>
+
+<audio id="player" playsinline></audio>
+<script>
+{
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const FEELINGS=[
+{id:'calm',name:'Calm me down',c:'#17616a',about:'Breathe with the circle: in for 4, out for 6. Soft music and a 9.3 Hz beat sit underneath.',breathe:true,art:'<circle cx="75" cy="40" r="46"/><circle cx="75" cy="40" r="30"/><circle cx="75" cy="40" r="14"/>'},
+{id:'sleep',name:'Help me sleep',c:'#33305c',about:'Slow waves and quiet music, settling to a 3 Hz beat. The last two minutes fade to silence.',art:'<path d="M88 8a34 34 0 1 0 14 48A28 28 0 1 1 88 8Z"/>'},
+{id:'rest',name:'Deep rest',c:'#6b2d4c',about:'Yoga nidra. Lie down and follow the voice, or choose music only.',guided:true,art:'<path d="M0 62Q25 40 50 62T100 62V100H0ZM0 44Q25 22 50 44T100 44V60H0Z"/>'},
+{id:'focus',name:'Focus',c:'#8a4b0c',about:'Steady noise and a fast 40 Hz beat, with no voice or tune to follow.',art:'<path d="M62 8h8v64h-8zM76 20h8v40h-8zM48 20h8v40h-8zM90 32h8v16h-8zM34 32h8v16h-8z"/>'},
+{id:'ease',name:'Ease my body',c:'#a8331f',about:'Low tones you may feel as a gentle buzz, for tension and aches. Lie back and let everything go heavy.',art:'<path d="M0 10Q50 40 100 10V26Q50 56 0 26ZM0 42Q50 72 100 42V54Q50 84 0 54Z"/>'},
+{id:'mood',name:'Set the mood',c:'#8e1f3f',about:'Warm, slow music for the two of you, on headphones or not.',art:'<circle cx="60" cy="36" r="28"/><circle cx="86" cy="36" r="28"/>'}];
+const PERIOD=150, RATE=16000, SEG=60, SKEY='mix-v1', MKEY='mixes-v1';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), tidy=v=>Math.round(v*10)/10, gain=l=>(l/100)**2*.5;
+const clock=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+// ---------- getting audio ----------
+const got={};
+function fetchBytes(name,progress){
+  if(name.startsWith('dane-'))for(const k in got)if(k.startsWith('dane-')&&k!==name)delete got[k]; // these are big, so keep one
+  return got[name]??=(async()=>{
+    const r=await fetch('audio/'+name+'.mp3'); if(!r.ok)throw Error(name+' '+r.status);
+    if(!r.body)return new Uint8Array(await r.arrayBuffer());
+    const reader=r.body.getReader(), parts=[]; for(;;){const{done,value}=await reader.read();if(done)break;parts.push(value);progress?.(value.length)}
+    return new Uint8Array(await new Blob(parts).arrayBuffer());
+  })().catch(e=>{delete got[name];throw e});
+}
+// One real MP3 of the chosen length: start, the seamless loop as often as needed, end.
+async function sessionFile(id,minutes,progress){
+  const [a,b,c]=await Promise.all(['start','loop','end'].map(p=>fetchBytes(id+'-'+p,progress)));
+  return new Blob([a,...Array(minutes*60/PERIOD-3).fill(b),c],{type:'audio/mpeg'});
+}
+
+// ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
+const player=$('player'); let DANE=[],choices=[],current,url,job=0,ready=false,minutes=10;
+const silence=(()=>{const n=800,b=new DataView(new ArrayBuffer(44+n*2));header(b,8000,1,n);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+function header(v,rate,ch,n){
+  const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  s(0,'RIFF');v.setUint32(4,36+n*ch*2,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n*ch*2,true);
+}
+async function start(item,build,loop,at=0){
+  const mine=++job; stopLive(); ready=false; buttons();
+  if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: ignore the silent switch
+  player.loop=true; player.src=silence; player.play().catch(()=>{}); // must begin inside the tap
+  $('note').textContent='Getting the sound ready';
+  try{
+    let bytes=0; const blob=await build(n=>{bytes+=n;if(mine===job)$('note').textContent='Getting the sound ready, '+(bytes/1e6).toFixed(1)+' MB'});
+    if(mine!==job)return;
+    if(url)URL.revokeObjectURL(url); url=URL.createObjectURL(blob);
+    if(at)player.addEventListener('loadedmetadata',()=>{if(mine===job)player.currentTime=at},{once:true});
+    player.loop=loop; player.src=url; ready=true; await player.play();
+    $('note').textContent='';
+    if('mediaSession' in navigator&&window.MediaMetadata){
+      navigator.mediaSession.metadata=new MediaMetadata({title:item.name,artist:'Feel better sounds'});
+      navigator.mediaSession.setActionHandler('play',()=>player.play());navigator.mediaSession.setActionHandler('pause',()=>player.pause());
+    }
+  }catch(e){if(mine!==job)return; if(e.name==='NotAllowedError')$('note').textContent=at?'The app was updated. Tap Play to carry on from '+clock(at)+'.':'Ready. Tap Play.';
+    else{stop();$('note').textContent='That sound could not load. Check your connection and tap Play again.'}}
+  buttons();
+}
+function stop(){job++;ready=false;player.pause();player.removeAttribute('src');player.load();$('note').textContent='';buttons()}
+function buttons(){
+  const busy=!!player.getAttribute('src');
+  $('play').textContent=!busy?'Play':!ready?'Loading':player.paused?'Play':'Pause'; $('stop').hidden=!busy;
+  $('lengths').hidden=busy||!!current?.mix; $('pick').hidden=busy||!choices.length;
+}
+for(const e of['play','pause'])player.addEventListener(e,buttons);
+player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
+
+function frame(){
+  if(!$('session').hidden&&current){
+    const t=player.currentTime, on=ready&&!player.paused; let size=.8, text=current.mix?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?'Repeat':minutes+':00';
+    if(ready){
+      const left=player.loop?'':clock((player.duration||0)-t); text=left;
+      if(current.breathe){const c=t%10; size=.62+.38*(c<4?.5-.5*Math.cos(Math.PI*c/4):.5+.5*Math.cos(Math.PI*(c-4)/6)); if(on)text=(c<4?'Breathe in':'Breathe out')+'\n'+left}
+      else if(player.loop)text=on?'Playing':'Paused';
+    }
+    const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    $('circle').style.transform='scale('+(calm?.8:size)+')'; $('cue').style.whiteSpace='pre-line';
+    if($('cue').textContent!==text)$('cue').textContent=text;
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---------- simple screens ----------
+$('feelings').innerHTML=FEELINGS.map((f,i)=>`<button data-i="${i}" style="--c:${f.c}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMin slice" fill="#fff" fill-opacity=".14" aria-hidden="true">${f.art}</svg><span>${f.name}</span></button>`).join('');
+function show(id){for(const v of['home','session','power','dane'])$(v).hidden=v!==id;scrollTo(0,0);if(id==='power')refresh()}
+function open(item){
+  if(current!==item)stop(); current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
+  choices=item.dane||item.mix?[]:DANE.filter(t=>t.for===item.id);
+  $('sound').replaceChildren(new Option('App sound',''),...choices.map(t=>new Option(t.title+' (Dane J)',t.id)));
+  options(); show('session');
+}
+const daneItem=t=>({name:t.title,about:'By Dane J. Just his music, with no beats added.',c:'#2f3d1c',dane:t,from:'dane'});
+const track=()=>current?.dane||choices.find(t=>t.id===$('sound').value);
+function options(){
+  const item=current,t=track(),options=item.mix?[]:t?[['once','Once, '+Math.round(t.seconds/60)+' min'],['loop','Repeat']]:[...(item.guided?[['voice','Guided<br>22 min']]:[]),...[10,20,45].map(m=>[m,m+' min'])];
+  if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t)minutes='voice';
+  $('lengths').innerHTML=options.map(([m,l])=>`<button data-m="${m}">${l}</button>`).join(''); lengths(); buttons();
+}
+function lengths(){all('#lengths button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(minutes)))}
+$('feelings').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(FEELINGS[b.dataset.i]);else if(e.target.closest('#opendane'))show('dane')};
+$('sound').onchange=options; $('back3').onclick=()=>show('home');
+// Dane's tracks: his own section, and a choice under the feeling each one suits.
+const daneReady=fetch('dane.json').then(r=>r.ok?r.json():[]).then(list=>{
+  DANE=list; if(!list.length)return;
+  $('feelings').insertAdjacentHTML('beforeend','<button class="wide" id="opendane" style="--c:#2f3d1c"><svg viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" aria-hidden="true"><path d="M60 30Q80 2 100 30T140 30T180 30T220 30M60 30Q80 58 100 30T140 30T180 30T220 30M60 30Q80 16 100 30T140 30T180 30T220 30M60 30Q80 44 100 30T140 30T180 30T220 30"/></svg><span>Danesounds</span></button>');
+  const groups=[...FEELINGS.map(f=>[f.id,f.name]),['tunings','528, 432 and other tunings']];
+  for(const [id,name] of groups){
+    const mine=list.filter(t=>t.for===id); if(!mine.length)continue;
+    const h=document.createElement('h2'); h.textContent=name; $('tracks').append(h);
+    for(const t of mine){const b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');
+      n.textContent=t.title; m.textContent=Math.round(t.seconds/60)+' min'; b.append(n,m);
+      b.onclick=()=>open(daneItem(t)); $('tracks').append(b)}
+  }
+}).catch(()=>{});
+$('lengths').onclick=e=>{const b=e.target.closest('[data-m]');if(b){minutes=+b.dataset.m||b.dataset.m;lengths()}};
+$('play').onclick=()=>{
+  if(ready)return player.paused?player.play():player.pause();
+  if(!player.getAttribute('src'))begin();
+};
+function begin(at){
+  const item=current,t=track();
+  if(item.mix)start(item,()=>mixFile(item.mix),true,at);
+  else if(t)start({name:t.title},async p=>new Blob([await fetchBytes('dane-'+t.id,p)],{type:'audio/mpeg'}),minutes==='loop',at);
+  else if(minutes==='voice')start(item,async p=>new Blob([await fetchBytes('nidra',p)],{type:'audio/mpeg'}),false,at);
+  else start(item,p=>sessionFile(item.id,minutes,p),false,at);
+}
+$('stop').onclick=stop;
+$('back').onclick=()=>{stop();show(current?.from||'home')};
+$('openpower').onclick=()=>show('power'); $('back2').onclick=()=>{stopLive();show('home')};
+
+// ---------- power mode ----------
+const MIN=20,MAX=1500,BANDS=[['Delta',2.5,0,4],['Theta',6,4,8],['Alpha',10,8,13],['Beta',18,13,30],['Gamma',40,30,101]],BEDS=[['none','None'],['music','Music'],['waves','Waves']];
+const state={l:200,r:210,ll:50,rl:50,lock:false,bed:'none',bl:60};
+const valid=m=>m&&Object.keys(state).every(k=>typeof m[k]===typeof state[k]&&(typeof m[k]!=='number'||isFinite(m[k])))&&BEDS.some(b=>b[0]===m.bed);
+{const s=load(SKEY);if(valid(s))for(const k in state)state[k]=s[k]}
+$('bands').innerHTML=BANDS.map(([n,hz],i)=>`<button data-band="${i}">${n}<small>${hz} Hz</small></button>`).join('');
+$('beds').innerHTML=BEDS.map(([k,n])=>`<button data-bed="${k}">${n}</button>`).join('');
+$('sides').innerHTML=[['l','Left'],['r','Right']].map(([s,n])=>`<section id="s${s}"><h2>${n}</h2>
+<div class="hz"><input id="${s}" type="text" inputmode="decimal" autocomplete="off" aria-label="${n} frequency in hertz"><span>Hz</span></div>
+<div class="steps">${[-1,1,-.1,.1].map(d=>`<button data-side="${s}" data-step="${d}" aria-label="${n} ${d>0?'up':'down'} ${Math.abs(d)} hertz">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div>
+<input id="${s}s" type="range" min="60" max="600" step="0.5" aria-label="${n} frequency">
+<label for="${s}l">Level <output id="${s}o"></output></label><input id="${s}l" type="range" min="0" max="100"></section>`).join('');
+
+const buffers={};
+async function bedBuffer(c,name){ // two repeats in the file; loop from the middle of one to the middle of the next
+  const bytes=await fetchBytes(name); return buffers[name+c.sampleRate]??=await c.decodeAudioData(bytes.slice().buffer);
+}
+function graph(c,m,bed){
+  const join=c.createChannelMerger(2), master=c.createGain(), out={master};
+  for(const [i,s] of['l','r'].entries()){const osc=c.createOscillator(),g=c.createGain();osc.frequency.value=m[s];g.gain.value=gain(m[s+'l']);osc.connect(g).connect(join,0,i);osc.start();out[s]={osc,g}}
+  join.connect(master); out.bg=c.createGain(); out.bg.gain.value=(m.bl/100)**2*3; out.bg.connect(master); master.connect(c.destination);
+  if(bed)out.src=bedSource(c,bed,out.bg); return out;
+}
+function bedSource(c,buffer,to){const s=c.createBufferSource();s.buffer=buffer;s.loop=true;s.loopStart=SEG/2;s.loopEnd=SEG*1.5;s.connect(to);s.start(0,SEG/2);return s}
+// Ten minutes made of one exact minute, as a WAV the <audio> element repeats.
+async function mixFile(m){
+  const c=new OfflineAudioContext(2,SEG*RATE,RATE), bed=m.bed==='none'?null:await bedBuffer(c,m.bed);
+  graph(c,m,bed); const b=await c.startRendering(), L=b.getChannelData(0),R=b.getChannelData(1), pcm=new Int16Array(L.length*2);
+  for(let i=0;i<L.length;i++){pcm[2*i]=clamp(L[i],-1,1)*32767;pcm[2*i+1]=clamp(R[i],-1,1)*32767}
+  const h=new DataView(new ArrayBuffer(44)); header(h,RATE,2,L.length*10); return new Blob([h,...Array(10).fill(pcm)],{type:'audio/wav'});
+}
+let ctx,nodes,living=false,quiet,bedJob=0;
+async function toggleLive(){
+  if(living)return stopLive(); stop(); living=true; clearTimeout(quiet); $('live').textContent='Stop';
+  if(!ctx){if(navigator.audioSession)navigator.audioSession.type='playback'; ctx=new(window.AudioContext||window.webkitAudioContext)(); nodes=graph(ctx,state); nodes.master.gain.value=0}
+  try{await ctx.resume()}catch{return stopLive()}
+  if(living){nodes.master.gain.setTargetAtTime(1,ctx.currentTime,.25);liveBed()}
+}
+function stopLive(){if(!living)return;living=false;$('live').textContent='Play';nodes?.master.gain.setTargetAtTime(0,ctx.currentTime,.08);clearTimeout(quiet);quiet=setTimeout(()=>ctx.suspend(),500)}
+async function liveBed(){
+  if(!nodes||nodes.bed===state.bed)return; const mine=++bedJob,want=state.bed; let b=null;
+  try{if(want!=='none')b=await bedBuffer(ctx,want)}catch{if(mine===bedJob)$('pnote').textContent='That background could not load.';return}
+  if(mine!==bedJob)return; nodes.src?.stop(); nodes.src=b&&bedSource(ctx,b,nodes.bg); nodes.bed=want;
+}
+function draw(){
+  const w=$('wave').clientWidth,h=72; if(!w)return; const a=gain(state.ll),b=gain(state.rl),beat=Math.abs(state.r-state.l),n=Math.min(w*2,1600),top=[],low=[];
+  for(let i=0;i<=n;i++){const y=Math.sqrt(Math.max(0,a*a+b*b+2*a*b*Math.cos(2*Math.PI*beat*i/n)))/(a+b||1)*(h/2-3),x=(i/n*w).toFixed(1);top.push(x+' '+(h/2-y).toFixed(1));low.unshift(x+' '+(h/2+y).toFixed(1))}
+  $('wave').innerHTML=`<path d="M${top.join('L')}L${low.join('L')}Z" fill="#f2a48c"/>`;
+}
+function refresh(typing){
+  const beat=Math.abs(state.r-state.l); $('beat').textContent=beat.toFixed(1)+' Hz';
+  const band=BANDS.findIndex(([,,lo,hi])=>beat>0&&beat>=lo&&beat<hi);
+  all('[data-band]').forEach((e,i)=>e.setAttribute('aria-pressed',i===band)); all('[data-bed]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.bed===state.bed));
+  $('say').textContent=beat<.05?'Same tone on both sides, so no beat':beat>40?'Above about 40 Hz most people hear two tones, not a beat':'One second of the beat';
+  for(const s of['l','r']){
+    if(typing!==s)$(s).value=state[s].toFixed(1); $(s+'s').value=state[s]; $(s+'l').value=state[s+'l']; $(s+'o').textContent=state[s+'l']+'%';
+    if(nodes){nodes[s].osc.frequency.setTargetAtTime(state[s],ctx.currentTime,.03);nodes[s].g.gain.setTargetAtTime(gain(state[s+'l']),ctx.currentTime,.03)}
+  }
+  $('bl').value=state.bl; $('blo').textContent=state.bl+'%'; nodes?.bg.gain.setTargetAtTime((state.bl/100)**2*3,ctx.currentTime,.05);
+  $('lock').checked=state.lock; draw(); store(SKEY,state);
+}
+function setHz(s,v,typing){
+  const o=s==='l'?'r':'l'; let move=tidy(clamp(v,MIN,MAX))-state[s];
+  if(state.lock)move=clamp(state[o]+move,MIN,MAX)-state[o];
+  state[s]=tidy(state[s]+move); if(state.lock)state[o]=tidy(state[o]+move); refresh(typing);
+}
+$('live').onclick=toggleLive;
+$('bands').onclick=e=>{const b=e.target.closest('[data-band]');if(b){const hz=BANDS[b.dataset.band][1];state.l=Math.min(state.l,MAX-hz);state.r=tidy(state.l+hz);refresh()}};
+$('beds').onclick=e=>{const b=e.target.closest('[data-bed]');if(b){state.bed=b.dataset.bed;refresh();if(living)liveBed()}};
+$('sides').onclick=e=>{const b=e.target.closest('[data-step]');if(b)setHz(b.dataset.side,state[b.dataset.side]+ +b.dataset.step)};
+for(const s of['l','r']){
+  $(s).oninput=()=>{const v=parseFloat($(s).value.replace(',','.'));if(v>=MIN&&v<=MAX)setHz(s,v,s)};
+  $(s).onfocus=()=>$(s).select(); $(s).onblur=()=>refresh(); $(s).onkeydown=e=>{if(e.key==='Enter')$(s).blur()};
+  $(s+'s').oninput=()=>setHz(s,+$(s+'s').value); $(s+'l').oninput=()=>{state[s+'l']=+$(s+'l').value;refresh()};
+}
+$('bl').oninput=()=>{state.bl=+$('bl').value;refresh()}; $('lock').onchange=()=>{state.lock=$('lock').checked;refresh()};
+const describe=m=>`${m.l.toFixed(1)} Hz left, ${m.r.toFixed(1)} Hz right`+(m.bed==='none'?'':', with '+m.bed)+'. Plays until you stop it.';
+$('screenoff').onclick=()=>{const m={...state};open({name:'Your mix',about:describe(m),c:'#4a2f27',mix:m,from:'power'});$('play').click()};
+
+// ---------- saved mixes ----------
+let mixes=load(MKEY,[]); mixes=Array.isArray(mixes)?mixes.filter(x=>typeof x?.name==='string'&&valid(x.mix)):[];
+function list(){
+  $('mine').hidden=!mixes.length; $('mixes').replaceChildren(...mixes.map((x,i)=>{
+    const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'); row.className='mix';
+    a.textContent=x.name; a.onclick=()=>open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix});
+    d.textContent='Remove'; d.setAttribute('aria-label','Remove '+x.name);
+    d.onclick=()=>{if(d.textContent!=='Sure?'){d.textContent='Sure?';setTimeout(()=>d.textContent='Remove',3000);return}mixes.splice(i,1);store(MKEY,mixes);list()};
+    row.append(a,d); return row}));
+}
+$('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
+  if(!name){$('pnote').textContent='Give the mix a name first.';$('mixname').focus();return}
+  const old=mixes.findIndex(x=>x.name===name), item={name,mix:{...state}}; if(old<0)mixes.push(item);else mixes[old]=item;
+  $('pnote').textContent=store(MKEY,mixes)?`Saved. "${name}" is on the first screen.`:'Kept for now, but this browser will not remember it.'; $('mixname').value='';list()};
+
+const ro=new ResizeObserver(draw); ro.observe($('wave'));
+window.appTest={sessionFile,mixFile,player,state};
+list(); refresh(); frame();
+
+// ---------- a new version on claude.ai reloads the page: go back to the same place and moment ----------
+function snapshot(){
+  const view=['session','power','dane'].find(v=>!$(v).hidden); if(!view)return {};
+  const s={view}; if(view!=='session')return s;
+  if(current.mix)s.mix={name:current.name,about:current.about,c:current.c,mix:current.mix,from:current.from}; else if(current.dane)s.dane=current.dane.id; else s.id=current.id;
+  s.sound=$('sound').value; s.minutes=minutes;
+  if(player.getAttribute('src')){s.at=ready?player.currentTime:0; s.playing=!ready||!player.paused} return s;
+}
+async function restore(s){
+  if(!s?.view)return; await daneReady; if($('home').hidden)return; // they already moved on
+  if(s.view!=='session')return show(s.view);
+  const t=s.dane&&DANE.find(t=>t.id===s.dane), item=s.mix||(t?daneItem(t):FEELINGS.find(f=>f.id===s.id)); if(!item)return;
+  open(item); if(choices.some(t=>t.id===s.sound)){$('sound').value=s.sound;options()}
+  if(all('#lengths button').some(b=>b.dataset.m===String(s.minutes))){minutes=s.minutes;lengths()}
+  if(s.playing)begin(s.at); else if(s.at)$('note').textContent='The app was updated, so this starts again from the beginning.';
+}
+const hot=window.claude?.hot; hot?.snapshot?.(snapshot); if(hot?.ready)hot.ready(restore); else restore(hot?.data);
+}
+</script></body></html>
