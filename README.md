@@ -5,7 +5,7 @@
 Pick how you want to feel, choose a length and press play. Best on headphones. There is also a
 power mode for setting your own left and right frequencies, and a section of music by Dane J.
 
-App by Matthew Cusack. Music in Danesounds by [Dane J](https://soundcloud.com/danesounds), who
+App by Matthew Cusack. Music in Danesounds by Dane J, who
 keeps all rights to it.
 
 For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor

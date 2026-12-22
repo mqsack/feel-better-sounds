@@ -87,7 +87,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 
 <main id="dane" hidden>
 <div style="padding:12px 20px 0"><button class="quiet" id="back3">Back</button></div>
-<h1>Danesounds</h1><p style="margin-top:10px">Drones and ambient music by Dane J. More on <a href="https://soundcloud.com/danesounds">SoundCloud</a>.</p>
+<h1>Danesounds</h1><p style="margin-top:10px">Drones and ambient music by Dane J.</p>
 <div id="tracks" class="tracks"></div>
 </main>
 
@@ -125,7 +125,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <p id="pnote" role="status"></p>
 </div></main>
 
-<audio id="player" playsinline></audio><audio id="beater" playsinline loop></audio>
+<audio id="player" playsinline></audio>
 <script>
 {
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
@@ -160,7 +160,7 @@ async function sessionFile(id,minutes,progress){
 }
 
 // ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
-const player=$('player'); let DANE=[],picked=null,band=-1,strength=1,beatKey,beatUrl,current,url,job=0,ready=false,minutes=10;
+const player=$('player'); let DANE=[],picked=null,band=-1,strength=1,swap=0,current,url,job=0,ready=false,minutes=10;
 const silence=(()=>{const n=800,b=new DataView(new ArrayBuffer(44+n*2));header(b,8000,1,n);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
 function header(v,rate,ch,n){
   const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -171,7 +171,6 @@ async function start(item,build,loop,at=0){
   const mine=++job; stopLive(); ready=false; buttons();
   if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: ignore the silent switch
   player.loop=true; player.src=silence; player.play().catch(()=>{}); // must begin inside the tap
-  if(track()){beatKey='';beater.src=silence;beater.play().catch(()=>{})} // so beats may start later, or be added while it plays
   $('note').textContent='Getting the sound ready';
   try{
     let bytes=0; const blob=await build(n=>{bytes+=n;if(mine===job)$('note').textContent='Getting the sound ready, '+(bytes/1e6).toFixed(1)+' MB'});
@@ -198,31 +197,63 @@ function buttons(){
   $('about').hidden=!!t; $('now').hidden=!t;
   if(t){const [state,title,extra]=$('now').children; state.textContent=!busy?'Ready to play':!ready?'Loading':player.paused?'Paused':'Playing now'; title.textContent=current.dane?'By Dane J':t.title+' by Dane J'; extra.textContent=mixText(t)}
   lockScreen();
-  syncBeat();
 }
-// Beats over a Dane J track: a second <audio> element that follows the first. Its level is baked in,
-// because iPhones ignore volume set by a page. The tone is one of the track's own strongest notes.
 function mixText(t){return band>=0?`with ${BANDS[band][0]==='Alpha'?'an':'a'} ${BANDS[band][0]} ${BANDS[band][1]} Hz beat on top`:t.beats?'with its own beats, nothing added':'with no beats added'}
 function lockScreen(){
   if(!ready||!('mediaSession' in navigator)||!window.MediaMetadata)return; const t=track();
   navigator.mediaSession.metadata=new MediaMetadata({title:t?t.title:current.name,artist:t?'Dane J, '+mixText(t):'Feel better sounds'});
 }
-const STRENGTH=[['Soft',.035],['Medium',.07],['Strong',.14]], beater=$('beater');
-function beatFile(tone,beat,level){
-  const whole=hz=>Math.round(hz*SEG)/SEG, n=SEG*RATE, body=new Int16Array(n*2), l=2*Math.PI*whole(tone)/RATE, r=2*Math.PI*(whole(tone)+whole(beat))/RATE;
-  for(let i=0;i<n;i++){body[2*i]=Math.sin(l*i)*level*32767;body[2*i+1]=Math.sin(r*i)*level*32767}
-  const first=body.slice(), last=body.slice(), f=2*RATE;
-  for(let i=0;i<f;i++)for(let k=0;k<2;k++){first[2*i+k]*=i/f;last[2*(n-1-i)+k]*=i/f}
-  const h=new DataView(new ArrayBuffer(44)); header(h,RATE,2,n*10); return new Blob([h,first,...Array(8).fill(body),last],{type:'audio/wav'});
+const STRENGTH=[['Soft',.035],['Medium',.07],['Strong',.14]];
+// Where each MP3 frame starts, leaving out tags. Null if it is not plain MPEG-1 layer 3.
+function mp3Frames(b){
+  let i=0; const at=[]; let hz=0;
+  if(b[0]===73&&b[1]===68&&b[2]===51)i=10+(b[6]<<21|b[7]<<14|b[8]<<7|b[9]);
+  while(i+4<=b.length&&b[i]===255&&(b[i+1]&254)===250){
+    const rate=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320][b[i+2]>>4], f=[44100,48000,32000][b[i+2]>>2&3]; if(!rate||!f||hz&&f!==hz)return null;
+    const size=Math.floor(144000*rate/f)+(b[i+2]>>1&1); if(i+size>b.length)break; hz=f; at.push(i); i+=size;
+  }
+  if(at.length<100)return null;
+  if(/Xing|Info/.test(String.fromCharCode(...b.subarray(at[0],at[0]+64))))at.shift(); // an index, not sound
+  return {at:[...at,i],hz};
 }
-function syncBeat(){
-  const t=track(); if(!t||band<0||!ready||player.paused)return beater.pause();
-  const key=[t.id,band,strength].join();
-  if(key!==beatKey){beatKey=key;const old=beatUrl;beater.src=beatUrl=URL.createObjectURL(beatFile(t.tone||200,BANDS[band][1],STRENGTH[strength][1]));if(old)URL.revokeObjectURL(old)}
-  if(beater.paused)beater.play().catch(e=>{if(e.name==='NotAllowedError')$('note').textContent='Tap the beat again to start it.'});
+// A Dane J track with a beat mixed in, as ONE file. It must be one: iPhones stop a second sound, and all
+// Web Audio, when they lock. Decoded about a minute at a time, because a whole track would not fit in a
+// phone's memory. The tone is one of the track's own strong notes.
+async function trackFile(t,b,level,progress,alive=()=>true){
+  const bytes=await fetchBytes('dane-'+t.id,progress); if(b<0)return new Blob([bytes],{type:'audio/mpeg'});
+  const mp3=mp3Frames(bytes), rate=mp3?mp3.hz/2:24000, F=mp3?mp3.at.length-1:1, STEP=2500, PRE=12, POST=4, SIZE=576, MIXED=512;
+  const c=new OfflineAudioContext(2,1,rate), parts=[], w1=2*Math.PI*(t.tone||200)/rate, w2=w1+2*Math.PI*BANDS[b][1]/rate, fade=2*rate; let n=0, tail=null;
+  for(let k=0,e;k<F;k=e){
+    const a=Math.max(0,k-PRE), z=Math.min(F,(e=k+STEP>F-200?F:k+STEP)+POST); // no tiny last piece
+    const sound=await c.decodeAudioData(mp3?bytes.slice(mp3.at[a],mp3.at[z]).buffer:bytes.slice().buffer); if(!alive())return null;
+    const L=sound.getChannelData(0), R=sound.numberOfChannels>1?sound.getChannelData(1):L; let from=(k-a)*SIZE;
+    if(tail){ // line this piece up with the end of the last one, as browsers' decoders differ
+      let best=Infinity, shift=0; const wide=Math.min(1800,from);
+      for(let j=0;j<=2*wide;j++){const d=j%2?(j+1)/2:-j/2; let sum=0; for(let i=0;i<tail[0].length&&sum<best;i+=5)sum+=Math.abs((L[from+d+i]||0)-tail[0][i]); if(sum<best-1e-6){best=sum;shift=d}}
+      from+=shift;
+    }
+    const last=e===F, count=mp3&&!last?(e-k)*SIZE:L.length-from, pcm=new Int16Array(count*2), rest=mp3&&!last?0:n+count;
+    for(let i=0;i<count;i++,n++){
+      let l=L[from+i], q=R[from+i]; if(tail&&i<MIXED){const m=i/MIXED; l=l*m+tail[0][i]*(1-m); q=q*m+tail[1][i]*(1-m)}
+      const g=level*Math.min(1,n/fade,rest?(rest-1-n)/fade:1);
+      pcm[2*i]=clamp(l+g*Math.sin(w1*n),-1,1)*32767; pcm[2*i+1]=clamp(q+g*Math.sin(w2*n),-1,1)*32767;
+    }
+    tail=last?null:[L.slice(from+count,from+count+POST*SIZE),R.slice(from+count,from+count+POST*SIZE)];
+    parts.push(new Blob([pcm])); $('note').textContent='Blending the beat in, '+Math.round(100*e/F)+'%';
+  }
+  const h=new DataView(new ArrayBuffer(44)); header(h,rate,2,n); return new Blob([h,...parts],{type:'audio/wav'});
 }
-for(const e of['play','pause'])player.addEventListener(e,buttons);
-player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
+// Changing the beat while it plays: the old mix carries on until the new one is ready.
+async function rebeat(){
+  buttons(); const mine=++swap, on=job, t=track(), alive=()=>mine===swap&&on===job; if(!ready||!t)return;
+  try{
+    const blob=await trackFile(t,band,STRENGTH[strength][1],null,alive); if(!blob||!alive())return;
+    const paused=player.paused, old=url, at=player.currentTime; url=URL.createObjectURL(blob);
+    player.addEventListener('loadedmetadata',()=>{if(alive())player.currentTime=at},{once:true});
+    player.src=url; if(paused)player.load(); else await player.play(); URL.revokeObjectURL(old); if(alive())$('note').textContent='';
+  }catch(e){if(alive()&&e.name!=='AbortError')$('note').textContent='The beat could not be changed. Tap Stop, then Play.'}
+  buttons();
+}
 
 function frame(){
   if(!$('session').hidden&&current){
@@ -272,8 +303,8 @@ function options(){
 function lengths(){all('#lengths button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(minutes)))}
 $('feelings').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(FEELINGS[b.dataset.i]);else if(e.target.closest('#opendane'))show('dane')};
 $('pick').onclick=choose; $('back4').onclick=()=>show('session');
-$('bandpick').onclick=e=>{const b=e.target.closest('[data-b]');if(b){band=+b.dataset.b;beatKey='';buttons()}};
-$('strength').onclick=e=>{const b=e.target.closest('[data-s]');if(b){strength=+b.dataset.s;buttons()}};
+$('bandpick').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&band!==+b.dataset.b){band=+b.dataset.b;rebeat()}};
+$('strength').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&strength!==+b.dataset.s){strength=+b.dataset.s;rebeat()}};
 $('back3').onclick=()=>show('home');
 // Dane's tracks: his own section, and a choice under the feeling each one suits.
 const daneReady=fetch('dane.json').then(r=>r.ok?r.json():[]).then(list=>{
@@ -291,7 +322,7 @@ $('play').onclick=()=>{
 function begin(at){
   const item=current,t=track();
   if(item.mix)start(item,()=>mixFile(item.mix),true,at);
-  else if(t)start({name:t.title},async p=>new Blob([await fetchBytes('dane-'+t.id,p)],{type:'audio/mpeg'}),minutes==='loop',at);
+  else if(t)start({name:t.title},p=>trackFile(t,band,STRENGTH[strength][1],p),minutes==='loop',at);
   else if(minutes==='voice')start(item,async p=>new Blob([await fetchBytes('nidra',p)],{type:'audio/mpeg'}),false,at);
   else start(item,p=>sessionFile(item.id,minutes,p),false,at);
 }
@@ -396,7 +427,7 @@ $('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
   $('pnote').textContent=store(MKEY,mixes)?`Saved. "${name}" is on the first screen.`:'Kept for now, but this browser will not remember it.'; $('mixname').value='';list()};
 
 const ro=new ResizeObserver(draw); ro.observe($('wave'));
-window.appTest={sessionFile,mixFile,beatFile,player,beater,state};
+window.appTest={sessionFile,mixFile,trackFile,fetchBytes,player,state};
 list(); refresh(); frame();
 
 // ---------- a new version on claude.ai reloads the page: go back to the same place and moment ----------
