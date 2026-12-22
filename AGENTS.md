@@ -30,9 +30,11 @@ anything from the private repo except finished sounds.
 - One plain HTML file with inline CSS and JavaScript. No framework, build step or server. Keep it so.
 - Use relative paths (`audio/x.mp3`, not `/audio/x.mp3`): the site lives in a subfolder.
 - **Playback goes through one ordinary `<audio>` element on purpose.** Beats over Dane J's tracks are mixed
-  into a single file on the phone first (`trackFile`); a second element was tried and stopped on lock. That is what keeps it playing
+  into a single file on the phone first (`trackFile`); a second element was never shown to survive a lock. That is what keeps it playing
   when an iPhone locks. Web Audio stops on lock, so only live power mode uses it. Anything that
   touches playback needs a test on a real iPhone with the screen locked.
+- **Test in a normal Safari tab.** In a private tab on iOS, all sound stops on lock, even a plain MP3
+  (found 2026-12-22 with `locktest.html`).
 - Each feeling in `FEELINGS` has three files, joined on the phone as start + loop x n + end. They are
   48 kHz, 128 kbit/s constant MP3 with no tags, 384 bytes per 24 ms frame, 150 s per period. Do not
   re-encode, trim or tag them: the joins will click. Regenerate them in the private repo.
