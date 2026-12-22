@@ -221,11 +221,12 @@ function mp3Frames(b){
 }
 // A Dane J track with a beat mixed in, as ONE file. It must be one: iPhones stop a second sound, and all
 // Web Audio, when they lock. Decoded about a minute at a time, because a whole track would not fit in a
-// phone's memory. The tone is one of the track's own strong notes.
+// phone's memory. The beat is split evenly around one of the track's own notes, as the pitch people hear
+// is the middle of the two tones (Dane J's idea).
 async function trackFile(t,b,level,progress,alive=()=>true){
   const bytes=await fetchBytes('dane-'+t.id,progress); if(b<0)return new Blob([bytes],{type:'audio/mpeg'});
   const mp3=mp3Frames(bytes), rate=mp3?mp3.hz/2:24000, F=mp3?mp3.at.length-1:1, STEP=2500, PRE=12, POST=4, SIZE=576, MIXED=512;
-  const c=new OfflineAudioContext(2,1,rate), parts=[], w1=2*Math.PI*(t.tone||200)/rate, w2=w1+2*Math.PI*BANDS[b][1]/rate, fade=2*rate; let n=0, tail=null;
+  const c=new OfflineAudioContext(2,1,rate), parts=[], mid=t.tone||200, half=BANDS[b][1]/2, w1=2*Math.PI*(mid-half)/rate, w2=2*Math.PI*(mid+half)/rate, fade=2*rate; let n=0, tail=null;
   for(let k=0,e;k<F;k=e){
     const a=Math.max(0,k-PRE), z=Math.min(F,(e=k+STEP>F-200?F:k+STEP)+POST); // no tiny last piece
     const sound=await c.decodeAudioData(mp3?bytes.slice(mp3.at[a],mp3.at[z]).buffer:bytes.slice().buffer); if(!alive())return null;

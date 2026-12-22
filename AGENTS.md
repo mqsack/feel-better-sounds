@@ -54,8 +54,9 @@ One line in `dane.json` per track, with its file at `audio/dane-<id>.mp3`:
 - `for`: `calm`, `sleep`, `rest`, `focus`, `ease` or `mood` shows the track under that feeling and in
   Danesounds. `tunings` shows it in Danesounds only.
 - `file` is the original's name, used only by the private repo's script. `seconds` is the length.
-- `tone` is the pitch in Hz of any beat added on top. Use a strong note of the track itself, roughly 125 to
-  260 Hz, so it blends in. `"beats": true` marks a track that already has beats, so none are preselected.
+- `tone` is the middle pitch in Hz of any beat added on top. The beat is split evenly around it, so 264 with
+  Gamma 40 Hz plays 244 left and 284 right. Use a strong note of the track itself, roughly 125 to 265 Hz.
+  Tracks tuned to 528 Hz use 264, an octave below. `"beats": true` marks a track that already has beats, so none are preselected.
 - To level a track to match the rest (about -21 LUFS), use `binaural/dane.py` in the private repo.
 - Keep files under 100 MB, GitHub's limit, and the whole site under 1 GB. Replaced audio stays in the
   git history for good, so do not commit drafts.

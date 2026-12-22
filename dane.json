@@ -13,14 +13,14 @@
 {"id": "microtonal-wtp", "title": "Microtonal WTP Drone", "file": "Surge Synthesizer Microtonal WTP Drone 010821", "for": "focus", "seconds": 768, "tone": 198.0},
 {"id": "bass-shimmer", "title": "Bass Drone Shimmer", "file": "Bass Drone Shimmer 3 9 21 63", "for": "ease", "seconds": 671, "tone": 148.7},
 {"id": "phi-build", "title": "Phi Harmonic Build", "file": "Phi Harmonic Build (1.618)", "for": "ease", "seconds": 600, "tone": 160.7, "beats": true},
-{"id": "analog-528", "title": "Modulated Analog Energy", "file": "Modulated Analog Energy - MG-1 528 Drone", "for": "ease", "seconds": 896, "tone": 130.1},
+{"id": "analog-528", "title": "Modulated Analog Energy", "file": "Modulated Analog Energy - MG-1 528 Drone", "for": "ease", "seconds": 896, "tone": 264},
 {"id": "tropics", "title": "The Tropics", "file": "The Tropics", "for": "mood", "seconds": 744, "tone": 146.1},
 {"id": "yaman", "title": "Vocoder Yaman Loops", "file": "Vocoder Yaman Loops 041718", "for": "mood", "seconds": 433, "tone": 131.9},
 {"id": "electric-sitar", "title": "Electric Sitar Pad", "file": "Plus Ego Stereo Pad Electric Sitar - 060820", "for": "mood", "seconds": 502, "tone": 153.5},
 {"id": "solfeggio", "title": "Solfeggio Sine Waves", "file": "Solfeggio Sine Waves - Reduced Number Form", "for": "tunings", "seconds": 589, "tone": 198.0},
-{"id": "tetractys-528", "title": "Tetractys Risset 528", "file": "Tetractys Risset 528", "for": "tunings", "seconds": 480, "tone": 205.6},
-{"id": "percolator-528", "title": "Percolator 528 Hz", "file": "Percolator 528hz", "for": "tunings", "seconds": 453, "tone": 131.6},
-{"id": "lofi-528", "title": "528 Hz Lofi Drone", "file": "528hz Lofi Drone 012121", "for": "tunings", "seconds": 627, "tone": 131.2},
+{"id": "tetractys-528", "title": "Tetractys Risset 528", "file": "Tetractys Risset 528", "for": "tunings", "seconds": 480, "tone": 264},
+{"id": "percolator-528", "title": "Percolator 528 Hz", "file": "Percolator 528hz", "for": "tunings", "seconds": 453, "tone": 264},
+{"id": "lofi-528", "title": "528 Hz Lofi Drone", "file": "528hz Lofi Drone 012121", "for": "tunings", "seconds": 627, "tone": 264},
 {"id": "fibonacci-396", "title": "Fibonacci Drone in G 396 Hz", "file": "Fibonacci Drone in G396hz", "for": "tunings", "seconds": 581, "tone": 197.2},
 {"id": "schumann-216", "title": "Schumann Resonance 216 Hz", "file": "Schumann Resonance 216hz -   Symmetric Build", "for": "tunings", "seconds": 485, "tone": 216.0, "beats": true}
 ]
