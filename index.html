@@ -258,6 +258,9 @@ async function rebeat(){
   buttons();
 }
 
+for(const e of['play','pause'])player.addEventListener(e,buttons); // also when paused from the lock screen or headphones
+player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
+
 function frame(){
   if(!$('session').hidden&&current){
     const t=player.currentTime, on=ready&&!player.paused; let size=.8, text=current.mix?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?'Repeat':minutes+':00';
