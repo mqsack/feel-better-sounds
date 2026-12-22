@@ -279,7 +279,7 @@ function frame(){
 
 // ---------- simple screens ----------
 $('feelings').innerHTML=FEELINGS.map((f,i)=>`<button data-i="${i}" style="--c:${f.c}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMin slice" fill="#fff" fill-opacity=".14" aria-hidden="true">${f.art}</svg><span>${f.name}</span></button>`).join('');
-function show(id){for(const v of['home','session','power','dane','choose'])$(v).hidden=v!==id;scrollTo(0,0);if(id==='power')refresh()}
+function show(id){for(const v of all('body>main'))v.hidden=v.id!==id;scrollTo(0,0);if(id==='power')refresh()}
 function open(item){
   if(current!==item){stop();picked=null;band=-1} $('favform').hidden=true; current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
   options(); show('session');
@@ -458,6 +458,7 @@ $('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
   $('pnote').textContent=store(MKEY,mixes)?`Saved. "${name}" is on the first screen.`:'Kept for now, but this browser will not remember it.'; $('mixname').value='';list()};
 
 const ro=new ResizeObserver(draw); ro.observe($('wave'));
+window.app={$,open,show,daneReady}; // for sections added below, such as Thick Calves
 window.appTest={sessionFile,mixFile,trackFile,fetchBytes,player,state};
 list(); refresh(); frame();
 
@@ -478,4 +479,65 @@ async function restore(s){
 }
 const hot=window.claude?.hot; hot?.snapshot?.(snapshot); if(hot?.ready)hot.ready(restore); else restore(hot?.data);
 }
-</script></body></html>
+</script>
+<!-- THICK CALVES, a joke section. Everything for it is between these two marks: delete the lot to remove it. -->
+<style>
+#calves{min-height:100%;background:#1d4a66}#calves>*{max-width:640px;margin-inline:auto;padding-inline:20px}
+#calves h1{font-size:34px;line-height:1.1}#calves h2{font-size:18px;margin:20px 0 8px}#calves p{margin-top:10px}
+#calves>svg{display:block;width:100%;height:auto;max-height:52vh;margin-top:12px}
+#feelings #opencalves{min-height:210px;font-size:26px}#feelings #opencalves svg{left:auto;right:0;width:64%}
+#feelings #opencalves span{max-width:40%}
+</style>
+<main id="calves" hidden>
+<div style="padding:12px 20px 0"><button class="quiet" id="back5">Back</button></div>
+<h1>Thick Calves</h1><p>Frequencies for the severely overcalved, by Dane J. Results may vary by calf.</p>
+<svg viewBox="0 -4 200 178" role="img" aria-label="Cartoon legs from behind, with two giant calves and an anchor tattoo on each">
+<defs>
+<g id="calfleg" stroke="#2a1512" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#eeb083" d="M-15 0C-14 16-11 26-12 36C-32 40-48 58-47 82C-46 108-13 116-9 146H9C13 116 46 108 47 82C48 58 32 40 12 36C11 26 14 16 15 0Z"/>
+<path fill="none" stroke="#c97f55" d="M-7 37Q0 42 7 37M-37 98C-26 113-7 112 0 101C7 112 26 113 37 98M-38 66Q-34 56-26 51"/>
+<path fill="#fff" d="M-11 130Q0 134 11 130L12 150H-12Z"/><path fill="none" stroke="#d23b2e" d="M-9 137Q0 140 9 137"/>
+<path fill="#d23b2e" d="M-15 162C-17 150-12 145 0 145C12 145 17 150 15 162Z"/><path fill="#fff" d="M-18 161H18V169H-18Z"/>
+<g fill="none" stroke="#1c3f6e" stroke-width="4"><circle cy="58" r="4.5"/><path d="M0 63V94M-9 69H9M-18 80C-16 90-8 95 0 95C8 95 16 90 18 80M-23 85L-18 79L-12 84M12 84L18 79L23 85"/></g>
+</g>
+<g id="calfpic"><use href="#calfleg" x="50"/><use href="#calfleg" x="150"/>
+<path fill="#f2c230" stroke="#2a1512" stroke-width="3" stroke-linejoin="round" d="M32-20H168L176 22H110L100 8L90 22H24Z"/></g>
+</defs><use href="#calfpic"/></svg>
+<div id="calflist" class="tracks"></div>
+</main>
+<script>
+{
+const {$,open,show,daneReady}=window.app;
+const CALVES=[['Delta: Deep Recovery & Growth',[
+[100,101.5,'Overnight Soleus Restoration','Encourages deep cellular repair specifically in the lower gastrocnemius while sleeping.'],
+[110,112,'Nocturnal Cramp Suppression','Prevents mid-sleep "charley horse" misfires in overdeveloped lower-leg tissue.'],
+[128,130.5,'Tendon Elasticity Reset','Relaxes the Achilles tendon after a long day of carrying around bowling-ball-sized calves.'],
+[140,143,'Structural Load Decompression','Triggers rest-mode blood pooling relief for legs that legally qualify as load-bearing pillars.'],
+[160,163.8,'Lactic Acid Purge','Signals the lymphatic system to clear metabolic waste from high-density calf fibers.']]],
+['Theta: Flexibility & Circulation',[
+[174,178.5,'Solfeggio Calf Soothing','Grounding frequency tuned to ease tension across the medial and lateral heads of the calf.'],
+[180,185,'Venous Return Optimization','Gently encourages upward blood flow so the "second heart" doesn\'t work overtime.'],
+[196,201.5,'Micro-Tear Meditation','Ideal for visualizing your calves becoming only 15% more vascular.'],
+[210,216,'Ankle Mobility Unlock','Synchronizes deep fascia release right where the calf meets the ankle bone.'],
+[220,227,'Subconscious Stretch Reflex','Promotes passive lengthening for people who can no longer wear skinny jeans.']]],
+['Alpha: Symmetry & Endurance',[
+[240,248,'Left-to-Right Symmetry Alignment','Specifically calibrated to nudge the smaller leg into keeping up with the dominant calf.'],
+[256,265,'Stair-Climbing Flow State','Induces calm rhythmic breathing during prolonged uphill walks or flights of stairs.'],
+[264,274,'Classic 10 Hz Vascularity','The standard alpha bridge. Promotes relaxed arterial flow to dense lower-leg musculature.'],
+[285,296,'Tissue Density Harmony','Helps balance stubbornly muscular lower legs with the rest of your body\'s proportions.'],
+[300,312,'Tip-Toe Equilibrium','Enhances neuromuscular poise when casually reaching for the top shelf.']]]];
+for(const [group,sounds] of CALVES){
+  const h=document.createElement('h2'); h.textContent=group; $('calflist').append(h);
+  for(const [l,r,name,joke] of sounds){
+    const b=document.createElement('button'), n=document.createElement('span'), m=document.createElement('small'); n.textContent=name; m.textContent=+(r-l).toFixed(1)+' Hz'; b.append(n,m);
+    b.onclick=()=>open({name,about:`${joke} ${l} Hz left, ${r} Hz right.`,c:'#1d4a66',from:'calves',mix:{l,r,ll:50,rl:50,lock:false,bed:'music',bl:60}}); $('calflist').append(b);
+  }
+}
+$('back5').onclick=()=>show('home');
+daneReady.then(()=>{ // after Danesounds
+  $('feelings').insertAdjacentHTML('beforeend','<button class="wide" id="opencalves" style="--c:#1d4a66"><svg viewBox="0 -4 200 178" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#calfpic"/></svg><span>Thick Calves</span></button>');
+  $('opencalves').onclick=()=>show('calves');
+});
+}
+</script>
+<!-- end of THICK CALVES --></body></html>

@@ -45,6 +45,11 @@ anything from the private repo except finished sounds.
   `BANDS` and a strength by its place in `STRENGTH`, so do not rename ids or reorder those lists.
 - `window.claude` code at the end of the script is for a copy hosted on claude.ai. It does nothing here.
 
+## Thick Calves
+
+A joke section by Dane J, meant to be temporary. All of it sits between the two `THICK CALVES` marks near the
+end of `index.html`; delete that block, and this note, to remove it.
+
 ## Dane J's tracks
 
 One line in `dane.json` per track, with its file at `audio/dane-<id>.mp3`:
