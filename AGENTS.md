@@ -29,7 +29,8 @@ anything from the private repo except finished sounds.
 
 - One plain HTML file with inline CSS and JavaScript. No framework, build step or server. Keep it so.
 - Use relative paths (`audio/x.mp3`, not `/audio/x.mp3`): the site lives in a subfolder.
-- **Playback goes through one ordinary `<audio>` element on purpose.** That is what keeps it playing
+- **Playback goes through ordinary `<audio>` elements on purpose**: `player`, plus `beater` for beats over
+  Dane J's tracks, which follows it. That is what keeps it playing
   when an iPhone locks. Web Audio stops on lock, so only live power mode uses it. Anything that
   touches playback needs a test on a real iPhone with the screen locked.
 - Each feeling in `FEELINGS` has three files, joined on the phone as start + loop x n + end. They are
@@ -45,11 +46,13 @@ anything from the private repo except finished sounds.
 
 One line in `dane.json` per track, with its file at `audio/dane-<id>.mp3`:
 
-    {"id": "orbital-calm", "title": "Orbital Calm", "file": "Orbital Calm", "for": "calm", "seconds": 1001}
+    {"id": "orbital-calm", "title": "Orbital Calm", "file": "Orbital Calm", "for": "calm", "seconds": 1001, "tone": 164.1}
 
 - `for`: `calm`, `sleep`, `rest`, `focus`, `ease` or `mood` shows the track under that feeling and in
   Danesounds. `tunings` shows it in Danesounds only.
 - `file` is the original's name, used only by the private repo's script. `seconds` is the length.
+- `tone` is the pitch in Hz of any beat added on top. Use a strong note of the track itself, roughly 125 to
+  260 Hz, so it blends in. `"beats": true` marks a track that already has beats, so none are preselected.
 - To level a track to match the rest (about -21 LUFS), use `binaural/dane.py` in the private repo.
 - Keep files under 100 MB, GitHub's limit, and the whole site under 1 GB. Replaced audio stays in the
   git history for good, so do not commit drafts.

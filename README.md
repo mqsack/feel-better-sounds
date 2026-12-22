@@ -23,7 +23,7 @@ Anything pushed to `main` is live a few minutes later.
 
 To add a track, put `audio/dane-NAME.mp3` in place and add a line to `dane.json` with `NAME` as its
 `id`. `for` is one of `calm`, `sleep`, `rest`, `focus`, `ease`, `mood` or `tunings`, and `seconds`
-is its length. Aim for about -21 LUFS so it matches the rest.
+is its length. `tone` is the pitch for added beats: use one of the track's own notes. Aim for about -21 LUFS so it matches the rest.
 
 The `-start`, `-loop` and `-end` files are cut to join without a gap, so don't re-encode them.
 

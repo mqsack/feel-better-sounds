@@ -24,13 +24,17 @@ h1,h2,p{margin:0}
 #feelings button{position:relative;overflow:hidden;border-radius:0;text-align:left;padding:16px;display:flex;align-items:end;background:var(--c);font-size:21px;font-weight:600;line-height:1.15}
 #feelings svg{position:absolute;inset:0;width:100%;height:100%}
 #feelings span{position:relative}
-#dane{min-height:100%;background:#2f3d1c}
+#dane{min-height:100%;background:#2f3d1c}#choose{min-height:100%;background:var(--c)}
 #feelings .wide{grid-column:1/-1}
-#dane>*{max-width:640px;margin-inline:auto;padding-inline:20px}
-#dane h1{font-size:34px;line-height:1.1}#dane h2{font-size:18px;margin:20px 0 8px}#dane a{color:inherit}
-#tracks{padding-bottom:32px}#tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;padding:8px 16px;margin-bottom:6px}
-#tracks small{flex:none;font-size:15px}
-#pick{margin:0 auto 12px}#pick select{font:inherit;color:inherit;width:100%;min-height:52px;border:2px solid #fff6;border-radius:12px;background:var(--c);padding:0 12px;margin-top:4px}
+#dane>*,#choose>*{max-width:640px;margin-inline:auto;padding-inline:20px}
+#dane h1,#choose h1{font-size:34px;line-height:1.1}#dane h2,#choose h2{font-size:18px;margin:20px 0 8px}#dane a{color:inherit}
+.tracks{padding-bottom:32px}.tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:8px 16px;margin-bottom:6px;font-size:18px}
+.tracks small{flex:none;font-size:15px}
+#pick{display:flex;align-items:center;gap:16px;min-height:76px;text-align:left;padding:10px 18px;margin-bottom:14px;border:2px solid var(--ink);border-radius:16px;font-size:22px;font-weight:600;line-height:1.2}
+#pick svg{flex:none;width:34px;height:34px}#pick small{display:block;font-size:15px;font-weight:400}
+#beats{margin-bottom:14px}#beats h2{font-size:18px;margin-bottom:6px}#bandpick,#strength{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#strength{margin-top:6px}
+#bandpick button{min-height:54px;font-size:17px;line-height:1.2;padding:4px}#bandpick small{display:block;font-size:13px}
+.music #stage{min-height:150px}.music #circle,.music #cue{zoom:.72}
 #mine{padding:16px 20px 0}#mine h2{font-size:18px;margin-bottom:8px}
 .mix{display:flex;gap:8px;margin-bottom:8px}.mix button:first-child{flex:1;text-align:left;padding:8px 16px}.mix button+button{padding:0 14px}
 #home footer{padding:12px 20px 24px}
@@ -40,13 +44,14 @@ h1,h2,p{margin:0}
 #session>*{width:100%;max-width:520px;margin-inline:auto}
 #session h1{font-size:34px;line-height:1.1;margin-top:8px}
 #about{margin-top:10px}
+#now{margin-top:10px;padding-left:0}#now small,#now span{display:block;font-size:17px}#now strong{display:block;font-size:23px;line-height:1.2;margin:2px 0}
 #stage{flex:1;min-height:230px;display:grid;place-items:center}
 #circle{grid-area:1/1;width:200px;height:200px;border-radius:50%;background:#fff3;transform:scale(.62)}
 #cue{grid-area:1/1;position:relative;font-size:24px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
 #lengths{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
 #lengths button{min-height:52px;line-height:1.15}
 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#go{display:flex;gap:10px}#play{flex:1}#stop{min-height:60px;border-radius:30px;padding:0 24px}
+#go{display:flex;gap:10px;position:sticky;bottom:0;padding:8px 0;background:var(--c);box-shadow:0 0 0 2px var(--c)}#play{flex:1}#stop{min-height:60px;border-radius:30px;padding:0 24px}
 #note{font-size:15px;min-height:23px;margin-top:12px;text-align:center}
 #power>header{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:0 20px}
 #power h1{font-size:17px;font-weight:500;color:var(--dim)}
@@ -83,14 +88,22 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <main id="dane" hidden>
 <div style="padding:12px 20px 0"><button class="quiet" id="back3">Back</button></div>
 <h1>Danesounds</h1><p style="margin-top:10px">Drones and ambient music by Dane J. More on <a href="https://soundcloud.com/danesounds">SoundCloud</a>.</p>
-<div id="tracks"></div>
+<div id="tracks" class="tracks"></div>
+</main>
+
+<main id="choose" hidden>
+<div style="padding:12px 20px 0"><button class="quiet" id="back4">Back</button></div>
+<h1>Add music</h1><p id="choosenote" style="margin:10px auto 16px"></p>
+<div id="choices" class="tracks"></div>
 </main>
 
 <main id="session" hidden>
 <div><button class="quiet" id="back">Back</button></div>
 <h1 id="name"></h1><p id="about"></p>
+<div id="now" hidden><small></small><strong></strong><span></span></div>
 <div id="stage"><div id="circle"></div><div id="cue" aria-live="off"></div></div>
-<label id="pick" hidden>Sound<select id="sound"></select></label>
+<button id="pick" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.3A4 4 0 1 0 11 18V8h8v6.3A4 4 0 1 0 21 18V3Z"/></svg><span id="picktext"></span></button>
+<section id="beats" hidden><h2>Add beats</h2><div id="bandpick" role="group" aria-label="Beats"></div><div id="strength" role="group" aria-label="Beat strength"></div></section>
 <div id="lengths" role="group" aria-label="Length"></div>
 <div id="go"><button class="solid" id="play">Play</button><button id="stop" hidden>Stop</button></div>
 <p id="note" role="status"></p>
@@ -112,17 +125,17 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <p id="pnote" role="status"></p>
 </div></main>
 
-<audio id="player" playsinline></audio>
+<audio id="player" playsinline></audio><audio id="beater" playsinline loop></audio>
 <script>
 {
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
 const FEELINGS=[
-{id:'calm',name:'Calm me down',c:'#17616a',about:'Breathe with the circle: in for 4, out for 6. Soft music and a 9.3 Hz beat sit underneath.',breathe:true,art:'<circle cx="75" cy="40" r="46"/><circle cx="75" cy="40" r="30"/><circle cx="75" cy="40" r="14"/>'},
-{id:'sleep',name:'Help me sleep',c:'#33305c',about:'Slow waves and quiet music, settling to a 3 Hz beat. The last two minutes fade to silence.',art:'<path d="M88 8a34 34 0 1 0 14 48A28 28 0 1 1 88 8Z"/>'},
-{id:'rest',name:'Deep rest',c:'#6b2d4c',about:'Yoga nidra. Lie down and follow the voice, or choose music only.',guided:true,art:'<path d="M0 62Q25 40 50 62T100 62V100H0ZM0 44Q25 22 50 44T100 44V60H0Z"/>'},
-{id:'focus',name:'Focus',c:'#8a4b0c',about:'Steady noise and a fast 40 Hz beat, with no voice or tune to follow.',art:'<path d="M62 8h8v64h-8zM76 20h8v40h-8zM48 20h8v40h-8zM90 32h8v16h-8zM34 32h8v16h-8z"/>'},
-{id:'ease',name:'Ease my body',c:'#a8331f',about:'Low tones you may feel as a gentle buzz, for tension and aches. Lie back and let everything go heavy.',art:'<path d="M0 10Q50 40 100 10V26Q50 56 0 26ZM0 42Q50 72 100 42V54Q50 84 0 54Z"/>'},
-{id:'mood',name:'Set the mood',c:'#8e1f3f',about:'Warm, slow music for the two of you, on headphones or not.',art:'<circle cx="60" cy="36" r="28"/><circle cx="86" cy="36" r="28"/>'}];
+{id:'calm',band:'Alpha',name:'Calm me down',c:'#17616a',about:'Breathe with the circle: in for 4, out for 6. Soft music and a 9.3 Hz beat sit underneath.',breathe:true,art:'<circle cx="75" cy="40" r="46"/><circle cx="75" cy="40" r="30"/><circle cx="75" cy="40" r="14"/>'},
+{id:'sleep',band:'Delta',name:'Help me sleep',c:'#33305c',about:'Slow waves and quiet music, settling to a 3 Hz beat. The last two minutes fade to silence.',art:'<path d="M88 8a34 34 0 1 0 14 48A28 28 0 1 1 88 8Z"/>'},
+{id:'rest',band:'Theta',name:'Deep rest',c:'#6b2d4c',about:'Yoga nidra. Lie down and follow the voice, or choose music only.',guided:true,art:'<path d="M0 62Q25 40 50 62T100 62V100H0ZM0 44Q25 22 50 44T100 44V60H0Z"/>'},
+{id:'focus',band:'Gamma',name:'Focus',c:'#8a4b0c',about:'Steady noise and a fast 40 Hz beat, with no voice or tune to follow.',art:'<path d="M62 8h8v64h-8zM76 20h8v40h-8zM48 20h8v40h-8zM90 32h8v16h-8zM34 32h8v16h-8z"/>'},
+{id:'ease',band:'Alpha',name:'Ease my body',c:'#a8331f',about:'Low tones you may feel as a gentle buzz, for tension and aches. Lie back and let everything go heavy.',art:'<path d="M0 10Q50 40 100 10V26Q50 56 0 26ZM0 42Q50 72 100 42V54Q50 84 0 54Z"/>'},
+{id:'mood',band:'Theta',name:'Set the mood',c:'#8e1f3f',about:'Warm, slow music for the two of you, on headphones or not.',art:'<circle cx="60" cy="36" r="28"/><circle cx="86" cy="36" r="28"/>'}];
 const PERIOD=150, RATE=16000, SEG=60, SKEY='mix-v1', MKEY='mixes-v1';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
@@ -147,7 +160,7 @@ async function sessionFile(id,minutes,progress){
 }
 
 // ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
-const player=$('player'); let DANE=[],choices=[],current,url,job=0,ready=false,minutes=10;
+const player=$('player'); let DANE=[],picked=null,band=-1,strength=1,beatKey,beatUrl,current,url,job=0,ready=false,minutes=10;
 const silence=(()=>{const n=800,b=new DataView(new ArrayBuffer(44+n*2));header(b,8000,1,n);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
 function header(v,rate,ch,n){
   const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -158,6 +171,7 @@ async function start(item,build,loop,at=0){
   const mine=++job; stopLive(); ready=false; buttons();
   if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: ignore the silent switch
   player.loop=true; player.src=silence; player.play().catch(()=>{}); // must begin inside the tap
+  if(track()){beatKey='';beater.src=silence;beater.play().catch(()=>{})} // so beats may start later, or be added while it plays
   $('note').textContent='Getting the sound ready';
   try{
     let bytes=0; const blob=await build(n=>{bytes+=n;if(mine===job)$('note').textContent='Getting the sound ready, '+(bytes/1e6).toFixed(1)+' MB'});
@@ -167,7 +181,6 @@ async function start(item,build,loop,at=0){
     player.loop=loop; player.src=url; ready=true; await player.play();
     $('note').textContent='';
     if('mediaSession' in navigator&&window.MediaMetadata){
-      navigator.mediaSession.metadata=new MediaMetadata({title:item.name,artist:'Feel better sounds'});
       navigator.mediaSession.setActionHandler('play',()=>player.play());navigator.mediaSession.setActionHandler('pause',()=>player.pause());
     }
   }catch(e){if(mine!==job)return; if(e.name==='NotAllowedError')$('note').textContent=at?'The app was updated. Tap Play to carry on from '+clock(at)+'.':'Ready. Tap Play.';
@@ -178,7 +191,35 @@ function stop(){job++;ready=false;player.pause();player.removeAttribute('src');p
 function buttons(){
   const busy=!!player.getAttribute('src');
   $('play').textContent=!busy?'Play':!ready?'Loading':player.paused?'Play':'Pause'; $('stop').hidden=!busy;
-  $('lengths').hidden=busy||!!current?.mix; $('pick').hidden=busy||!choices.length;
+  $('lengths').hidden=busy||!!current?.mix; $('pick').hidden=!DANE.length||!!current?.mix||!!current?.dane;
+  const t=track(); $('beats').hidden=!t; $('session').classList.toggle('music',!!t); $('strength').hidden=band<0;
+  all('#bandpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===band)); all('#strength button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===strength));
+  $('picktext').textContent=picked?picked.title:'Add music'; const small=document.createElement('small'); small.textContent=picked?'Tap to change the music':DANE.length+' tracks by Dane J'; $('picktext').append(small);
+  $('about').hidden=!!t; $('now').hidden=!t;
+  if(t){const [state,title,extra]=$('now').children; state.textContent=!busy?'Ready to play':!ready?'Loading':player.paused?'Paused':'Playing now'; title.textContent=current.dane?'By Dane J':t.title+' by Dane J'; extra.textContent=mixText(t)}
+  lockScreen();
+  syncBeat();
+}
+// Beats over a Dane J track: a second <audio> element that follows the first. Its level is baked in,
+// because iPhones ignore volume set by a page. The tone is one of the track's own strongest notes.
+function mixText(t){return band>=0?`with ${BANDS[band][0]==='Alpha'?'an':'a'} ${BANDS[band][0]} ${BANDS[band][1]} Hz beat on top`:t.beats?'with its own beats, nothing added':'with no beats added'}
+function lockScreen(){
+  if(!ready||!('mediaSession' in navigator)||!window.MediaMetadata)return; const t=track();
+  navigator.mediaSession.metadata=new MediaMetadata({title:t?t.title:current.name,artist:t?'Dane J, '+mixText(t):'Feel better sounds'});
+}
+const STRENGTH=[['Soft',.035],['Medium',.07],['Strong',.14]], beater=$('beater');
+function beatFile(tone,beat,level){
+  const whole=hz=>Math.round(hz*SEG)/SEG, n=SEG*RATE, body=new Int16Array(n*2), l=2*Math.PI*whole(tone)/RATE, r=2*Math.PI*(whole(tone)+whole(beat))/RATE;
+  for(let i=0;i<n;i++){body[2*i]=Math.sin(l*i)*level*32767;body[2*i+1]=Math.sin(r*i)*level*32767}
+  const first=body.slice(), last=body.slice(), f=2*RATE;
+  for(let i=0;i<f;i++)for(let k=0;k<2;k++){first[2*i+k]*=i/f;last[2*(n-1-i)+k]*=i/f}
+  const h=new DataView(new ArrayBuffer(44)); header(h,RATE,2,n*10); return new Blob([h,first,...Array(8).fill(body),last],{type:'audio/wav'});
+}
+function syncBeat(){
+  const t=track(); if(!t||band<0||!ready||player.paused)return beater.pause();
+  const key=[t.id,band,strength].join();
+  if(key!==beatKey){beatKey=key;const old=beatUrl;beater.src=beatUrl=URL.createObjectURL(beatFile(t.tone||200,BANDS[band][1],STRENGTH[strength][1]));if(old)URL.revokeObjectURL(old)}
+  if(beater.paused)beater.play().catch(e=>{if(e.name==='NotAllowedError')$('note').textContent='Tap the beat again to start it.'});
 }
 for(const e of['play','pause'])player.addEventListener(e,buttons);
 player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
@@ -200,15 +241,29 @@ function frame(){
 
 // ---------- simple screens ----------
 $('feelings').innerHTML=FEELINGS.map((f,i)=>`<button data-i="${i}" style="--c:${f.c}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMin slice" fill="#fff" fill-opacity=".14" aria-hidden="true">${f.art}</svg><span>${f.name}</span></button>`).join('');
-function show(id){for(const v of['home','session','power','dane'])$(v).hidden=v!==id;scrollTo(0,0);if(id==='power')refresh()}
+function show(id){for(const v of['home','session','power','dane','choose'])$(v).hidden=v!==id;scrollTo(0,0);if(id==='power')refresh()}
 function open(item){
-  if(current!==item)stop(); current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
-  choices=item.dane||item.mix?[]:DANE.filter(t=>t.for===item.id);
-  $('sound').replaceChildren(new Option('App sound',''),...choices.map(t=>new Option(t.title+' (Dane J)',t.id)));
+  if(current!==item){stop();picked=null;band=-1} current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
   options(); show('session');
 }
-const daneItem=t=>({name:t.title,about:'By Dane J. Just his music, with no beats added.',c:'#2f3d1c',dane:t,from:'dane'});
-const track=()=>current?.dane||choices.find(t=>t.id===$('sound').value);
+const daneItem=t=>({name:t.title,c:'#2f3d1c',dane:t,from:'dane'});
+const track=()=>current?.dane||picked;
+// "Add music" on a feeling: the feeling's kind of beat goes over the chosen track.
+function choose(){
+  const own=document.createElement('button'), mine=t=>t.for===current.id; own.textContent='No added music'; own.onclick=()=>add(null);
+  $('choose').style.setProperty('--c',current.c);
+  $('choosenote').textContent='By Dane J, with a beat on top. You can change the beat next.'+(current.guided?' This plays instead of the guided voice.':'');
+  $('choices').replaceChildren(...(picked?[own]:[]),...trackList('Good for this',DANE.filter(mine),add),...trackList('Everything else',DANE.filter(t=>!mine(t)),add)); show('choose');
+}
+function add(t){
+  const playing=!!player.getAttribute('src'); stop(); picked=t; band=t&&!t.beats?BANDS.findIndex(b=>b[0]===current.band):-1;
+  options(); show('session'); if(playing)begin();
+}
+function trackList(name,tracks,pick){
+  if(!tracks.length)return []; const h=document.createElement('h2'); h.textContent=name;
+  return [h,...tracks.map(t=>{const b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');
+    n.textContent=t.title; m.textContent=Math.round(t.seconds/60)+' min'; b.append(n,m); b.onclick=()=>pick(t); return b})];
+}
 function options(){
   const item=current,t=track(),options=item.mix?[]:t?[['once','Once, '+Math.round(t.seconds/60)+' min'],['loop','Repeat']]:[...(item.guided?[['voice','Guided<br>22 min']]:[]),...[10,20,45].map(m=>[m,m+' min'])];
   if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t)minutes='voice';
@@ -216,19 +271,17 @@ function options(){
 }
 function lengths(){all('#lengths button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(minutes)))}
 $('feelings').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(FEELINGS[b.dataset.i]);else if(e.target.closest('#opendane'))show('dane')};
-$('sound').onchange=options; $('back3').onclick=()=>show('home');
+$('pick').onclick=choose; $('back4').onclick=()=>show('session');
+$('bandpick').onclick=e=>{const b=e.target.closest('[data-b]');if(b){band=+b.dataset.b;beatKey='';buttons()}};
+$('strength').onclick=e=>{const b=e.target.closest('[data-s]');if(b){strength=+b.dataset.s;buttons()}};
+$('back3').onclick=()=>show('home');
 // Dane's tracks: his own section, and a choice under the feeling each one suits.
 const daneReady=fetch('dane.json').then(r=>r.ok?r.json():[]).then(list=>{
   DANE=list; if(!list.length)return;
   $('feelings').insertAdjacentHTML('beforeend','<button class="wide" id="opendane" style="--c:#2f3d1c"><svg viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" aria-hidden="true"><path d="M60 30Q80 2 100 30T140 30T180 30T220 30M60 30Q80 58 100 30T140 30T180 30T220 30M60 30Q80 16 100 30T140 30T180 30T220 30M60 30Q80 44 100 30T140 30T180 30T220 30"/></svg><span>Danesounds</span></button>');
   const groups=[...FEELINGS.map(f=>[f.id,f.name]),['tunings','528, 432 and other tunings']];
-  for(const [id,name] of groups){
-    const mine=list.filter(t=>t.for===id); if(!mine.length)continue;
-    const h=document.createElement('h2'); h.textContent=name; $('tracks').append(h);
-    for(const t of mine){const b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');
-      n.textContent=t.title; m.textContent=Math.round(t.seconds/60)+' min'; b.append(n,m);
-      b.onclick=()=>open(daneItem(t)); $('tracks').append(b)}
-  }
+  for(const [id,name] of groups)$('tracks').append(...trackList(name,list.filter(t=>t.for===id),t=>open(daneItem(t))));
+  buttons();
 }).catch(()=>{});
 $('lengths').onclick=e=>{const b=e.target.closest('[data-m]');if(b){minutes=+b.dataset.m||b.dataset.m;lengths()}};
 $('play').onclick=()=>{
@@ -248,6 +301,8 @@ $('openpower').onclick=()=>show('power'); $('back2').onclick=()=>{stopLive();sho
 
 // ---------- power mode ----------
 const MIN=20,MAX=1500,BANDS=[['Delta',2.5,0,4],['Theta',6,4,8],['Alpha',10,8,13],['Beta',18,13,30],['Gamma',40,30,101]],BEDS=[['none','None'],['music','Music'],['waves','Waves']];
+$('bandpick').innerHTML='<button data-b="-1">None<small>just music</small></button>'+BANDS.map(([n,hz],i)=>`<button data-b="${i}">${n}<small>${['sleep','deep rest','calm','alert','focus'][i]}, ${hz} Hz</small></button>`).join('');
+$('strength').innerHTML=STRENGTH.map(([n],i)=>`<button data-s="${i}">${n}</button>`).join('');
 const state={l:200,r:210,ll:50,rl:50,lock:false,bed:'none',bl:60};
 const valid=m=>m&&Object.keys(state).every(k=>typeof m[k]===typeof state[k]&&(typeof m[k]!=='number'||isFinite(m[k])))&&BEDS.some(b=>b[0]===m.bed);
 {const s=load(SKEY);if(valid(s))for(const k in state)state[k]=s[k]}
@@ -341,7 +396,7 @@ $('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
   $('pnote').textContent=store(MKEY,mixes)?`Saved. "${name}" is on the first screen.`:'Kept for now, but this browser will not remember it.'; $('mixname').value='';list()};
 
 const ro=new ResizeObserver(draw); ro.observe($('wave'));
-window.appTest={sessionFile,mixFile,player,state};
+window.appTest={sessionFile,mixFile,beatFile,player,beater,state};
 list(); refresh(); frame();
 
 // ---------- a new version on claude.ai reloads the page: go back to the same place and moment ----------
@@ -349,14 +404,14 @@ function snapshot(){
   const view=['session','power','dane'].find(v=>!$(v).hidden); if(!view)return {};
   const s={view}; if(view!=='session')return s;
   if(current.mix)s.mix={name:current.name,about:current.about,c:current.c,mix:current.mix,from:current.from}; else if(current.dane)s.dane=current.dane.id; else s.id=current.id;
-  s.sound=$('sound').value; s.minutes=minutes;
+  s.sound=picked?.id; s.band=band; s.strength=strength; s.minutes=minutes;
   if(player.getAttribute('src')){s.at=ready?player.currentTime:0; s.playing=!ready||!player.paused} return s;
 }
 async function restore(s){
   if(!s?.view)return; await daneReady; if($('home').hidden)return; // they already moved on
   if(s.view!=='session')return show(s.view);
   const t=s.dane&&DANE.find(t=>t.id===s.dane), item=s.mix||(t?daneItem(t):FEELINGS.find(f=>f.id===s.id)); if(!item)return;
-  open(item); if(choices.some(t=>t.id===s.sound)){$('sound').value=s.sound;options()}
+  open(item); picked=DANE.find(t=>t.id===s.sound)||null; if(track()){band=s.band??-1;strength=s.strength??1} options();
   if(all('#lengths button').some(b=>b.dataset.m===String(s.minutes))){minutes=s.minutes;lengths()}
   if(s.playing)begin(s.at); else if(s.at)$('note').textContent='The app was updated, so this starts again from the beginning.';
 }
