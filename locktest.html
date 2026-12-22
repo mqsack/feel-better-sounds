@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lock test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+body{margin:0 auto;max-width:560px;padding:20px 20px 40px;background:#17110f;color:#fff8f1;font:18px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+h1{font-size:32px;line-height:1.1;margin:12px 0}p{margin:10px 0}a{color:inherit;display:inline-block;padding:10px 0}
+button{width:100%;min-height:68px;margin-top:10px;border:0;border-radius:14px;background:#fff3;color:inherit;font:inherit;font-weight:600;text-align:left;padding:10px 18px}
+button.on{background:#17616a}button small{display:block;font-weight:400}
+#where,#log{background:#fff1;border-radius:12px;padding:12px 16px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<a href="./">Back to the app</a>
+<h1>Lock test</h1>
+<p>For each test: tap it, wait until you hear sound, lock the phone for 15 seconds, then unlock. The result shows here.</p>
+<button data-t="0">Test 1<small>Not run yet</small></button>
+<button data-t="1">Test 2<small>Not run yet</small></button>
+<button data-t="2">Test 3<small>Not run yet</small></button>
+<p>When all three have a result, send a screenshot of this page.</p>
+<div id="where"></div><p></p><div id="log"></div>
+<audio id="p" playsinline loop></audio>
+<script>
+{
+// 1: an ordinary link to a file. 2: how the app plays a session. 3: how the app plays a blended track.
+const FILE='audio/dane-primes-432.mp3', NAMES=['plain file','app session','blended'], p=document.getElementById('p'), buttons=[...document.querySelectorAll('[data-t]')];
+let test=-1, armed=false, away=null, job=0; const lines=[];
+const say=t=>{lines.push(new Date().toTimeString().slice(0,8)+' '+t);document.getElementById('log').textContent=lines.slice(-14).join('\n')};
+const result=(i,t)=>buttons[i].querySelector('small').textContent=t;
+const icon=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+document.getElementById('where').textContent='Opened from: '+(icon?'Home Screen icon':'a browser')+'\n'+navigator.userAgent;
+function wav(rate,n,fill){
+  const h=new DataView(new ArrayBuffer(44)), s=(o,t)=>[...t].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0))), pcm=new Int16Array(n*2), copies=n>9000?7:1, size=n*4*copies;
+  s(0,'RIFF');h.setUint32(4,36+size,true);s(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,2,true);h.setUint32(24,rate,true);h.setUint32(28,rate*4,true);h.setUint16(32,4,true);h.setUint16(34,16,true);s(36,'data');h.setUint32(40,size,true);
+  for(let i=0;i<n;i++){pcm[2*i]=fill(i,0);pcm[2*i+1]=fill(i,1)} return URL.createObjectURL(new Blob([h,...Array(copies).fill(pcm)],{type:'audio/wav'}));
+}
+const quiet=wav(8000,800,()=>0);
+async function run(i){
+  const mine=++job; armed=false; test=i; away=null; buttons.forEach((b,k)=>b.classList.toggle('on',k===i)); result(i,'Loading'); say('test '+(i+1)+', '+NAMES[i]);
+  try{
+    if(i===0)p.src=FILE;
+    else{
+      if(navigator.audioSession)navigator.audioSession.type='playback';
+      p.src=quiet; p.play().catch(()=>{});
+      const src=i===1?URL.createObjectURL(new Blob([await(await fetch(FILE)).arrayBuffer()],{type:'audio/mpeg'}))
+        :wav(24000,24000*60,(n,ear)=>Math.sin(2*Math.PI*(ear?226:216)*n/24000)*3000);
+      if(mine!==job)return; p.src=src;
+    }
+    await p.play(); if(mine===job){armed=true;result(i,'Playing. Lock the phone now for 15 seconds.')}
+  }catch(e){if(mine===job){result(i,'Could not play: '+e.name);say(e.name+' '+e.message)}}
+}
+buttons.forEach((b,i)=>b.onclick=()=>run(i));
+for(const e of['play','pause','stalled','error'])p.addEventListener(e,()=>say(e+' at '+p.currentTime.toFixed(1)+' s'));
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){say('locked or hidden at '+p.currentTime.toFixed(1)+' s'); if(armed)away??={at:p.currentTime,time:Date.now()}; return}
+  if(!away)return say('back');
+  const was=away, i=test; away=null; armed=false;
+  setTimeout(()=>{
+    const gone=(Date.now()-was.time)/1000, played=p.currentTime-was.at; say(`back after ${gone.toFixed(1)} s, played ${played.toFixed(1)} s`);
+    result(i,gone<6?'Too short. Tap to try again, and lock for 15 seconds.':played>gone*.8?`KEPT PLAYING (${played.toFixed(0)} of ${gone.toFixed(0)} s)`:`STOPPED (${played.toFixed(0)} of ${gone.toFixed(0)} s)`); p.pause();
+  },700);
+});
+}
+</script></body></html>
