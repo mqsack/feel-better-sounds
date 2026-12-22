@@ -29,3 +29,5 @@ The `-start`, `-loop` and `-end` files are cut to join without a gap, so don't r
 
 To try changes on your own computer first, run `python3 -m http.server` in this folder and open
 http://localhost:8000.
+
+Using a coding agent, or want your own version? See [AGENTS.md](AGENTS.md).

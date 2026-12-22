@@ -1,0 +1,83 @@
+# Notes for coding agents
+
+Read this before changing anything. The README has the short version for people.
+
+## How it fits together
+
+| | `mqsack/feel-better-sounds` (this repo) | `mqsack/binaural` |
+|---|---|---|
+| Visibility | Public | Private, invited people only |
+| What it is | The live app | The workshop that generates the sounds |
+| Holds | `index.html`, `dane.json`, finished MP3s | Python generators, tests, scripts, research notes |
+| Result | https://mqsack.github.io/feel-better-sounds/ | MP3s, copied into `audio/` here by hand |
+
+Nothing syncs automatically. The page, track list and sounds are edited **here**. The `web/app`
+folder in the private repo is an older copy, so never copy its `index.html` over this one.
+
+This repo is public. Do not commit private notes, credentials, email addresses, local paths, or
+anything from the private repo except finished sounds.
+
+## Before you push
+
+- **`main` is the live site.** GitHub Pages deploys every push to it within minutes, with no approval
+  step or automated checks. Work on a branch, and merge only when the person you work for says so.
+- Pull first. More than one person pushes here.
+- Test locally: `python3 -m http.server`, then http://localhost:8000. Open a feeling, a Dane J track and
+  power mode, and check that each plays. Opening `index.html` straight from disk does not work.
+
+## How the app works
+
+- One plain HTML file with inline CSS and JavaScript. No framework, build step or server. Keep it so.
+- Use relative paths (`audio/x.mp3`, not `/audio/x.mp3`): the site lives in a subfolder.
+- **Playback goes through one ordinary `<audio>` element on purpose.** That is what keeps it playing
+  when an iPhone locks. Web Audio stops on lock, so only live power mode uses it. Anything that
+  touches playback needs a test on a real iPhone with the screen locked.
+- Each feeling in `FEELINGS` has three files, joined on the phone as start + loop x n + end. They are
+  48 kHz, 128 kbit/s constant MP3 with no tags, 384 bytes per 24 ms frame, 150 s per period. Do not
+  re-encode, trim or tag them: the joins will click. Regenerate them in the private repo.
+- `music.mp3` and `waves.mp3` are power mode backgrounds with loop points in the code. Leave them as is.
+- The left and right channels carry different tones. Never convert to mono.
+- Saved mixes are in the browser under `mixes-v1` and `mix-v1`. Changing the keys or their shape loses
+  people's mixes.
+- `window.claude` code at the end of the script is for a copy hosted on claude.ai. It does nothing here.
+
+## Dane J's tracks
+
+One line in `dane.json` per track, with its file at `audio/dane-<id>.mp3`:
+
+    {"id": "orbital-calm", "title": "Orbital Calm", "file": "Orbital Calm", "for": "calm", "seconds": 1001}
+
+- `for`: `calm`, `sleep`, `rest`, `focus`, `ease` or `mood` shows the track under that feeling and in
+  Danesounds. `tunings` shows it in Danesounds only.
+- `file` is the original's name, used only by the private repo's script. `seconds` is the length.
+- To level a track to match the rest (about -21 LUFS), use `binaural/dane.py` in the private repo.
+- Keep files under 100 MB, GitHub's limit, and the whole site under 1 GB. Replaced audio stays in the
+  git history for good, so do not commit drafts.
+
+## Making your own version
+
+**To try an idea** that may go into the shared app, use a branch. It does not go live:
+
+    git switch -c dane/my-idea
+    git push -u origin dane/my-idea
+
+Open a pull request when it is ready to discuss.
+
+**For a custom version of your own**, fork the repo. It gets its own address, and nothing you do there
+affects this app:
+
+    gh repo fork mqsack/feel-better-sounds --clone
+
+1. In the fork, open Settings, Pages, and choose Deploy from a branch, `main`, `/ (root)`.
+2. It goes live at `https://<your-username>.github.io/feel-better-sounds/`.
+3. Change the title in `index.html` and the address in `README.md` so the two are easy to tell apart.
+4. To bring in later changes from this repo: `gh repo sync --source mqsack/feel-better-sounds`, run in
+   the fork's folder. It stops if the two have diverged; then merge by hand. Do not use `--force`,
+   which discards your changes.
+
+A fork of a public repo is public too.
+
+## Wording
+
+Describe sounds as relaxation, not treatment, and make no medical claims. Keep the safety note on the
+first screen.
