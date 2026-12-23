@@ -21,7 +21,7 @@ a{color:inherit}
 img{display:block;height:auto;background:var(--panel);object-fit:cover;aspect-ratio:1}
 svg{display:block;fill:currentColor;width:28px;height:28px}
 main{max-width:1100px;margin:auto;padding:12px 20px calc(110px + var(--safe))}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;background:#fff2;font-weight:600}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;white-space:nowrap;background:#fff2;font-weight:600}
 .pill svg{width:20px;height:20px}.pill.solid{background:var(--ink);color:var(--bg)}
 .back{display:inline-flex;align-items:center;gap:4px;margin-left:-6px}.back svg{width:24px;height:24px}
 .acts{display:flex;gap:10px;margin:16px 0}
@@ -65,7 +65,7 @@ footer{margin-top:36px;color:var(--dim);font-size:14px}
 <main id="library">
 <a class="back" id="home" href="../#dane" hidden style="min-height:44px;text-decoration:none"><svg aria-hidden="true"><use href="#i-back"/></svg>Back</a>
 <h1>Danesounds</h1><p id="sub">Loading the library</p>
-<div class="acts"><button class="pill solid" id="shuffleall"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle everything</button></div>
+<div class="acts"><button class="pill solid" id="shuffleall"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle all</button><button class="pill" id="random">Random playlist</button></div>
 <input id="q" type="search" placeholder="Find a track or album" aria-label="Find a track or album" autocomplete="off">
 <div id="shelves"></div>
 <footer><p>Music by Dane J, who keeps all rights to it.</p><p id="partof"><a href="../">Feel better sounds</a> mixes some of these tracks with beats for sleep, calm and focus.</p></footer>
@@ -74,7 +74,7 @@ footer{margin-top:36px;color:var(--dim);font-size:14px}
 <main id="album" hidden>
 <button class="back" id="toalbums"><svg aria-hidden="true"><use href="#i-back"/></svg>Albums</button>
 <header><img id="albumart" alt=""><div><h1 id="albumname"></h1><p id="albuminfo"></p>
-<div class="acts"><button class="pill solid" id="playalbum"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button><button class="pill" id="shufflealbum"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle</button></div></div></header>
+<div class="acts"><button class="pill solid" id="playalbum"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button><button class="pill" id="shufflealbum"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle</button><button class="pill" id="again" hidden>Pick a new 20</button></div></div></header>
 <ol class="tracks" id="albumtracks"></ol>
 </main>
 
@@ -98,7 +98,7 @@ footer{margin-top:36px;color:var(--dim);font-size:14px}
 <script>
 {
 const asLoaded=[document.head.innerHTML,document.body.innerHTML]; // for the update check, before anything changes
-const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)], audio=$('audio'), KEY='player-v1';
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)], audio=$('audio'), KEY='player-v1', RKEY='random-v1';
 const clock=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,' ').trim();
@@ -159,8 +159,8 @@ function paint(){
   $('shuffle').setAttribute('aria-pressed',shuffle); $('repeat').setAttribute('aria-pressed',repeat);
   all('.tracks button').forEach(b=>{const me=b.dataset.id===t.id;b.classList.toggle('on',me);me?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')}); tick();
 }
-const rows=(list,small)=>list.map(t=>{
-  const b=el('button',{onclick:()=>{if(t===track())return $('open').click();playFrom(t.album.tracks,t)}},el('img',{src:art(t,1),alt:'',loading:'lazy',width:48,height:48}),el('span',{},el('b',{textContent:t.title}),el('small',{textContent:small?t.album.name:[t.artist,t.album.years?t.year:''].filter(Boolean).join(', ')})),el('time',{textContent:clock(t.seconds)}));
+const rows=(list,small,whole)=>list.map(t=>{
+  const b=el('button',{onclick:()=>{if(t===track())return $('open').click();playFrom(whole?list:t.album.tracks,t)}},el('img',{src:art(t,1),alt:'',loading:'lazy',width:48,height:48}),el('span',{},el('b',{textContent:t.title}),el('small',{textContent:small?t.album.name:[t.artist,t.album.years?t.year:''].filter(Boolean).join(', ')})),el('time',{textContent:clock(t.seconds)}));
   b.dataset.id=t.id; return el('li',{},b)});
 const tile=a=>el('button',{className:'album',onclick:()=>{location.hash='a='+a.slug}},el('img',{src:art(a.tracks[0],1),alt:'',loading:'lazy',width:240,height:240}),el('b',{textContent:a.name}),el('small',{textContent:a.year+', '+many(a.tracks.length)}));
 function shelves(){
@@ -173,15 +173,19 @@ function shelves(){
   }
   $('shelves').replaceChildren(...out); if(track())paint();
 }
+// A random playlist looks like an album, and is kept until the next one is made.
+let mix=null;
+const asMix=list=>({name:'Random playlist',slug:'random',tracks:list,random:true});
+function newMix(){mix=asMix(shuffled([...TRACKS.values()]).slice(0,20));try{localStorage.setItem(RKEY,JSON.stringify(mix.tracks.map(t=>t.id)))}catch{}}
 let place=0, shown;
 function route(){ // the address holds the screen, so the phone's Back gesture works
   const h=location.hash.slice(1), big=h==='player'&&!!track(); $('playing').hidden=!big; document.body.style.overflow=big?'hidden':''; if(big)return paint();
-  const a=ALBUMS.find(a=>'a='+a.slug===h); if(shown===(a||null))return; if(shown===null)place=scrollY; shown=a||null;
+  const a=h==='random'?mix:ALBUMS.find(a=>'a='+a.slug===h); if(shown===(a||null))return; if(shown===null)place=scrollY; shown=a||null;
   $('library').hidden=!!a; $('album').hidden=!a; document.title=(a?a.name+', ':'')+'Danesounds player';
   if(!a)return scrollTo(0,place);
   $('albumart').src=art(a.tracks[0]); $('albumname').textContent=a.name; const s=a.tracks.reduce((n,t)=>n+t.seconds,0), h2=Math.floor(s/3600), m=Math.round(s%3600/60);
-  $('albuminfo').textContent=`${a.year}, ${many(a.tracks.length)}, ${h2?h2+' hr ':''}${m} min`; $('shufflealbum').hidden=a.tracks.length<2;
-  $('albumtracks').replaceChildren(...rows(a.tracks)); $('playalbum').onclick=()=>playFrom(a.tracks,a.tracks[0],false); $('shufflealbum').onclick=()=>playFrom(a.tracks,null,true); scrollTo(0,0); paint();
+  $('albuminfo').textContent=`${a.random?'':a.year+', '}${many(a.tracks.length)}, ${h2?h2+' hr ':''}${m} min`; $('shufflealbum').hidden=a.random||a.tracks.length<2; $('again').hidden=!a.random;
+  $('albumtracks').replaceChildren(...rows(a.tracks,a.random,a.random)); $('playalbum').onclick=()=>playFrom(a.tracks,a.tracks[0],false); $('shufflealbum').onclick=()=>playFrom(a.tracks,null,true); scrollTo(0,0); paint();
 }
 addEventListener('hashchange',route);
 let opened=false; // whether Back returns to a screen of ours
@@ -191,6 +195,7 @@ $('shuffle').onclick=()=>{const t=track(); shuffle=!shuffle; queue=shuffle?shuff
 $('repeat').onclick=()=>{repeat=!repeat;paint();remember()};
 $('seek').oninput=()=>{dragging=true;$('now').textContent=clock($('seek').value)}; $('seek').onchange=()=>{dragging=false;if(audio.readyState)audio.currentTime=+$('seek').value;else want=+$('seek').value;tick()};
 $('q').oninput=shelves; $('shuffleall').onclick=()=>{if(TRACKS.size)playFrom([...TRACKS.values()],null,true)};
+$('random').onclick=()=>{if(TRACKS.size){newMix();location.hash='random'}}; $('again').onclick=()=>{newMix();route()};
 $('home').hidden=!/[?&]from=app/.test(location.search); $('partof').hidden=!$('home').hidden;
 
 fetch('library.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(lib=>{
@@ -200,6 +205,7 @@ fetch('library.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json
     for(const t of a.tracks){t.album=a;t.find=plain(t.title+' '+a.name+' '+(t.artist||''));TRACKS.set(t.id,t)}
   }
   const hours=Math.round([...TRACKS.values()].reduce((n,t)=>n+t.seconds,0)/3600); $('sub').textContent=`${TRACKS.size} tracks by Dane J, ${hours} hours`;
+  try{const ids=JSON.parse(localStorage.getItem(RKEY)), list=ids.map(i=>TRACKS.get(i)).filter(Boolean);if(list.length)mix=asMix(list)}catch{}
   let last; try{last=JSON.parse(localStorage.getItem(KEY))}catch{}
   const t=last&&TRACKS.get(last.id);
   if(t){repeat=!!last.repeat;shuffle=!!last.shuffle;source=Array.isArray(last.list)?last.list.map(i=>TRACKS.get(i)).filter(Boolean):[...TRACKS.values()];if(!source.includes(t))source=t.album.tracks;queue=shuffle?shuffled(source,t):source.slice();at=queue.indexOf(t);load(false,+last.time||0)}
