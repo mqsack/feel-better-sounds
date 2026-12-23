@@ -1,0 +1,2515 @@
+{
+"base": "https://mqsack.github.io/dane-music-",
+"albums": [
+{
+"name": "Meditative Moods",
+"kind": "album",
+"year": 2026,
+"tracks": [
+{
+"id": "canyon-reflections-1",
+"title": "Canyon Reflections",
+"part": 1,
+"seconds": 790,
+"year": 2026,
+"art": "dd58090b5e",
+"about": "Live ambient compositions using the Chase Bliss Mood II and the FCB1010 midi controller."
+},
+{
+"id": "multiphonics-5",
+"title": "Multiphonics",
+"part": 1,
+"seconds": 448,
+"year": 2026,
+"art": "dd58090b5e",
+"about": "Live ambient compositions using the Chase Bliss Mood II and the FCB1010 midi controller."
+},
+{
+"id": "orbital-calm-2",
+"title": "Orbital Calm",
+"part": 3,
+"seconds": 1001,
+"year": 2026,
+"art": "dd58090b5e",
+"about": "Live ambient compositions using the Chase Bliss Mood II and the FCB1010 midi controller."
+},
+{
+"id": "the-tropics-3",
+"title": "The Tropics",
+"part": 3,
+"seconds": 744,
+"year": 2026,
+"art": "dd58090b5e",
+"about": "Live ambient compositions using the Chase Bliss Mood II and the FCB1010 midi controller."
+},
+{
+"id": "trapped-spirits-4",
+"title": "Trapped Spirits",
+"part": 3,
+"seconds": 518,
+"year": 2026,
+"art": "dd58090b5e",
+"about": "Live ambient compositions using the Chase Bliss Mood II and the FCB1010 midi controller."
+}
+]
+},
+{
+"name": "Singles 2025",
+"kind": "single",
+"year": 2025,
+"tracks": [
+{
+"id": "d-drone-mood-ii-classic-mode",
+"title": "D Drone Mood II - Classic Mode",
+"part": 1,
+"seconds": 671,
+"year": 2025,
+"art": "1b8a7ec511",
+"about": "Getting to know the Chase Bliss Mood II."
+}
+]
+},
+{
+"name": "Singles 2024",
+"kind": "single",
+"year": 2024,
+"tracks": [
+{
+"id": "12-string-tele-pads",
+"title": "12 string tele pads",
+"part": 3,
+"seconds": 329,
+"year": 2024,
+"art": "6ebdeb9e08"
+}
+]
+},
+{
+"name": "Ambient & Drone 2024",
+"kind": "album",
+"year": 2024,
+"tracks": [
+{
+"id": "ai-goes-passing-buy",
+"title": "AI Goes Passing Buy",
+"part": 2,
+"seconds": 524,
+"year": 2024,
+"art": "b14273e870",
+"about": "I tried out one of those AI Prompt to Music generators. Worked OK but needed some help from Paul Stretch and a load of processing. Makes for an interesting starting point for a soundscape."
+},
+{
+"id": "ambient-loop-for-iasos",
+"title": "Ambient Loop for Iasos",
+"part": 1,
+"seconds": 477,
+"year": 2024,
+"art": "6eb80e3547",
+"about": "Working on my pedal modular setup for an upcoming performance and this Iasos inspired soundscape showed up. Had to stop and work into it. \nRIP Iasos."
+},
+{
+"id": "flying-by-the-noisy-outer-planets",
+"title": "Flying By the Noisy Outer Planets",
+"part": 3,
+"seconds": 750,
+"year": 2024,
+"art": "154ff8e4de",
+"about": "An interesting loop created with real-time processing of an acoustic guitar."
+},
+{
+"id": "granular-drone-morning",
+"title": "Granular Drone - Morning",
+"part": 2,
+"seconds": 630,
+"year": 2024,
+"art": "a72169d5ab",
+"about": "Working with granular sampling on the Eventide Time Factor."
+},
+{
+"id": "ice-cream-man-dreams",
+"title": "Ice Cream Man Dreams",
+"part": 3,
+"seconds": 529,
+"year": 2024,
+"art": "71c335b4f7",
+"about": "An interesting processed guitar loop I captured and let evolve over time."
+},
+{
+"id": "meditation-drone",
+"title": "Meditation Drone",
+"part": 3,
+"seconds": 1576,
+"year": 2024,
+"art": "7c6c93e277",
+"about": "An interesting evolving drone."
+},
+{
+"id": "midnight-drone-part-2",
+"title": "Midnight Birth Drone Part 2",
+"part": 2,
+"seconds": 608,
+"year": 2024,
+"art": "c7501f1e77"
+},
+{
+"id": "mini-guitar-phrase-capture-process",
+"title": "Mini Guitar Phrase Capture & Process",
+"part": 1,
+"seconds": 652,
+"year": 2024,
+"art": "c9d576146e",
+"about": "Captured an interesting phrase on my mini-electric guitar and processed it in real-time. Black Hole reverb all over the place."
+},
+{
+"id": "modulated-analog-energy-mg-1-528-drone",
+"title": "Modulated Analog Energy - MG-1 528 Drone",
+"part": 2,
+"seconds": 896,
+"year": 2024,
+"art": "6cc1664f03",
+"about": "I cleaned up my old Realistic Concertmate MG-1 Synth. Such a great drone synth. Live processed through pedals and such."
+},
+{
+"id": "on-the-shelf-loop-032724",
+"title": "On the Shelf - loop 032724",
+"part": 3,
+"seconds": 501,
+"year": 2024,
+"art": "bfff08375d",
+"about": "Another live loop with the latest rig. The black hole reverb shining thriugh."
+},
+{
+"id": "percolator-528hz",
+"title": "Percolator 528hz",
+"part": 2,
+"seconds": 453,
+"year": 2024,
+"art": "3fb945daef",
+"about": "A just-tuned 528hz C drone processed with guitar pedals in real-time."
+},
+{
+"id": "pumping-iron-autoharp-drone",
+"title": "Pumping Iron Autoharp Drone",
+"part": 1,
+"seconds": 448,
+"year": 2024,
+"art": "28c3ea9ac3",
+"about": "Processed and frozed Autoharp with granular samples. Real-time looping. No DAW."
+},
+{
+"id": "raga-pat-deep-drone",
+"title": "Raga Pat Deep Drone",
+"part": 2,
+"seconds": 324,
+"year": 2024,
+"art": "9d9f0c24df",
+"about": "A very nice drone captured while working on Raga Pat deep. Live processing of electric guitar with various pedals."
+},
+{
+"id": "what-lurks-in-space",
+"title": "What lurks behind the moon",
+"part": 1,
+"seconds": 754,
+"year": 2024,
+"art": "68f00449fd",
+"about": "An interesting processed loop and texture captured through an updated pedal board setup."
+}
+]
+},
+{
+"name": "Singles 2023",
+"kind": "single",
+"year": 2023,
+"tracks": [
+{
+"id": "analog-v-space-rain-021223",
+"title": "Analog V Space Rain 021223",
+"part": 3,
+"seconds": 124,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "davey-sandiego-end-mas-vinyl-edit",
+"title": "Davey Sandiego END Mas Vinyl EDIT",
+"part": 1,
+"seconds": 92,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "deep-space-albion-bounce-010423",
+"title": "DEEP SPACE ALBION Bounce 010423",
+"part": 2,
+"seconds": 278,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "drone-pads-012523-izomas-drum",
+"title": "Drone Pads 012523 IZOMas Drum",
+"part": 1,
+"seconds": 216,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "g3-strings-choir-v2",
+"title": "G3 Strings Choir V2",
+"part": 3,
+"seconds": 187,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "sandiego-chillin-88bpm-022423-short-trans",
+"title": "SanDiego Chillin 88bpm 022423 Short Trans",
+"part": 2,
+"seconds": 82,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "shimmer-guitar-011423-bnc",
+"title": "Shimmer Guitar 011423 Bnc",
+"part": 3,
+"seconds": 89,
+"year": 2023,
+"art": "6ebdeb9e08"
+}
+]
+},
+{
+"name": "Rock & Surf Sounds",
+"kind": "album",
+"year": 2023,
+"tracks": [
+{
+"id": "bari-rodriguez-3-bounce-122722",
+"title": "Bari Rodriguez 3 Bounce 122722",
+"part": 1,
+"seconds": 296,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "fools-helmut-bounce-2-122622b",
+"title": "Fools Helmut Bounce 2 122622B",
+"part": 2,
+"seconds": 298,
+"year": 2023,
+"art": "6ebdeb9e08"
+},
+{
+"id": "surferrossetta-022323-bnc",
+"title": "SurferRossetta 022323 Bnc",
+"part": 1,
+"seconds": 102,
+"year": 2023,
+"art": "6ebdeb9e08"
+}
+]
+},
+{
+"name": "Singles 2022",
+"kind": "single",
+"year": 2022,
+"tracks": [
+{
+"id": "8-string-bass-in-d-minor-ihateu",
+"title": "8 string Bass in D minor - iH8UMore",
+"part": 3,
+"seconds": 137,
+"year": 2022,
+"art": "4a56f2d65d",
+"about": "I built an 8-string bass. here's a first run through on what it can do."
+},
+{
+"id": "grow-sounds-128hz-vcv2-rack-sound-particles",
+"title": "Grow Sounds 128HZ VCV2 - Ambisonic",
+"part": 1,
+"seconds": 1585,
+"year": 2022,
+"art": "e148226206",
+"about": "Two stacked harmonic Grids with matching polyrhythmic filters and inverse 3D ambisonic movement (VCV2 Rack and Sound Particles). 128hz"
+},
+{
+"id": "grow-sounds-128-particles-emitter-v2",
+"title": "Grow Sounds 128 - Particles Emitter V2",
+"part": 3,
+"seconds": 1304,
+"year": 2022,
+"art": "2fef3fe4b9",
+"about": "Another version of the GrowSounds 128hz idea but this time creating the full composition using particle emitters in Sound Particles. Full polyrhythmic sync of pitch ratios, LFO filters and binaural movement. 1,3,7,9,21,63,147,189"
+}
+]
+},
+{
+"name": "2022",
+"kind": "album",
+"year": 2022,
+"tracks": [
+{
+"id": "guitar-synth-sh-pads",
+"title": "Guitar Synth S+H Pads (GR-300)",
+"part": 2,
+"seconds": 331,
+"year": 2022,
+"art": "c5778d73eb",
+"about": "Broke out the old Roland GR-300 for some fat pads. Space Station Time!"
+},
+{
+"id": "i-dont-feel-so-good",
+"title": "I Don't Feel So Good",
+"part": 2,
+"seconds": 252,
+"year": 2022,
+"art": "5478aed0b3",
+"about": "Capturing an improv at the end of a rough day.\n\n(for my notes)\nFreenote JI Mooncaster Guitar\nstring tuning low to high is C:G:C:G:Bb:C but the Bb is a 16/9 instead of  7/4."
+},
+{
+"id": "plasma-waves-through-space-time",
+"title": "Plasma Waves Through Space Time",
+"part": 1,
+"seconds": 425,
+"year": 2022,
+"art": "fa9b128e86",
+"about": "Plasma Pedal on Everything!"
+}
+]
+},
+{
+"name": "TMF JK 120221 - Steam Pressure",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-120221-madscience",
+"title": "TMF JK 120221 MadScience",
+"part": 3,
+"seconds": 303,
+"year": 2021,
+"art": "f208119245",
+"about": "Recordings from the TooManyFrets Jamzazam session on 120221."
+},
+{
+"id": "tmf-jk-120221-nutchit",
+"title": "TMF JK 120221 Nutchit",
+"part": 3,
+"seconds": 515,
+"year": 2021,
+"art": "db75c7ca7a",
+"about": "Recordings from the TooManyFrets Jamzazam session on 120221."
+},
+{
+"id": "tmf-jk-120221-steamin",
+"title": "TMF JK 120221 Steamin",
+"part": 3,
+"seconds": 663,
+"year": 2021,
+"art": "9cb8435130",
+"about": "Recordings from the TooManyFrets Jamzazam session on 120221."
+}
+]
+},
+{
+"name": "TMF JK 111621",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "a-propper-start-tmf-jk-111621",
+"title": "A Propper Start TMF JK 111621",
+"part": 3,
+"seconds": 721,
+"year": 2021,
+"art": "29b8c5fd4e",
+"about": "Recordings from the TooManyFrets Jamkazam Session 111621."
+},
+{
+"id": "the-killing-tmf-jk-111621",
+"title": "The Killing TMF JK 111621",
+"part": 3,
+"seconds": 409,
+"year": 2021,
+"art": "29b8c5fd4e",
+"about": "Recordings from the TooManyFrets Jamkazam Session 111621."
+},
+{
+"id": "the-touch-tmf-jk-111621",
+"title": "The Touch TMF JK 111621",
+"part": 3,
+"seconds": 437,
+"year": 2021,
+"art": "29b8c5fd4e",
+"about": "Recordings from the TooManyFrets Jamkazam Session 111621."
+},
+{
+"id": "tide-going-out-tmf-jk-111621",
+"title": "Tide Going Out TMF JK 111621",
+"part": 2,
+"seconds": 409,
+"year": 2021,
+"art": "29b8c5fd4e",
+"about": "Recordings from the TooManyFrets Jamkazam Session 111621."
+}
+]
+},
+{
+"name": "TMF JK Session 102821 - Beyond the Chair",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "epic-end-tmf-jk-102821",
+"title": "Epic End TMF JK 102821",
+"part": 3,
+"seconds": 949,
+"year": 2021,
+"art": "0f153b92c5",
+"about": "Recordings from the TooManyFrets session on Jamkazam 102821."
+},
+{
+"id": "lazy-systab-tmf-jk-102821",
+"title": "Lazy Systab TMF JK 102821",
+"part": 2,
+"seconds": 597,
+"year": 2021,
+"art": "0f153b92c5",
+"about": "Recordings from the TooManyFrets session on Jamkazam 102821."
+},
+{
+"id": "rock-tumbler-tmf-jk-102821",
+"title": "Rock Tumbler TMF JK 102821",
+"part": 3,
+"seconds": 463,
+"year": 2021,
+"art": "0f153b92c5",
+"about": "Recordings from the TooManyFrets session on Jamkazam 102821."
+}
+]
+},
+{
+"name": "TMF JK Session - 091721 -",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "epic-start-091721",
+"title": "Epic Start 091721",
+"part": 2,
+"seconds": 861,
+"year": 2021,
+"art": "118a751997",
+"about": "Recording from the TooManyFrets Session 9/17/21."
+},
+{
+"id": "flip-side-091721",
+"title": "Flip Side 091721",
+"part": 3,
+"seconds": 864,
+"year": 2021,
+"art": "118a751997",
+"about": "Recording from the TooManyFrets Session 9/17/21."
+},
+{
+"id": "loco-mo-dive-091721",
+"title": "Loco Mo Dive 091721",
+"part": 1,
+"seconds": 754,
+"year": 2021,
+"art": "118a751997",
+"about": "Recording from the TooManyFrets Session 9/17/21."
+},
+{
+"id": "shallow-bag-091721",
+"title": "Shallow Bag 091721",
+"part": 3,
+"seconds": 558,
+"year": 2021,
+"art": "118a751997",
+"about": "Recording from the TooManyFrets Session 9/17/21."
+}
+]
+},
+{
+"name": "TMF JK Session 091021",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "drop-the-bag-tmf-jk-091021",
+"title": "Drop The Bag - TMF JK 091021",
+"part": 2,
+"seconds": 360,
+"year": 2021,
+"art": "b7f937b740",
+"about": "recordings from the TooManyFrets Jamkazam Session 091021."
+},
+{
+"id": "fred-on-da-stairs-tmf-jk",
+"title": "Fred On Da Stairs - TMF JK 091021",
+"part": 2,
+"seconds": 520,
+"year": 2021,
+"art": "b7f937b740",
+"about": "recordings from the TooManyFrets Jamkazam Session 091021."
+},
+{
+"id": "stop-tmf-jk-091021",
+"title": "Stop - TMF JK 091021",
+"part": 3,
+"seconds": 549,
+"year": 2021,
+"art": "b7f937b740",
+"about": "recordings from the TooManyFrets Jamkazam Session 091021."
+}
+]
+},
+{
+"name": "TMF JK Session 090321 - FRED",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "fred-in-the-air-090321",
+"title": "Fred In The Air 090321",
+"part": 3,
+"seconds": 838,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+},
+{
+"id": "fred-jam-one-090321",
+"title": "Fred Jam One 090321",
+"part": 2,
+"seconds": 411,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+},
+{
+"id": "fred-jam-two-090321",
+"title": "Fred Jam Two 090321",
+"part": 3,
+"seconds": 479,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+},
+{
+"id": "killing-it-090321",
+"title": "Killing It 090321",
+"part": 3,
+"seconds": 225,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+},
+{
+"id": "the-106-jam-090321",
+"title": "The 106 Jam 090321",
+"part": 1,
+"seconds": 940,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+}
+]
+},
+{
+"name": "TMF JK Session 081121",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-0811021-one",
+"title": "TMF JK 0811021 One",
+"part": 2,
+"seconds": 476,
+"year": 2021,
+"art": "e37f539762",
+"about": "Live Recording from the TooManyFrets Jamkazam virtual session Aug 11, 2021."
+},
+{
+"id": "tmf-jk-0811021-two",
+"title": "TMF JK 0811021 Two",
+"part": 2,
+"seconds": 342,
+"year": 2021,
+"art": "e37f539762",
+"about": "Live Recording from the TooManyFrets Jamkazam virtual session Aug 11, 2021."
+},
+{
+"id": "tmf-jk-0811021-three",
+"title": "TMF JK 0811021 Three",
+"part": 1,
+"seconds": 633,
+"year": 2021,
+"art": "e37f539762",
+"about": "Live Recording from the TooManyFrets Jamkazam virtual session Aug 11, 2021."
+},
+{
+"id": "tmf-jk-0811021-four",
+"title": "TMF JK 0811021 Four",
+"part": 2,
+"seconds": 443,
+"year": 2021,
+"art": "e37f539762",
+"about": "Live Recording from the TooManyFrets Jamkazam virtual session Aug 11, 2021."
+}
+]
+},
+{
+"name": "TMF JK Session 072221",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-072221-one",
+"title": "TMF JK 072221 ONE",
+"part": 2,
+"seconds": 691,
+"year": 2021,
+"art": "9f20f13150",
+"about": "TooManyFrets Jamkazam Recording session from 072221."
+},
+{
+"id": "tmf-jk-072221-two",
+"title": "TMF JK 072221 TWO",
+"part": 1,
+"seconds": 620,
+"year": 2021,
+"art": "9f20f13150",
+"about": "TooManyFrets Jamkazam Recording session from 072221."
+},
+{
+"id": "tmf-jk-072221-three",
+"title": "TMF JK 072221 THREE",
+"part": 2,
+"seconds": 678,
+"year": 2021,
+"art": "9f20f13150",
+"about": "TooManyFrets Jamkazam Recording session from 072221."
+}
+]
+},
+{
+"name": "TMF JK Session 063021",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-063021-one",
+"title": "TMF JK 063021 One",
+"part": 1,
+"seconds": 880,
+"year": 2021,
+"art": "4b08b0dcb4",
+"about": "TooManyFrets recordings from the JamKazam Session 063021."
+},
+{
+"id": "tmf-jk-063021-two",
+"title": "TMF JK 063021 Two",
+"part": 1,
+"seconds": 524,
+"year": 2021,
+"art": "4b08b0dcb4",
+"about": "TooManyFrets recordings from the JamKazam Session 063021."
+},
+{
+"id": "tmf-jk-063021-three",
+"title": "TMF JK 063021 THREE",
+"part": 2,
+"seconds": 552,
+"year": 2021,
+"art": "4b08b0dcb4",
+"about": "TooManyFrets recordings from the JamKazam Session 063021."
+},
+{
+"id": "tmf-jk-063021-four",
+"title": "TMF JK 063021 FOUR",
+"part": 1,
+"seconds": 385,
+"year": 2021,
+"art": "4b08b0dcb4",
+"about": "TooManyFrets recordings from the JamKazam Session 063021."
+},
+{
+"id": "tmf-jk-063021-five",
+"title": "TMF JK 063021 FIVE",
+"part": 1,
+"seconds": 461,
+"year": 2021,
+"art": "4b08b0dcb4",
+"about": "TooManyFrets recordings from the JamKazam Session 063021."
+},
+{
+"id": "tmf-jk-063021-six",
+"title": "TMF JK 063021 SIX",
+"part": 2,
+"seconds": 522,
+"year": 2021,
+"art": "4b08b0dcb4",
+"about": "TooManyFrets recordings from the JamKazam Session 063021."
+}
+]
+},
+{
+"name": "TMF JK Session 061621 - Madness",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-061621-jam-two",
+"title": "TMF JK 061621 Jam Two",
+"part": 3,
+"seconds": 621,
+"year": 2021,
+"art": "a1a24dbeb5",
+"about": "TooManyFrets tracks from Jamkazam recording session on 061621."
+},
+{
+"id": "tmf-jk-061621-jam3-madness",
+"title": "TMF JK 061621 Jam3 Madness",
+"part": 2,
+"seconds": 474,
+"year": 2021,
+"art": "a1a24dbeb5",
+"about": "TooManyFrets tracks from Jamkazam recording session on 061621."
+},
+{
+"id": "tmf-jk-061621-just-two-guitars",
+"title": "TMF JK 061621 Just Two Guitars",
+"part": 3,
+"seconds": 858,
+"year": 2021,
+"art": "a1a24dbeb5",
+"about": "TooManyFrets tracks from Jamkazam recording session on 061621."
+}
+]
+},
+{
+"name": "TMF JK Session 051921 - Oil Slick",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-051921-one",
+"title": "TMF JK 051921 One",
+"part": 2,
+"seconds": 580,
+"year": 2021,
+"art": "e98793b215"
+},
+{
+"id": "tmf-jk-051921-two",
+"title": "TMF JK 051921 Two",
+"part": 2,
+"seconds": 709,
+"year": 2021,
+"art": "e98793b215"
+},
+{
+"id": "tmf-jk-051921-three",
+"title": "TMF JK 051921 Three",
+"part": 2,
+"seconds": 464,
+"year": 2021,
+"art": "e98793b215"
+},
+{
+"id": "tmf-jk-051921-four",
+"title": "TMF JK 051921 Four",
+"part": 1,
+"seconds": 523,
+"year": 2021,
+"art": "e98793b215"
+},
+{
+"id": "tmf-jk-051921-five",
+"title": "TMF JK 051921 Five",
+"part": 3,
+"seconds": 498,
+"year": 2021,
+"art": "e98793b215"
+}
+]
+},
+{
+"name": "TMF JK Session 042821",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-042821-end-on-a-high",
+"title": "TMF JK 042821 End On A High Note",
+"part": 1,
+"seconds": 513,
+"year": 2021,
+"art": "6ebdeb9e08",
+"about": "ToManyFrets session on Jamkazam 042821."
+},
+{
+"id": "tmf-jk-042821-epic",
+"title": "TMF JK 042821 Epic",
+"part": 3,
+"seconds": 550,
+"year": 2021,
+"art": "6ebdeb9e08",
+"about": "ToManyFrets session on Jamkazam 042821."
+},
+{
+"id": "tmf-jk-042821-properly-off-the",
+"title": "TMF JK 042821 Properly Off The Hook",
+"part": 3,
+"seconds": 384,
+"year": 2021,
+"art": "6ebdeb9e08",
+"about": "ToManyFrets session on Jamkazam 042821."
+}
+]
+},
+{
+"name": "TMF JK Session 042421",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-042421-crazy",
+"title": "TMF JK 042421 Crazy",
+"part": 1,
+"seconds": 510,
+"year": 2021,
+"art": "481f478258",
+"about": "TooManyFrets Jamkazam Session from 042421."
+},
+{
+"id": "tmf-jk-042421-i-think-its-me",
+"title": "TMF JK 042421 I Think Its Me",
+"part": 3,
+"seconds": 644,
+"year": 2021,
+"art": "481f478258",
+"about": "TooManyFrets Jamkazam Session from 042421."
+},
+{
+"id": "tmf-jk-042421-jam4",
+"title": "TMF JK 042421 Jam4",
+"part": 1,
+"seconds": 349,
+"year": 2021,
+"art": "481f478258",
+"about": "TooManyFrets Jamkazam Session from 042421."
+},
+{
+"id": "tmf-jk-042421-rocknroll",
+"title": "TMF JK 042421 RocknRoll",
+"part": 3,
+"seconds": 443,
+"year": 2021,
+"art": "481f478258",
+"about": "TooManyFrets Jamkazam Session from 042421."
+}
+]
+},
+{
+"name": "TMF JK Session 040721",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-040721-jam1",
+"title": "TMF JK 040721 Jam1",
+"part": 3,
+"seconds": 486,
+"year": 2021,
+"art": "b489388466",
+"about": "TooManyFrets Jamkazam session from 040721."
+},
+{
+"id": "tmf-jk-040721-jam2",
+"title": "TMF JK 040721 Jam2",
+"part": 3,
+"seconds": 494,
+"year": 2021,
+"art": "b489388466",
+"about": "TooManyFrets Jamkazam session from 040721."
+},
+{
+"id": "tmf-jk-040721-jam3",
+"title": "TMF JK 040721 Jam3",
+"part": 1,
+"seconds": 492,
+"year": 2021,
+"art": "b489388466",
+"about": "TooManyFrets Jamkazam session from 040721."
+},
+{
+"id": "tmf-jk-040721-jam5",
+"title": "TMF JK 040721 Jam5",
+"part": 3,
+"seconds": 478,
+"year": 2021,
+"art": "b489388466",
+"about": "TooManyFrets Jamkazam session from 040721."
+}
+]
+},
+{
+"name": "TMF JK Session 032421",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-032421-candy-shop",
+"title": "TMF JK 032421 Candy Shop",
+"part": 1,
+"seconds": 324,
+"year": 2021,
+"art": "7f1f4c5564"
+},
+{
+"id": "tmf-jk-032421-dissipate",
+"title": "TMF JK 032421 Dissipate",
+"part": 1,
+"seconds": 680,
+"year": 2021,
+"art": "7f1f4c5564"
+},
+{
+"id": "tmf-jk-032421-feedback",
+"title": "TMF JK 032421 Feedback",
+"part": 1,
+"seconds": 500,
+"year": 2021,
+"art": "7f1f4c5564"
+},
+{
+"id": "tmf-jk-032421-geetitet",
+"title": "TMF JK 032421 Geetitet",
+"part": 1,
+"seconds": 648,
+"year": 2021,
+"art": "7f1f4c5564"
+},
+{
+"id": "tmf-jk-032421-long-ending",
+"title": "TMF JK 032421 Long Ending",
+"part": 1,
+"seconds": 450,
+"year": 2021,
+"art": "7f1f4c5564"
+}
+]
+},
+{
+"name": "TMF JK Session 031021",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-031021-jam1",
+"title": "TMF JK 031021 Jam1 Introduction",
+"part": 3,
+"seconds": 617,
+"year": 2021,
+"art": "aac608e860",
+"about": "TMF JK jams from 031021"
+},
+{
+"id": "tmf-jk-031021-jam2-aint-got-a",
+"title": "TMF JK 031021 Jam2 Aint Got A Shot",
+"part": 3,
+"seconds": 774,
+"year": 2021,
+"art": "aac608e860",
+"about": "TMF JK jams from 031021"
+},
+{
+"id": "tmf-jk-031021-jam3-capt-crunch",
+"title": "TMF JK 031021 Jam3 Capt Crunch",
+"part": 3,
+"seconds": 663,
+"year": 2021,
+"art": "aac608e860",
+"about": "TMF JK jams from 031021"
+},
+{
+"id": "tmf-jk-031021-jam4-takeout",
+"title": "TMF JK 031021 Jam4 Takeout",
+"part": 1,
+"seconds": 506,
+"year": 2021,
+"art": "aac608e860",
+"about": "TMF JK jams from 031021"
+},
+{
+"id": "tmf-jk-031021-jam5-aquaman",
+"title": "TMF JK 031021 Jam5 AquaMan",
+"part": 1,
+"seconds": 474,
+"year": 2021,
+"art": "aac608e860",
+"about": "TMF JK jams from 031021"
+}
+]
+},
+{
+"name": "TMF JK Session 030321",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-030321-jam1-dusty-rose",
+"title": "Tmf Jk 030321 Jam1 Dusty Rose",
+"part": 2,
+"seconds": 711,
+"year": 2021,
+"art": "e16b1ca800",
+"about": "tracks from the jamkazam session 030321"
+},
+{
+"id": "tmf-jk-030321-jam2-dark-drone",
+"title": "Tmf Jk 030321 Jam2 Dark Drone",
+"part": 2,
+"seconds": 768,
+"year": 2021,
+"art": "e16b1ca800",
+"about": "tracks from the jamkazam session 030321"
+},
+{
+"id": "tmf-jk-030321-jam3-steps-down",
+"title": "Tmf Jk 030321 Jam3 Steps Down The Hall",
+"part": 1,
+"seconds": 695,
+"year": 2021,
+"art": "e16b1ca800",
+"about": "tracks from the jamkazam session 030321"
+},
+{
+"id": "tmf-jk-030321-jam4-undersea",
+"title": "Tmf Jk 030321 Jam4 Undersea Cables",
+"part": 3,
+"seconds": 703,
+"year": 2021,
+"art": "e16b1ca800",
+"about": "tracks from the jamkazam session 030321"
+},
+{
+"id": "tmf-jk-030321-jam5-metalic-clouds",
+"title": "Tmf Jk 030321 Jam5 Metalic Clouds",
+"part": 1,
+"seconds": 378,
+"year": 2021,
+"art": "e16b1ca800",
+"about": "tracks from the jamkazam session 030321"
+},
+{
+"id": "tmf-jk-030321-jam6-from-multi",
+"title": "Tmf Jk 030321 Jam6 From Multi Directions",
+"part": 3,
+"seconds": 586,
+"year": 2021,
+"art": "e16b1ca800",
+"about": "tracks from the jamkazam session 030321"
+}
+]
+},
+{
+"name": "TMF JK Session 022421",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-022421-bissgettywestern",
+"title": "TMF 022421 BissGettyWestern",
+"part": 1,
+"seconds": 613,
+"year": 2021,
+"art": "98bc1ab148",
+"about": "jams from 022421"
+},
+{
+"id": "tmf-022421-jam-for-who",
+"title": "TMF 022421 Jam For Who",
+"part": 1,
+"seconds": 750,
+"year": 2021,
+"art": "98bc1ab148",
+"about": "jams from 022421"
+},
+{
+"id": "tmf-022421-pbowwowwow",
+"title": "TMF 022421 Pbowwowwow",
+"part": 1,
+"seconds": 715,
+"year": 2021,
+"art": "98bc1ab148",
+"about": "jams from 022421"
+},
+{
+"id": "tmf-022421-pm-the-rocks",
+"title": "TMF 022421 Pm The Rocks",
+"part": 3,
+"seconds": 404,
+"year": 2021,
+"art": "98bc1ab148",
+"about": "jams from 022421"
+},
+{
+"id": "tmf-022421-power-outage",
+"title": "TMF 022421 Power Outage",
+"part": 3,
+"seconds": 670,
+"year": 2021,
+"art": "98bc1ab148",
+"about": "jams from 022421"
+}
+]
+},
+{
+"name": "TMF JK Session 021721",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "bubbly-nights-four-021721",
+"title": "Bubbly Nights Four 021721",
+"part": 1,
+"seconds": 746,
+"year": 2021,
+"art": "3f8609e11d",
+"about": "Tracks for the 02/17/21 \ntMF JamKazam session"
+},
+{
+"id": "cracklin-branch-two-021721",
+"title": "Cracklin Branch Two 021721",
+"part": 2,
+"seconds": 817,
+"year": 2021,
+"art": "3f8609e11d",
+"about": "Tracks for the 02/17/21 \ntMF JamKazam session"
+},
+{
+"id": "dude-ranch-three-021721",
+"title": "Dude Ranch Three 021721",
+"part": 2,
+"seconds": 653,
+"year": 2021,
+"art": "3f8609e11d",
+"about": "Tracks for the 02/17/21 \ntMF JamKazam session"
+},
+{
+"id": "shufflin-texas-one-021721",
+"title": "Shufflin Texas One 021721",
+"part": 1,
+"seconds": 1082,
+"year": 2021,
+"art": "3f8609e11d",
+"about": "Tracks for the 02/17/21 \ntMF JamKazam session"
+},
+{
+"id": "sparky-five-021721",
+"title": "Sparky Five 021721",
+"part": 3,
+"seconds": 518,
+"year": 2021,
+"art": "3f8609e11d",
+"about": "Tracks for the 02/17/21 \ntMF JamKazam session"
+}
+]
+},
+{
+"name": "TMF JK Session 021021",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jk-021021-harry-wyts",
+"title": "TMF JK 021021 Harry Wyts",
+"part": 1,
+"seconds": 653,
+"year": 2021,
+"art": "8ffd2c77bd",
+"about": "Crazy session with fresh tamales from parts direct!"
+},
+{
+"id": "tmf-jk-hot-outta-the-stable",
+"title": "TMF JK Hot Outta The Stable 021021",
+"part": 2,
+"seconds": 1233,
+"year": 2021,
+"art": "8ffd2c77bd",
+"about": "Crazy session with fresh tamales from parts direct!"
+},
+{
+"id": "tmf-jk-021021-modulation",
+"title": "TMF JK 021021 Modulation",
+"part": 2,
+"seconds": 378,
+"year": 2021,
+"art": "8ffd2c77bd",
+"about": "Crazy session with fresh tamales from parts direct!"
+},
+{
+"id": "tmf-jk-021021-on-the-roll",
+"title": "TMF JK 021021 On The Roll",
+"part": 1,
+"seconds": 467,
+"year": 2021,
+"art": "8ffd2c77bd",
+"about": "Crazy session with fresh tamales from parts direct!"
+}
+]
+},
+{
+"name": "TMF JK Session 012721",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jamkazam-1-012721",
+"title": "TMF JamKazam 1 012721",
+"part": 1,
+"seconds": 613,
+"year": 2021,
+"art": "df278e47ed",
+"about": "Recordings from the JamKazam Jan 27, 2021.\n- testing with all local files. (Ogg for JPL)"
+},
+{
+"id": "tmf-jamkazam-2-012721",
+"title": "TMF JamKazam 2 012721",
+"part": 1,
+"seconds": 867,
+"year": 2021,
+"art": "df278e47ed",
+"about": "Recordings from the JamKazam Jan 27, 2021.\n- testing with all local files. (Ogg for JPL)"
+},
+{
+"id": "tmf-jamkazam-3-012721",
+"title": "TMF JamKazam 3 012721",
+"part": 3,
+"seconds": 655,
+"year": 2021,
+"art": "df278e47ed",
+"about": "Recordings from the JamKazam Jan 27, 2021.\n- testing with all local files. (Ogg for JPL)"
+},
+{
+"id": "tmf-jamkazam-4-012721",
+"title": "TMF JamKazam 4 012721",
+"part": 3,
+"seconds": 694,
+"year": 2021,
+"art": "df278e47ed",
+"about": "Recordings from the JamKazam Jan 27, 2021.\n- testing with all local files. (Ogg for JPL)"
+}
+]
+},
+{
+"name": "TMF JK Session 012321",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jamkazm-dryjam-012321",
+"title": "TMF Jamkazm Dryjam 012321 Mixdown",
+"part": 3,
+"seconds": 547,
+"year": 2021,
+"art": "3c8a128669",
+"about": "Epic Jams from JamKaza night 012321"
+},
+{
+"id": "tmf-jamkazm-epicjam3-012321",
+"title": "TMF Jamkazm Epicjam3 012321 Mixdown",
+"part": 2,
+"seconds": 684,
+"year": 2021,
+"art": "6eb8b03042",
+"about": "Epic Jams from JamKaza night 012321"
+},
+{
+"id": "tmf-jamkazm-epicjam4-012321",
+"title": "TMF Jamkazm Epicjam4 012321 Mixdown",
+"part": 1,
+"seconds": 674,
+"year": 2021,
+"art": "556c509dac",
+"about": "Epic Jams from JamKaza night 012321"
+},
+{
+"id": "tmf-jamkazm-jam-012321-mixdown",
+"title": "TMF Jamkazm Jam 012321 Mixdown",
+"part": 2,
+"seconds": 924,
+"year": 2021,
+"art": "9db95d3f0a",
+"about": "The first Epic Jam from the TMF JamKazam night 012321."
+}
+]
+},
+{
+"name": "Singles 2021",
+"kind": "single",
+"year": 2021,
+"tracks": [
+{
+"id": "63219-drone-frozen-071221",
+"title": "63:21:9 Drone Frozen 071221",
+"part": 1,
+"seconds": 784,
+"year": 2021,
+"art": "d7375e14d5",
+"about": "A frozen 63:21:9 chord processed through live loops and pedals,"
+},
+{
+"id": "528hz-lfo-drone-capture-072321",
+"title": "528hz LFO Drone Capture 072321",
+"part": 3,
+"seconds": 455,
+"year": 2021,
+"art": "59e0ed3d03",
+"about": "Frozen and modulated pad capture."
+},
+{
+"id": "bass-spacestation-drone-071121",
+"title": "Bass Spacestation Drone 071121",
+"part": 2,
+"seconds": 433,
+"year": 2021,
+"art": "99ab0c30f6",
+"about": "A 1:7:9:13 chord frozen from the JI bass and live processed through pedals."
+},
+{
+"id": "bb-minor-drone-49-over-7-050321",
+"title": "Bb Minor Drone 49 over 7 - 050321",
+"part": 3,
+"seconds": 382,
+"year": 2021,
+"art": "c7dd5b0a98",
+"about": "More movement fun with LFOs and frozen harmonic chords."
+},
+{
+"id": "copilot-lfo-control-050721",
+"title": "Copilot LFO in Control - 050721",
+"part": 3,
+"seconds": 455,
+"year": 2021,
+"art": "b95bf00583",
+"about": "A \"let the machines play\" track using the Copilot LFO to control the Side Step LFO to filter various frozen sounds."
+},
+{
+"id": "drone-glitch-lfo-051221",
+"title": "Drone Glitch LFO 051221",
+"part": 1,
+"seconds": 514,
+"year": 2021,
+"art": "863873512c",
+"about": "Frozen chord filtered with multiple LFOs and loopers. (Live Recording)"
+},
+{
+"id": "drone-lfo-061321-new-chain",
+"title": "Drone LFO 061321 - New Chain",
+"part": 2,
+"seconds": 478,
+"year": 2021,
+"art": "c9e7bb3547",
+"about": "Moved some pedals and modules around in the signal chain."
+},
+{
+"id": "fib-drone-061621-breath",
+"title": "Fib Drone 061621 - Breath",
+"part": 3,
+"seconds": 797,
+"year": 2021,
+"art": "e52befcfb2",
+"about": "G fib drone frozen and resampled through LFOs."
+},
+{
+"id": "first-generative-sounds-run-with-vcv-rack",
+"title": "First Generative Sounds Run with VCV Rack",
+"part": 3,
+"seconds": 159,
+"year": 2021,
+"art": "d5a9b23ef3",
+"about": "First generative track build in VCV. Featuring the modules Textured Synth and the QuantMT set to the notes closest to JI in 31 EDO.\n\nMainly put here as reference to where I started with this VCV stuff. Deep. But dig if you will my stomach."
+},
+{
+"id": "generative-music-2-jitter-space",
+"title": "Generative Music #2 - Jitter Space",
+"part": 1,
+"seconds": 770,
+"year": 2021,
+"art": "2d3b9df1dc",
+"about": "A simple generative patch in VCV Rack using four notes (3/2, 63/32, 9/8. 7/6)."
+},
+{
+"id": "let-it-go-ambient-lfo-051221",
+"title": "Let it Go Ambient LFO 051221",
+"part": 2,
+"seconds": 2748,
+"year": 2021,
+"art": "cdeb29a9cf",
+"about": "A frozen harmony with LFOs controlling the playback of the different loopers and delays. Some LFOs running in sync and others free. I decided to let this one go a long time to see where it went."
+},
+{
+"id": "lfo-rainbow-063021",
+"title": "LFO Rainbow 063021",
+"part": 1,
+"seconds": 559,
+"year": 2021,
+"art": "73fc588698",
+"about": "Generative drone created using multiple LFOs and microtonal guitar."
+},
+{
+"id": "ori-quantum",
+"title": "ORI QUANTUM (with BuzzBabyJesus)",
+"part": 2,
+"seconds": 273,
+"year": 2021,
+"art": "4199f49ffe",
+"about": "A VCV Rack generative patch with live accompaniment by @BuzzBabyJesus.\n\nDaneSounds - VCV Rack generative patch\nBuzzBabyJesus - Percussion and modular synthesis"
+},
+{
+"id": "prism-loops-7-21-63-189-567",
+"title": "Prism Loops 7 - 21 - 63 - 189 - 567",
+"part": 3,
+"seconds": 988,
+"year": 2021,
+"art": "e2df855284",
+"about": "A generative drone piece created with VCV Rack and the Prism Rainbow module. Used a Scala tuning with the ratios 7:21:63:189:567."
+},
+{
+"id": "quad-fibonacci-harmony-freeze-lfo-4-050121",
+"title": "Quad Fibonacci Harmony Freeze LFO 4 050121",
+"part": 1,
+"seconds": 665,
+"year": 2021,
+"art": "192fb421d6",
+"about": "Quadruple Frozen Fibonacci chords (G over C) and filtered."
+},
+{
+"id": "random-dual-glitch-drone-051021",
+"title": "Random Dual Glitch Drone 051021",
+"part": 1,
+"seconds": 352,
+"year": 2021,
+"art": "2255cbb619",
+"about": "Another multi LFO generative frozen capture."
+},
+{
+"id": "surge-double-filter-drone-021321",
+"title": "Surge Double Filter Drone 021321",
+"part": 3,
+"seconds": 396,
+"year": 2021,
+"art": "697b6da5c0",
+"about": "Diggin deeper with the Surge Modular and the Scala Tunings. Real cool stuff!"
+},
+{
+"id": "surge-synthesizer-microtonal-wtp-drone-010821",
+"title": "Surge Synthesizer Microtonal WTP Drone 010821",
+"part": 2,
+"seconds": 768,
+"year": 2021,
+"art": "36ce05dd29",
+"about": "Digging into the microtonal awesomeness of the Surge Synth Plugin. Created a harmonic drone based on the Well Tuned Piano Ratios (La Monte Young)."
+},
+{
+"id": "surge-tuning-tools-grid-drone-021021-v4",
+"title": "Surge Tuning Tools Grid Drone - 021021 V4",
+"part": 2,
+"seconds": 624,
+"year": 2021,
+"art": "3671638425",
+"about": "Test sequence working with the Surge Tuning Tools and the WTP tuning broken into triads from the 3 and 7 grid.\n\n*This one is best with speakers instead of headphone. Move your head around and walk the room.\nHeadphones cool too, but you won't get the same harmonic variations from the room cancelations."
+},
+{
+"id": "systems-an-interesting-drone-072221",
+"title": "Systems - an Interesting Drone 072221",
+"part": 2,
+"seconds": 483,
+"year": 2021,
+"art": "f034ffb0a3",
+"about": "An interesting layer of loops that surfaced from letting the machine play for a while. Needed to be captured."
+},
+{
+"id": "vcv-rack-shruti-box-another-v2",
+"title": "VCV Rack Shruti Box (another V2)",
+"part": 2,
+"seconds": 793,
+"year": 2021,
+"art": "ee7e480a70",
+"about": "Working on building a shruti box with VCV Rack. \nGetting there."
+},
+{
+"id": "machine-drone-new-patch-080421",
+"title": "Vocoder Machine Drone Patch 080421",
+"part": 1,
+"seconds": 246,
+"year": 2021,
+"art": "9ee9fc3c27",
+"about": "A new test drone adding the vocoder to the mix. LFOs wired to feed the other."
+},
+{
+"id": "vocoder-yaman-loops-041718",
+"title": "Vocoder Yaman Loops 041718",
+"part": 1,
+"seconds": 433,
+"year": 2021,
+"art": "20f50b63b0",
+"about": "An improvised loop performance based around the notes of Raga Yaman using the EHX Vocoder. Cool sounds!\nMicrotonal guitar and electronics (a bunch of pedals)."
+}
+]
+},
+{
+"name": "LoFi Ambient Drones - Inspired by Vintage New Age Cassettes",
+"kind": "album",
+"year": 2021,
+"tracks": [
+{
+"id": "528hz-lofi-drone-012121",
+"title": "528hz Lofi Drone 012121",
+"part": 2,
+"seconds": 627,
+"year": 2021,
+"art": "d0a3941766",
+"about": "Working with a frozen harmonic drone, I ran it through multiple vinyl record simulator plugins. Then I used Izotope RX to remove the clicks and artifacts that were added. \nWild sounds!"
+},
+{
+"id": "c528-drone-with-harmonics-21-63",
+"title": "C528 Drone with Harmonics 21 & 63",
+"part": 2,
+"seconds": 649,
+"year": 2021,
+"art": "3ade0542c2",
+"about": "Froze a 1|3|7|9|21|63 harmonic drone and processed with randomized resampling and modulation (Reaper Plugins)."
+}
+]
+},
+{
+"name": "LFO Drones",
+"kind": "album",
+"year": 2021,
+"tracks": [
+{
+"id": "artemis-triple-freeze-dual-exp",
+"title": "Artemis Triple Freeze Dual EXP",
+"part": 2,
+"seconds": 544,
+"year": 2021,
+"art": "7db87f0994",
+"about": "A frozen and filtered drone captured in 3 freeze pedals. 042821"
+},
+{
+"id": "lfo-test2-sh-042921",
+"title": "LFO Test#2 S&H 042921",
+"part": 2,
+"seconds": 1113,
+"year": 2021,
+"art": "4872b7f2a6",
+"about": "Working the new SideStep LFO into the system."
+},
+{
+"id": "lfo-test3-050121",
+"title": "LFO Test#3 050121",
+"part": 3,
+"seconds": 638,
+"year": 2021,
+"art": "e6300087c2",
+"about": "Another test using the Side Step LFO to control the filers with S&H."
+},
+{
+"id": "sonuus-lfo-drone-041521",
+"title": "Sonuus LFO Drone 041521",
+"part": 2,
+"seconds": 760,
+"year": 2021,
+"art": "9494347bd8",
+"about": "The foot pedal control for my Wahoo FX pedal stopped working. I was going to yank it out of my board but decided to try some patches using its internal LFO. Actually works well for generative drones."
+}
+]
+},
+{
+"name": "JI Bass Guitar Ambient Drones",
+"kind": "album",
+"year": 2021,
+"tracks": [
+{
+"id": "bass-drone-bigc-lofi-528",
+"title": "Bass Drone BigC - LoFi 528",
+"part": 1,
+"seconds": 662,
+"year": 2021,
+"art": "c8288a1448",
+"about": "A lofi 528hz tuned bass drone created with Freenote 12-tup bass (LowC)."
+},
+{
+"id": "bass-drone-shimmer-3-9-21-63",
+"title": "Bass Drone Shimmer 3 9 21 63",
+"part": 3,
+"seconds": 671,
+"year": 2021,
+"art": "8a86da2714",
+"about": "A frozen drone created with the Freenote 12-tup just-tuned electric bass and processed live through pedals."
+}
+]
+},
+{
+"name": "Fibonacci Harmonies",
+"kind": "album",
+"year": 2021,
+"tracks": [
+{
+"id": "fibonacci-drone-in-g396hz",
+"title": "Fibonacci Drone in G396hz",
+"part": 1,
+"seconds": 581,
+"year": 2021,
+"art": "528865d1dc",
+"about": "A frozen and filtered drone using the harmonics of the Fibonacci series in G 396hz."
+},
+{
+"id": "triple-fibonacci-drone-042821",
+"title": "Triple Fibonacci Drone 042821",
+"part": 2,
+"seconds": 722,
+"year": 2021,
+"art": "df4945ce38",
+"about": "Generative drone with layered loops of harmonic Fibonacci chords."
+}
+]
+},
+{
+"name": "TMF Introductions",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "fred-is-late-090321",
+"title": "Fred Is Late 090321",
+"part": 2,
+"seconds": 405,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+},
+{
+"id": "tmf-jk-0811021-waiting-room",
+"title": "TMF JK 0811021 Waiting Room",
+"part": 1,
+"seconds": 185,
+"year": 2021,
+"art": "e37f539762",
+"about": "Live Recording from the TooManyFrets Jamkazam virtual session Aug 11, 2021."
+},
+{
+"id": "tmf-jk-042821-intermision",
+"title": "TMF JK 042821 Intermision",
+"part": 3,
+"seconds": 276,
+"year": 2021,
+"art": "6ebdeb9e08",
+"about": "ToManyFrets session on Jamkazam 042821."
+},
+{
+"id": "tmf-jk-042421-intro",
+"title": "TMF JK 042421 Intro",
+"part": 1,
+"seconds": 169,
+"year": 2021,
+"art": "481f478258",
+"about": "TooManyFrets Jamkazam Session from 042421."
+},
+{
+"id": "tmf-jk-042821-introduction",
+"title": "TMF JK 042821 Introduction",
+"part": 2,
+"seconds": 133,
+"year": 2021,
+"art": "c0b4829edf",
+"about": "ToManyFrets session on Jamkazam 042821."
+},
+{
+"id": "tmf-jk-051921-waiting-room",
+"title": "TMF JK 051921 Waiting Room",
+"part": 1,
+"seconds": 270,
+"year": 2021,
+"art": "e98793b215"
+},
+{
+"id": "waiting-for-fred-090321",
+"title": "Waiting For Fred 090321",
+"part": 1,
+"seconds": 278,
+"year": 2021,
+"art": "13b5100263",
+"about": "TooManyFrets Jamkazam Session 090321."
+},
+{
+"id": "waiting-room-091721",
+"title": "Waiting Room 091721",
+"part": 3,
+"seconds": 279,
+"year": 2021,
+"art": "118a751997",
+"about": "Recording from the TooManyFrets Session 9/17/21."
+},
+{
+"id": "waiting-room-tmf-jk-091021",
+"title": "Waiting Room TMF JK 091021",
+"part": 3,
+"seconds": 198,
+"year": 2021,
+"art": "b7f937b740",
+"about": "recordings from the TooManyFrets Jamkazam Session 091021."
+},
+{
+"id": "waiting-room-tmf-jk-102821",
+"title": "Waiting Room TMF JK 102821",
+"part": 1,
+"seconds": 132,
+"year": 2021,
+"art": "0f153b92c5",
+"about": "Recordings from the TooManyFrets session on Jamkazam 102821."
+}
+]
+},
+{
+"name": "TMF JK Assorted Jams",
+"kind": "jam",
+"year": 2021,
+"tracks": [
+{
+"id": "tmf-jamkazm-psychobass-020321-mixdown",
+"title": "TMF Jamkazm Psychobass 020321 Mixdown",
+"part": 2,
+"seconds": 492,
+"year": 2021,
+"art": "5e7f2514bc",
+"about": "Crazy Jamkazam night. A lot of bugs in the system.\nFirst run with JPL on the Psychedelic Machine pedal.\nDJ on Bass with Drop C"
+},
+{
+"id": "tmfjk033121-bella-gotta-go",
+"title": "TMF JK 033121 Bella Gotta Go",
+"part": 1,
+"seconds": 3214,
+"year": 2021,
+"art": "64534521fa",
+"about": "TMF Session Jamkazam 033121 - Full set"
+},
+{
+"id": "tmf-jk-052521-detached",
+"title": "TMF JK 052521 Detached",
+"part": 3,
+"seconds": 2241,
+"year": 2021,
+"art": "f1320c845e",
+"about": "Epic improv set from TooManyFrets Jamkazam recording session May 25, 2021."
+},
+{
+"id": "tmf-jk-jump-higher-081821",
+"title": "TMF JK Jump Higher 081821",
+"part": 2,
+"seconds": 2135,
+"year": 2021,
+"art": "9bc2c1c339",
+"about": "Recording from the TooManyFrets Jamkazam virtual session on 081821."
+},
+{
+"id": "tmf-jk-session-071421-dont-miss-a-drop",
+"title": "TMF JK Session 071421 - Don't Miss A Drop",
+"part": 2,
+"seconds": 1338,
+"year": 2021,
+"art": "57734a6b3f",
+"about": "TooManyFrets JamKazam Session from 071421."
+},
+{
+"id": "tmf-jk-sessions-2021-thirty-six-track-stack",
+"title": "TMF JK Sessions 2021 Thirty Six Track Stack",
+"part": 2,
+"seconds": 992,
+"year": 2021,
+"art": "3be51b6e8e",
+"about": "A mix with 36 TMF JK session tracks stacked and mixed for one giant drone."
+}
+]
+},
+{
+"name": "Singles 2020",
+"kind": "single",
+"year": 2020,
+"tracks": [
+{
+"id": "gtr-synth-angular-112020",
+"title": "Guitar Synth Angular Loops",
+"part": 3,
+"seconds": 279,
+"year": 2020,
+"art": "9c8e684769",
+"about": "Added my old GR300 Guitar synth in to the chain and gave it a spin. That thing still blows me away."
+},
+{
+"id": "harmonic_filter_drone_122720",
+"title": "harmonic_filter_drone_122720",
+"part": 2,
+"seconds": 632,
+"year": 2020,
+"art": "78f4a55abb",
+"about": "Harmonic drone frozen and filtered."
+},
+{
+"id": "super-ego-gcplus-bias-test-060920-bass",
+"title": "Super Ego GCPlus - BIAS Test 060920 - BASS Distortion",
+"part": 2,
+"seconds": 343,
+"year": 2020,
+"art": "6512ca5464",
+"about": "Another test with the GCPlus Super Ego Parallel rig. This one with Bass GTR and the Titan  and WMDGeiger for fuzz."
+},
+{
+"id": "super-ego-plus-bias-test-060820",
+"title": "Super Ego Plus - BIAS Test 060820",
+"part": 3,
+"seconds": 244,
+"year": 2020,
+"art": "0665060bc7",
+"about": "Another Ego and GCPlus loor this time testing running the signal live through Peak Bias. Interesting...."
+}
+]
+},
+{
+"name": "Parallel Modulated Pads (Super Ego and GC Plus)",
+"kind": "album",
+"year": 2020,
+"tracks": [
+{
+"id": "plus-ego-stereo-pad-electric-sitar-060820",
+"title": "Plus Ego Stereo Pad Electric Sitar - 060820",
+"part": 2,
+"seconds": 502,
+"year": 2020,
+"art": "fb727ad99f",
+"about": "Another test with the Game Changer Audio Plus and Super Ego Parallel drone modulation rig. This one in a just tuning. (7/6 chord in 528hz)"
+},
+{
+"id": "plus-super-ego-modulated-pad-060720",
+"title": "Plus Super Ego Modulated Pad 060720",
+"part": 2,
+"seconds": 470,
+"year": 2020,
+"art": "f9514cbae1",
+"about": "Here's a track testing out the GameChanger Plus and Super Ego running  in parallel with modulation and delay on their FX sends. Captured a pad i liked and adjusted phase and modulation depth for movement."
+}
+]
+},
+{
+"name": "Singles 2019",
+"kind": "single",
+"year": 2019,
+"tracks": [
+{
+"id": "loop-072219-ah-um",
+"title": "Loop 072219 Ah Um",
+"part": 2,
+"seconds": 533,
+"year": 2019,
+"art": "7a6eab1217",
+"about": "First run thru on a completely reworked pedal board setup.\nRecorded a few phrases into the Boomerang, put the guitar down and did some knob twisting. \n\nFreenote Music JI guitar through various pedals."
+}
+]
+},
+{
+"name": "Singles 2018",
+"kind": "single",
+"year": 2018,
+"tracks": [
+{
+"id": "absinthe-live-singularity-microtonal-acoustic-set-march-9-2018",
+"title": "[[ absinthe ]] Live @Singularity - Microtonal Acoustic Set (March 9, 2018)",
+"part": 3,
+"seconds": 1158,
+"year": 2018,
+"art": "547472fb86",
+"about": "This is a live recording of a set I did at the Singularity Music Series in Kingston, NY March 9th, 2018.\n\nI'm playing an acoustic guitar fretted to the 12-tone ultra plus standard invented by Jon Catler of Freenote Music."
+},
+{
+"id": "basement-drone-frozen_123117",
+"title": "Basement Drone Frozen_123117",
+"part": 3,
+"seconds": 266,
+"year": 2018,
+"art": "f2d0debfe7",
+"about": "Here's a first test with a new pedal configuration for live drone loops. \n\"Freeze\" and layer a few loops and leave the room.\nFreenote Just-Tuned guitar and FX.\n\n123117"
+},
+{
+"id": "capo-at-c-drone-031316",
+"title": "Capo at C# - Drone 031316",
+"part": 3,
+"seconds": 435,
+"year": 2018,
+"art": "f028fd8fe7",
+"about": "Here's a track I originally did for a soundtrack. \nGuitar, pedals, loopers, etc."
+},
+{
+"id": "gonkulated-020218",
+"title": "Gonkulated 020218",
+"part": 3,
+"seconds": 753,
+"year": 2018,
+"art": "f74ab9c025",
+"about": "Giving the Gonkulator RingMod pedal a test drive on the 12-tone Ultra Plus. You get some real wild sounds on a micro-tonal harmonically tuned guitar with the ring mod tuned to the 1/1. \nThanks again Alvaro!\n\nFreenote 12-Tone Ultra Plus through effects and loopers Live."
+},
+{
+"id": "miku-super-disruptor-loop-aug-17th-2018",
+"title": "Miku Super Disruptor Loop - Aug 17th 2018",
+"part": 3,
+"seconds": 632,
+"year": 2018,
+"art": "82f70314b6",
+"about": "Here's a looping peace where I grabbed a microtonal phrase from Miku and processed it in real-time through various filters and fuzz.\n\nAlso featuring the Noise Devices Super Disruptor through an envelope filter."
+},
+{
+"id": "unity-set-run-thru-082016",
+"title": "Unity Set Run Thru 082016",
+"part": 1,
+"seconds": 1172,
+"year": 2018,
+"art": "93e4c6cca8",
+"about": "I was getting my rig together to play this piece at an outdoor fest when the rain came down and shut down the whole day. Since I was there at the studio I decided to record the set for documentation. \n\nGr300 gtr syth and pedals.\nFreenote Just-Tuned gtr\nClimbs up the 'Well Tuned Piano' tuning grid with a hang on the C Super major for a while. \nDig"
+}
+]
+},
+{
+"name": "DJ & Alvaro Basement Hits",
+"kind": "album",
+"year": 2018,
+"tracks": [
+{
+"id": "dj-alvaro-track-1-beneath-the",
+"title": "DJ & Alvaro - Track 1 - Beneath the Earth There are Machines",
+"part": 1,
+"seconds": 1681,
+"year": 2018,
+"art": "913f67021f",
+"artist": "DJAlvaro",
+"about": "Here are a couple of tracks that Alvaro and I cranked out one afternoon in my basement studio. Fun stuff. Gets dark at points. Dig.\n\nAll live. guitar and electronics."
+},
+{
+"id": "dj-alvaro-track-1-fun-at-the",
+"title": "DJ & Álvaro - Track 1 - Fun at the Casino",
+"part": 3,
+"seconds": 2482,
+"year": 2018,
+"art": "913f67021f",
+"artist": "DJAlvaro",
+"about": "Here are a couple of tracks that Álvaro Domene and I cranked out one afternoon in my basement studio. Fun stuff. Gets dark at points. Dig.\n\nAll live. guitar and electronics."
+}
+]
+},
+{
+"name": "piezo shruti box drones 010316",
+"kind": "album",
+"year": 2016,
+"tracks": [
+{
+"id": "shruti-box-and-guitar-drone-live-piezo-mics-through-pedals",
+"title": "Shruti Box and Guitar Drone (Live piezo mics through pedals)",
+"part": 1,
+"seconds": 830,
+"year": 2016,
+"art": "f56d1603cb",
+"about": "Here's a live performance piece for Vintage Shruti box(tuned to 1:3:7:9 528hz) and  electric guitar with Ebow.\n\nI patched the shruti box out through an extension speaker cabinet placed on its back with the guitar on top of the speaker and then taped piezo mics to the guitar body to pickup the resonance. Then I ran that into my pedal board with various loopers, distortions, filters and delays. All knobs turned in real-time."
+}
+]
+},
+{
+"name": "Singles 2016",
+"kind": "single",
+"year": 2016,
+"tracks": [
+{
+"id": "darbari-loops-excerpt",
+"title": "Darbari Loops - Excerpt",
+"part": 3,
+"seconds": 268,
+"year": 2016,
+"art": "b9dfd53cff",
+"about": "Here's a short excerpt from an ambient piece i'm working on based on Raga Darbari.\n\nI'm using the old GR300 guitar synthesizer with a FreeNote 24-Fret Just Intonation guitar to build up the micro-tonal drones and fat pads. (freenotemusic.com)\n\nintervals: 1/1, 9/8, 7/6, 21/16, 11/8, 3/2, 99/64, 7/4, 2/1"
+},
+{
+"id": "drone-box-phrase-loops-v2",
+"title": "Drone Box Phrase Loops V2",
+"part": 2,
+"seconds": 434,
+"year": 2016,
+"art": "fbd36d457e",
+"about": "A drone created in Csound using the Moogladder Filter's resonance to squeeze out some fat harmonics."
+},
+{
+"id": "mantic-flex-big-wall-of-loops",
+"title": "Mantic Flex Mini - Big Wall of Loops",
+"part": 3,
+"seconds": 341,
+"year": 2016,
+"art": "5418f68ff6",
+"about": "Just got back from NAMM 2016 where I managed to pick up a Mantic Flex (mini). Amazing pedal. I spent some time with it today and put it through some loops. \nThis pedal is huge.\nThanks Freddie!\nGuitar -> pedals in picture (Mantic) -> Boomerang -> Fender amps (Live)"
+},
+{
+"id": "strum-stick-drone-with-tenor-ukulele-solo",
+"title": "Strum Stick Drone with Tenor Ukulele Solo",
+"part": 3,
+"seconds": 257,
+"year": 2016,
+"art": "de5cb505bd",
+"about": "Here's a track for drone and tenor uke that I recorded for an upcoming documentary film. \n\nI first created the space drone by looping a strum stick (piezo mic) through my various pedals and then added a uke improv over that to give it some earth. \n\nI'm using a 6-string tenor uke tuned g|Dd|g|Dd for that nice open drone feel."
+}
+]
+},
+{
+"name": "For the Love of Breaking Circuits Preview",
+"kind": "album",
+"year": 2016,
+"tracks": [
+{
+"id": "first-friday-preview-amplified-music-boxes",
+"title": "First Friday Preview - Amplified Music Boxes",
+"part": 1,
+"seconds": 692,
+"year": 2016,
+"art": "513ab9dcca",
+"about": "Piezo contact mics attached to music boxes and then run through various effect pedals and looped into destruction."
+},
+{
+"id": "first-friday-preview-optical-theremin",
+"title": "First Friday Preview - Optical Theremin",
+"part": 3,
+"seconds": 517,
+"year": 2016,
+"art": "cef0a5dd13",
+"about": "Here's a preview of a track I'll be performing LIVE at the event \"For the Love of Breaking Circuits\" happening in Jersey City on 3/4/16 --> details here: jcfridays.com/bergen-hill-soundi…breaking-circuits/\n\nNoise Devices Optical Theremin through various destructive pedals and loops. \n\nIf this had an official title it would be \"separation - falling from the nest\""
+},
+{
+"id": "first-friday-preview-shnth-in-space",
+"title": "First Friday Preview - Shnth in Space",
+"part": 3,
+"seconds": 743,
+"year": 2016,
+"art": "60591081fb",
+"about": "Here's a preview of a track I'll be performing LIVE at the event \"For the Love of Breaking Circuits\" happening in Jersey City on 3/4/16 --> details here: jcfridays.com/bergen-hill-soundi…breaking-circuits/\n\nShnth improv using a set of patches originally created by Mathew Ashmore from the Shnth Inforumers Sound collection.\n\nYou need a Shnth:"
+}
+]
+},
+{
+"name": "031415 Pie day",
+"kind": "album",
+"year": 2015,
+"tracks": [
+{
+"id": "pie-day-31415-sounds-for-shruti-box-and-white-noise-generator",
+"title": "Pie Day 3/14/15 Sounds for Shruti Box and White Noise Generator",
+"part": 1,
+"seconds": 976,
+"year": 2015,
+"art": "1f0166efb8",
+"about": "Here's a piece I put together for Pie Day 2015. It's a live improv for Shruti box (Vintage Saraang 5 string), White Noise machine (Marsona 1200) and various pedals through two fender amps.\n\nThe shruti box was tuned to a 528hz fundamental but octave reduced to fit into the range that that old Saraang could generate:\n66hz \n132hz\n(132 × 3.1415 ≈ 414.68) octave reduced to 207.34\n(207.34 x 3.1415 ≈ 651.36) octave reduced to 162.84\n(162.84 x 3.1415 ≈ 511.56) octave reduced to 127.89"
+}
+]
+},
+{
+"name": "Singles 2015",
+"kind": "single",
+"year": 2015,
+"tracks": [
+{
+"id": "ambient-acoustic-harmonic-g396hz-freeze",
+"title": "Ambient Acoustic Harmonic G396hz Freeze",
+"part": 1,
+"seconds": 486,
+"year": 2015,
+"art": "ba63fa7b41",
+"about": "Here's an ambient acoustic 12-Ton Ultra Plus just-intonation guitar and looper improv in G396hz (Open C528hz tuning but with a capo on the G)."
+},
+{
+"id": "ambient-ebow-stacked-loops-13792163",
+"title": "Ambient Ebow Stacked Loops 1:3:7:9:21:63",
+"part": 2,
+"seconds": 219,
+"year": 2015,
+"art": "1b86a04611",
+"about": "Here's a composition using the Ebow, my Freenote 12-tup just tuned-guitar and a looper to stack up the intervals 1:3:7:9:21:63. \n\nI like how the looper has those added pulses when the loop restarts. Also notice the slight clicking of the pedals being worked."
+},
+{
+"id": "psychedelic-acoustic-improv-31415-harmony-sovereign",
+"title": "Psychedelic Acoustic Improv 3/14/15 - Harmony Sovereign",
+"part": 2,
+"seconds": 676,
+"year": 2015,
+"art": "d8c2e34ef1",
+"about": "I recently started working on some slide acoustic stuff and decided to run my old Harmony Sovereign through the pedals. Open DADF#AD tuning.\n\nI'll have to do a video of one of these someday. There's a lot of action going on with the feet tweakin the Nose Pedal, volume pedals, loops and GloKnobs. It's like a dance piece."
+}
+]
+},
+{
+"name": "Singles 2014",
+"kind": "single",
+"year": 2014,
+"tracks": [
+{
+"id": "polyrhythmic-phrases-in-cube-number-harmonies-part1",
+"title": "Polyrhythmic Phrases in Cube Number Harmonies PART1",
+"part": 3,
+"seconds": 771,
+"year": 2014,
+"art": "49ed194936",
+"about": "A drone composition created using polyrhythmic phrases for form and cube related numbers for all pitches. This would also be an example of Harmonic Rhythm since the ratios of the pitches are also connected to their repetitions in time.  The full length version is around 26 minutes.\n\nCreated in CSound"
+},
+{
+"id": "rissets-arpeggio-with-1618-above-and-below-128hz",
+"title": "Risset's Arpeggio with 1.618 above and below 128hz",
+"part": 1,
+"seconds": 478,
+"year": 2014,
+"art": "8f8a2fc85a",
+"about": "Here's an experiment that takes three tones (128hz, 128hz*1.168 above and 128hz*.618 below)with a Risset Arpeggio applied to them also tuned to 1.618. \nThe two 1.168 multiples glissando to the other from left to right over the timeof the piece. Makes for some great textural beating as they cross and merge.\n \nCreated in CSound with the help of Bain's Risset Arpeggios paper.\nSome FX applied afterwards."
+},
+{
+"id": "tetractys-risset-528",
+"title": "Tetractys Risset 528",
+"part": 2,
+"seconds": 480,
+"year": 2014,
+"art": "bff5adf7a8",
+"about": "Here is a composition based on the number 528 and Pythagorean Tetractys utilizing Risset's arpeggios to create some very interesting textures. Created in Csound."
+}
+]
+},
+{
+"name": "31EDO Triads 061613",
+"kind": "album",
+"year": 2013,
+"tracks": [
+{
+"id": "tricesimoprimal-and-its",
+"title": "Tricesimoprimal and its Closest Just Intervals - 31tet Guitar and Ebow",
+"part": 2,
+"seconds": 714,
+"year": 2013,
+"art": "c02590a6d1",
+"about": "Break Out the eBow!\n\nHere's an improv working with some of the intervals in 31edo that are close to being just.  (all less than 2 cents off).\nMakes a great scale and some almost \"major\" sounding triads. \n\nThis one focuses on a 7:5, 7:4, and 11:9 triad with the 35th harmonic thrown in for color.\n-------------\nAll ratios below:\n\n2:1     = 1200.0  + 0.0 -->  31/31 = 1200.0  (octave)\n7:4     =  968.8  - 1.1 -->  25/31 =  967.7  (7th harmonic)\n18:11    =  852.6  - 1.0 -->  22/31 =  851.6  (undecimal neutral-6th)\n8:5     =  813.7  - 0.8 -->  21/31 =  812.9  (just minor-6th)\n25:16    =  772.6  + 1.6 -->  20/31 =  774.2  (just augmented-5th)\n10:7     =  617.5  + 1.9 -->  16/31 =  619.4  (septimal large-tritone)\n7:5     =  582.5  - 1.9 -->  15/31 =  580.6  (septimal small-tritone)\n5:4     =  386.3  + 0.8 -->  10/31 =  387.1  (just major-3rd)\n11:9     =  347.4  + 1.0 -->   9/31 =  348.4  (undecimal neutral-3rd)\n8:7     =  231.2  + 1.1 -->   6/31 =  232.3  (septimal tone)\n35:32    =  155.1  - 0.3 -->   4/31 =  154.8  (35th harmonic, 7*5)\n1:1     =    0.0  + 0.0 -->   0/31 =    0.0  (prime)"
+}
+]
+},
+{
+"name": "Singles 2013",
+"kind": "single",
+"year": 2013,
+"tracks": [
+{
+"id": "13limit-7-6-dif-tones-011213",
+"title": "13limit 7.6 dif tones 011213",
+"part": 2,
+"seconds": 494,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A collection of studies in microtonal tunings using sine waves with live processing and looping."
+},
+{
+"id": "arabc-scale-symetric32-011213",
+"title": "Arabic Scale Symmetric 011213",
+"part": 2,
+"seconds": 334,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "In Tune Smithy, this was listed as an Arabic scale preset.\nReminded me of some early Terry Riley sounds so I added the 15ips slap on one side."
+},
+{
+"id": "copy-paste11-65-75-85-95",
+"title": "Copy paste11 65 75 85 95 011213",
+"part": 2,
+"seconds": 170,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A collection of studies in microtonal tunings using sine waves with live processing and looping."
+},
+{
+"id": "loop-2116-74w331256-441256",
+"title": "Loop 2116 74W331256 441256 011213",
+"part": 2,
+"seconds": 186,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A collection of studies in microtonal tunings using sine waves with live processing and looping."
+},
+{
+"id": "pythagorean-fibonacci-growth",
+"title": "Pythagorean Fibonacci Growth 030313",
+"part": 1,
+"seconds": 391,
+"year": 2013,
+"art": "e3ff92c5ad",
+"about": "This one was an experiment using Pythagorean tuning (A=432) and the Fibonacci series for form. Working quite literally, the piece starts with a single 1/1 and slowly makes its way through the full Pythagorean circle of fifths adding each new set of tones base on Fibonacci growth (think Rabbits). On completion of the circle it reaches the octave* only to start the cycle all over again in its new, higher resonance.\n\n*Next time I’ll have to add in the comma.\n-------------------\n500BC Greek Thought\nItalian Numbers\nHigher Resonance"
+},
+{
+"id": "schumann-resonance-216hz",
+"title": "Schumann Resonance 216hz - Symmetric Build",
+"part": 3,
+"seconds": 485,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "The composition is built with a 216hz sine wave and then I slowly add in the other beat frequencies to create a complex set of vibrations and poly rhythms (in you head) and then fading them back out by the end to leave only the single 216hz sine wave. I also added and improvised track using different monaural beats just to keep it interesting."
+},
+{
+"id": "solfeggio-sine-waves-reduced",
+"title": "Solfeggio Sine Waves - Reduced Number Form",
+"part": 1,
+"seconds": 589,
+"year": 2013,
+"art": "6e6a2e5386",
+"about": "I got an email from a friend asking me about Solfeggio Frequencies so I threw the pitches in to Csound and was diggin what I heard. so took it a step further.\n\nReading up on the Solfeggio frequencies (from Wikipedia page - search it) I noticed that an important part is how they reduced (numerology). This seemed like an obvious place to work with in the form. The different frequencies all play out their \"reduced\" numbers literally in length and timing, with the longer tones (dividsion of the max volume) and softer and the shortest louder (1=loudest). Similar idea to Cages \"58\" or many of Morton Feldman's compositions. I really like when these pieces take on their own individual evolution through time and combine to create surprising harmonies (or dissonances) whether you planned it or not. \n\nI'm always curious about the significance of these more \"mystical\" numbers and how they relate to sound and composition. This one practically wrote itself."
+},
+{
+"id": "stacked-4ths-011213",
+"title": "Stacked 4ths 011213",
+"part": 1,
+"seconds": 159,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A collection of studies in microtonal tunings using sine waves with live processing and looping."
+},
+{
+"id": "stacked-4ths-011213-t2",
+"title": "Stacked 4ths 011213 t2",
+"part": 2,
+"seconds": 159,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A collection of studies in microtonal tunings using sine waves with live processing and looping."
+},
+{
+"id": "stockpiled-in-two-parts",
+"title": "Stockpiled in Two Parts",
+"part": 3,
+"seconds": 684,
+"year": 2013,
+"art": "f1fb483d43",
+"about": "I finally took a Sunday afternoon and rebuilt my pedal board from scratch. Here's the results of an improv test drive. \n\nFreenote 12-Tone Ultra Plus Guitar in an open C 7th harmonic tuning(1:3:2:4:7:8). I found that using the 7th harmonic as the root mode gives a pretty good 5:4 and some other interesting notes. \n\nTracked Live to 8 track 1/4\" tape (Tascam 388)"
+},
+{
+"id": "sustainiac-drone-experiment",
+"title": "Sustainiac Drone Experiment",
+"part": 2,
+"seconds": 595,
+"year": 2013,
+"art": "c269ab64eb",
+"about": "I've been working a lot with shruti and drone boxes lately and remembered that I had an original \"screw on\" Sustainiac Model A on the shelf that should to turn any guitar into a great drone machine.\n\nSo I tuned up the open strings of my fretless (tuned low to high  1:3:2:6:7:4) set it on a guitar stand and let the drones fly. The cool part about the Model A is that it lets you dial in upper harmonics as needed. So you can climb pretty high.\n\nI'm going to have to try this with some other tunings next. \n\nAll recorded live through various fuzzes and filters in my pedal board. See image."
+},
+{
+"id": "twpt-stacked-7ths-011913",
+"title": "TWPT stacked 7ths 011913",
+"part": 2,
+"seconds": 194,
+"year": 2013,
+"art": "6ebdeb9e08"
+}
+]
+},
+{
+"name": "Cound Compositions",
+"kind": "album",
+"year": 2013,
+"tracks": [
+{
+"id": "csound-golden-ratio-sines",
+"title": "Csound Golden Ratio Sines",
+"part": 1,
+"seconds": 300,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A Csound Composition traveling through the first 53 primes and their Golden Ratio Partners. Notice the variations in the beating tones and how they seem to get more musical as they evolve up the primes.\nA=426.7\nCSD files coming soon"
+},
+{
+"id": "primes-1-29-in-at-432hz-in-432",
+"title": "Primes 1 - 29 at 432hz in 432 seconds",
+"part": 1,
+"seconds": 432,
+"year": 2013,
+"art": "6ebdeb9e08",
+"about": "A Csound composition created using the overtones of the primes 1-29 and dividing their lengths by that number.\n432hz 1:1 for 432 seconds\nEvery added prime harmonic lasts as long as it's division of 432 and repeat that number of times.\nAll tones fade in at 50% their duration.\nCSD file coming soon. gotta clean my code up."
+}
+]
+},
+{
+"name": "Sbagen Compositions",
+"kind": "album",
+"year": 2013,
+"tracks": [
+{
+"id": "harmonic-phasing-using-sbagen",
+"title": "Harmonic Phasing Using Sbagen",
+"part": 2,
+"seconds": 600,
+"year": 2013,
+"art": "96e3736f25",
+"about": "On overtone drone composition using Sbagen to phase the different harmonics (1,3,5,7,9,11,13,15) proportionally. more to come."
+},
+{
+"id": "phi-harmonic-build-1-618",
+"title": "Phi Harmonic Build (1.618)",
+"part": 2,
+"seconds": 600,
+"year": 2013,
+"art": "20215b303a",
+"about": "Another sine wav composition using Sbagen to create a harmonic drone with all entrainment frequencies set to Phi (1.618).\n\nEx: 1:1 has entrainment freq of 1.618 and 3/2 has entrainment freq of 2.427 (or 1.5 x 1.618) and 5/4 has entrainment freq of 2.0225 (or 1.25 x 1.618) and the same for ratios 7/4, 9/8, 11/8, 13/8, 15/8"
+}
+]
+},
+{
+"name": "Subharmonic Explorations",
+"kind": "album",
+"year": 2013,
+"tracks": [
+{
+"id": "sub-harmonics-010613-1-1",
+"title": "Subharmonic Exploration 1/1",
+"part": 1,
+"seconds": 338,
+"year": 2013,
+"art": "5eb8f01910",
+"about": "1/1 as the root. \nScale: 1/1 16/15 16/13 16/11 16/9"
+},
+{
+"id": "sub-harmonics-010613-4-3",
+"title": "Subharmonic Exploration 4/3",
+"part": 3,
+"seconds": 304,
+"year": 2013,
+"art": "5eb8f01910",
+"about": "4/3 as root\nScale: 4/3 8/5 1/1 8/7\nwith 16/15 16/13 16/11 and 16/9 overlaid in places for effect."
+},
+{
+"id": "sub-harmonics-010613-8-7-16-15",
+"title": "Subharmonic Exploration 8/7 over 16/15",
+"part": 2,
+"seconds": 385,
+"year": 2013,
+"art": "5eb8f01910",
+"about": "8/7 over 16/15 in the bass\nScale: 16/15 8/7 16/11 16/9"
+},
+{
+"id": "sub-harmonics-010613-16-15",
+"title": "Subharmonic Exploration 16/15",
+"part": 1,
+"seconds": 308,
+"year": 2013,
+"art": "5eb8f01910",
+"about": "16/15 as root\nScale: 16/15 4/3 8/5 1/1"
+}
+]
+},
+{
+"name": "Singles 2012",
+"kind": "single",
+"year": 2012,
+"tracks": [
+{
+"id": "mooving-the-ee",
+"title": "Mooving the E",
+"part": 1,
+"seconds": 515,
+"year": 2012,
+"art": "1a369e8ceb",
+"about": "Another minmal exercise on 31-tone guitar and looper.\nI was curious to hear what the chord progression would be if I were to choose one note (E) and then moved the chords around that note to climb the harmonic series.\n\nSo take the note E as a 1/1 and then move the chords around it making that E the 3/2, 5/4, 7/4, 9/8, 11/8, 13/8, 15/8 and then back to the E. So the chords around that would be A (3/2), C (5/4), G half-flat (7/4), D (9/8), etc.\n\nThese would be 31-tet intervals and not just intervals., but real close for some of those.\nGreat Progression, cool scale too!"
+},
+{
+"id": "phasing-ripples",
+"title": "Phasing Ripples",
+"part": 2,
+"seconds": 525,
+"year": 2012,
+"art": "b7940ffd77",
+"about": "This idea came about from listening to some of Steve Reich's Phasing pieces like Piano Phase or Violin Phase.  Performed on 31-tone guitar with a Boomerang looper. Using the looper in free (not sync) mode I created a repeating just-minor 9 pattern in the first track and then added the same phrase to the second track. Of course they slowly drift out sync from each other and create some really cool interlocking sounds. Then I added some ebow pads over the top to highlight some of the harmonics happening."
+}
+]
+},
+{
+"name": "19 tone Minor Marwa 011511",
+"kind": "album",
+"year": 2011,
+"tracks": [
+{
+"id": "19tone-minor-mrwa-p2-011511",
+"title": "19 Tone Marwa",
+"part": 3,
+"seconds": 445,
+"year": 2011,
+"art": "6ebdeb9e08",
+"about": "Here are a couple explorations into a really wild mode on the 19-tone (19-tet) guitar. It has both a just-minor (6/5) and almost an 8/7 . It also happens to frame out one of my favorite Indian Raga melodies, Raga Marwa. Loosely interpreted of course."
+}
+]
+},
+{
+"name": "Ambient Loops for Microtonal Guitar",
+"kind": "album",
+"year": 2011,
+"tracks": [
+{
+"id": "five-fifteen-for-19-tet-guitar",
+"title": "Five Fifteen for 19 Tet Guitar",
+"part": 2,
+"seconds": 331,
+"year": 2010,
+"art": "7570ab0cbe",
+"about": "A microtonal loop composition showcasing the 5th and 15th harmonics available on the 19-Tone Guitar combined with the real-time loop manipulation of the Rang3. To help keep things minimal and create some arbitrary contraints, I pre-programmed the Rang with the loops, put the guitar down and used my feet to do the pedal dance."
+},
+{
+"id": "strife",
+"title": "Strife",
+"part": 1,
+"seconds": 519,
+"year": 2010,
+"art": "c80cb1a05a",
+"about": "Loop based microtonal composition using the FreeNote Music 12-Tone Ultra Plus Guitar (freenotemusic.com). This particular piece is in the key of F half flat Lydian which also give a really nice A half flat minor sound. Im currently working on a scale book exploring the tonalities of the FreeNote 12-TUP guitar. DaneSounds.com"
+},
+{
+"id": "e-in-the-21st-harmonic",
+"title": "E and the 21st Harmonic",
+"part": 1,
+"seconds": 677,
+"year": 2011,
+"art": "7a0e404cf9",
+"about": "Another Improvised track for 12-Tone Ultra Plus Guitar and looper (Rang). This one explores a tonality using the 21st harmonic in E (A half flat also the 7th harmonic of B). This gives a very stationary effect that says \"I don't need to go anywhere, I'm fine right here.\""
+},
+{
+"id": "wind-chimes",
+"title": "Wind Chimes",
+"part": 2,
+"seconds": 286,
+"year": 2011,
+"art": "aa11e13608",
+"about": "I'm finding one of the best ways to not overplay when improvising is to put the guitar down and focus on the flow."
+}
+]
+},
+{
+"name": "Singles 2011",
+"kind": "single",
+"year": 2011,
+"tracks": [
+{
+"id": "the-dissection",
+"title": "The Dissection",
+"part": 1,
+"seconds": 330,
+"year": 2011,
+"art": "6ebdeb9e08",
+"about": "Here's an exploration into a guitar I recently completed with 12 frets placed over the span of an Octave plus a fifth. Similar to a Bohlen-Pierce tuning but with 12 divisions to the tritave instead of 13. I saw someplace that its called and A12 BP tuning. \n\nsome crazy sounds.\nDig"
+}
+]
+}
+]
+}

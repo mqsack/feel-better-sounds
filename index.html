@@ -27,7 +27,7 @@ h1,h2,p{margin:0}
 #dane{min-height:100%;background:#2f3d1c}#choose{min-height:100%;background:var(--c)}
 #feelings .wide{grid-column:1/-1}
 #dane>*,#choose>*{max-width:640px;margin-inline:auto;padding-inline:20px}
-#dane h1,#choose h1{font-size:34px;line-height:1.1}#dane h2,#choose h2{font-size:18px;margin:20px 0 8px}#dane a{color:inherit}
+#dane h1,#choose h1{font-size:34px;line-height:1.1}#dane h2,#choose h2{font-size:18px;margin:20px 0 8px}#dane a{color:inherit}#dane #toplayer{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}#toplayer svg{width:18px;height:18px}
 .tracks{padding-bottom:32px}.tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:8px 16px;margin-bottom:6px;font-size:18px}
 .tracks small{flex:none;font-size:15px}
 #pick{display:flex;align-items:center;gap:16px;min-height:76px;text-align:left;padding:10px 18px;margin-bottom:14px;border:2px solid var(--ink);border-radius:16px;font-size:22px;font-weight:600;line-height:1.2}
@@ -105,7 +105,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 </main>
 
 <main id="dane" hidden>
-<div style="padding:12px 20px 0"><button class="quiet" id="back3">Back</button></div>
+<div style="padding:12px 20px 0;display:flex;justify-content:space-between;align-items:center"><button class="quiet" id="back3">Back</button><a id="toplayer" href="player/?from=app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Player</a></div>
 <h1>Danesounds</h1><p style="margin-top:10px">Drones and ambient music by Dane J.</p>
 <div id="tracks" class="tracks"></div>
 </main>
@@ -540,6 +540,7 @@ const ro=new ResizeObserver(draw); ro.observe($('wave'));
 window.app={$,open,show,daneReady}; // for sections added below, such as Thick Calves
 window.appTest={sessionFile,mixFile,trackFile,fetchBytes,player,state};
 list(); refresh(); frame(); fromAddress();
+if(location.hash==='#dane'){history.replaceState(null,'',location.pathname+location.search);show('dane')} // back from the player
 
 // ---------- updates: a Home Screen app keeps an old copy and has no refresh button, so look for a new page ourselves ----------
 const rest=doc=>[...doc.querySelectorAll('body style,body script')].map(e=>e.textContent).join('\n');
@@ -549,6 +550,7 @@ async function update(asked){
   const say=t=>{if(asked){$('updatenote').hidden=false;$('updatenote').textContent=t}}; say('Checking');
   try{
     const r=await fetch(location.pathname+location.search,{cache:'reload'}); if(!r.ok)throw 0; // also replaces the browser's saved copy
+    fetch('player/?from=app',{cache:'reload'}).catch(()=>{});
     const text=await r.text(), doc=new DOMParser().parseFromString(text,'text/html');
     if(doc.head.innerHTML===asLoaded[0]&&doc.body.innerHTML.startsWith(asLoaded[1])&&rest(doc)===rest(document)){stale=false;return say('You have the latest version.')}
     stale=true; let tried; try{tried=sessionStorage.getItem('updated-to')}catch{tried=text} // once per version, so it can never loop

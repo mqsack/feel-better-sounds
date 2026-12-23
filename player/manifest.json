@@ -1,0 +1,16 @@
+{
+ "name": "Danesounds",
+ "short_name": "Danesounds",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#171c10",
+ "theme_color": "#171c10",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
