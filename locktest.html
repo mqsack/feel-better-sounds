@@ -19,6 +19,7 @@ button.on{background:#17616a}button small{display:block;font-weight:400}
 <div id="where"></div><p></p><div id="log"></div>
 <audio id="p" playsinline loop></audio>
 <script>
+fetch('./',{cache:'reload'}).catch(()=>{}); // so "Back to the app" opens the newest version
 {
 // 1: an ordinary link to a file. 2: how the app plays a session. 3: how the app plays a blended track.
 const FILE='audio/dane-primes-432.mp3', NAMES=['plain file','app session','blended'], p=document.getElementById('p'), buttons=[...document.querySelectorAll('[data-t]')];

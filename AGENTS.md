@@ -46,6 +46,8 @@ anything from the private repo except finished sounds.
 - Shared favorites travel inside the link itself (`#fav=` plus base64 JSON); nothing is uploaded. `readLink`
   treats a link as untrusted: keep its limits on names, tones and levels, and show its text only with
   `textContent`. Links already sent must keep working, so the id and order rule above covers them too.
+- iPhone Home Screen apps hold on to an old page, so the app compares itself with the live page whenever it
+  is opened (`update`) and reloads if they differ and nothing is playing. No version number to maintain.
 - `window.claude` code at the end of the script is for a copy hosted on claude.ai. It does nothing here.
 
 ## Thick Calves

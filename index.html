@@ -95,6 +95,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <div id="favtools"><button id="shareall">Share all</button><button id="openpaste">Add from a link</button></div>
 <form id="paste" hidden><input id="pasted" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here" aria-label="Shared link"><button>Add</button></form><p id="pastenote" role="status" hidden></p></details>
 <footer><button id="openpower">Power mode: set your own frequencies</button>
+<button id="update" style="margin-top:8px">Check for updates</button><p id="updatenote" role="status" hidden></p>
 <p>For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor first if you have epilepsy or a seizure history.</p><p>On iPhone, use a normal Safari tab. In a private tab, sound stops when the phone locks and favorites are lost when you close it. Still stopping? <a href="locktest.html" style="color:inherit">Run the lock test</a>.</p></footer>
 </main>
 
@@ -143,6 +144,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <audio id="player" playsinline></audio>
 <script>
 {
+const asLoaded=[document.head.innerHTML,document.body.innerHTML]; // before anything changes, for the update check
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
 const FEELINGS=[
 {id:'calm',band:'Alpha',name:'Calm me down',c:'#17616a',about:'Breathe with the circle: in for 4, out for 6. Soft music and a 9.3 Hz beat sit underneath.',breathe:true,art:'<circle cx="75" cy="40" r="46"/><circle cx="75" cy="40" r="30"/><circle cx="75" cy="40" r="14"/>'},
@@ -175,7 +177,7 @@ async function sessionFile(id,minutes,progress){
 }
 
 // ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
-const player=$('player'); let DANE=[],picked=null,band=-1,strength=1,swap=0,current,url,job=0,ready=false,minutes=10;
+const player=$('player'); let stale=false,checked=0,DANE=[],picked=null,band=-1,strength=1,swap=0,current,url,job=0,ready=false,minutes=10;
 const silence=(()=>{const n=800,b=new DataView(new ArrayBuffer(44+n*2));header(b,8000,1,n);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
 function header(v,rate,ch,n){
   const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -291,7 +293,7 @@ function frame(){
 
 // ---------- simple screens ----------
 $('feelings').innerHTML=FEELINGS.map((f,i)=>`<button data-i="${i}" style="--c:${f.c}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMin slice" fill="#fff" fill-opacity=".14" aria-hidden="true">${f.art}</svg><span>${f.name}</span></button>`).join('');
-function show(id){for(const v of all('body>main'))v.hidden=v.id!==id;scrollTo(0,0);if(id==='power')refresh()}
+function show(id){for(const v of all('body>main'))v.hidden=v.id!==id;scrollTo(0,0);if(id==='power')refresh();if(id==='home'&&stale)update()}
 function open(item){
   if(current!==item){stop();picked=null;band=-1} $('favform').hidden=true; current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
   options(); show('session');
@@ -330,7 +332,7 @@ $('bandpick').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&band!==+b.d
 $('strength').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&strength!==+b.dataset.s){strength=+b.dataset.s;rebeat()}};
 $('back3').onclick=()=>show('home');
 // Dane's tracks: his own section, and a choice under the feeling each one suits.
-const daneReady=fetch('dane.json').then(r=>r.ok?r.json():[]).then(tracks=>{
+const daneReady=fetch('dane.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(tracks=>{
   DANE=tracks; if(!tracks.length)return;
   $('feelings').insertAdjacentHTML('beforeend','<button class="wide" id="opendane" style="--c:#2f3d1c"><svg viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" aria-hidden="true"><path d="M60 30Q80 2 100 30T140 30T180 30T220 30M60 30Q80 58 100 30T140 30T180 30T220 30M60 30Q80 16 100 30T140 30T180 30T220 30M60 30Q80 44 100 30T140 30T180 30T220 30"/></svg><span>Danesounds</span></button>');
   const groups=[...FEELINGS.map(f=>[f.id,f.name]),['tunings','528, 432 and other tunings']];
@@ -533,6 +535,22 @@ const ro=new ResizeObserver(draw); ro.observe($('wave'));
 window.app={$,open,show,daneReady}; // for sections added below, such as Thick Calves
 window.appTest={sessionFile,mixFile,trackFile,fetchBytes,player,state};
 list(); refresh(); frame(); fromAddress();
+
+// ---------- updates: a Home Screen app keeps an old copy and has no refresh button, so look for a new page ourselves ----------
+const rest=doc=>[...doc.querySelectorAll('body style,body script')].map(e=>e.textContent).join('\n');
+const idle=()=>!$('home').hidden&&!player.getAttribute('src')&&!living&&$('incoming').hidden&&!$('pasted').value&&!location.hash;
+async function update(asked){
+  if(window.claude||!asked&&(document.hidden||!stale&&Date.now()-checked<60000))return; checked=Date.now();
+  const say=t=>{if(asked){$('updatenote').hidden=false;$('updatenote').textContent=t}}; say('Checking');
+  try{
+    const r=await fetch(location.pathname+location.search,{cache:'reload'}); if(!r.ok)throw 0; // also replaces the browser's saved copy
+    const text=await r.text(), doc=new DOMParser().parseFromString(text,'text/html');
+    if(doc.head.innerHTML===asLoaded[0]&&doc.body.innerHTML.startsWith(asLoaded[1])&&rest(doc)===rest(document)){stale=false;return say('You have the latest version.')}
+    stale=true; let tried; try{tried=sessionStorage.getItem('updated-to')}catch{tried=text} // once per version, so it can never loop
+    if(asked||idle()&&tried!==text){try{sessionStorage.setItem('updated-to',text)}catch{} say('Updating'); location.reload()}else if(tried===text)stale=false;
+  }catch{say('Could not check. Are you online?')}
+}
+document.addEventListener('visibilitychange',()=>update()); $('update').onclick=()=>update(true); update();
 
 // ---------- a new version on claude.ai reloads the page: go back to the same place and moment ----------
 function snapshot(){
