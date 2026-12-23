@@ -52,8 +52,8 @@ anything from the private repo except finished sounds.
 
 ## Thick Calves
 
-A joke section by Dane J, meant to be temporary. All of it sits between the two `THICK CALVES` marks near the
-end of `index.html`; delete that block, and this note, to remove it.
+A joke section by Dane J, and a permanent part of the app: do not remove it. All of it sits between the two
+`THICK CALVES` marks near the end of `index.html`.
 
 ## Dane J's tracks
 
