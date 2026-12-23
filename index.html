@@ -37,6 +37,10 @@ h1,h2,p{margin:0}
 .music #stage{min-height:150px}.music #circle,.music #cue{zoom:.72}
 #mine{padding:0 20px 12px}#minenote{font-size:15px}.mix small{display:block;font-size:14px}.mix button:first-child{min-height:60px;font-size:19px;font-weight:600;line-height:1.25}.mix small{font-weight:400}#mine h2{font-size:18px;margin-bottom:8px}
 .mix{display:flex;gap:8px;margin-bottom:8px}.mix button:first-child{flex:1;text-align:left;padding:8px 16px}.mix button+button{padding:0 14px}
+#incoming{margin:0 20px 20px;padding:16px;border:2px solid var(--ink);border-radius:16px}#incoming h2{font-size:22px;line-height:1.2}#incoming li small{display:block;font-size:14px}#incoming ul{margin:10px 0 14px;padding-left:20px}#incoming li{margin-bottom:6px}
+#incoming div{display:flex;gap:8px}#incoming .solid{flex:1}#incoming button+button{min-height:60px;border-radius:30px;padding:0 20px}
+.mix .share{display:grid;place-items:center;min-width:48px}.mix .share svg{width:22px;height:22px}#shareall{width:100%;margin-bottom:8px}
+#paste{display:flex;gap:8px;margin-top:8px}#paste input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#home #paste button{width:auto;padding:0 20px}#openpaste{margin-top:8px}
 #home footer{padding:12px 20px 24px}
 #home footer button{width:100%}
 #home footer p{font-size:14px;color:var(--dim);margin-top:12px}
@@ -80,9 +84,12 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 
 <main id="home">
 <h1>How do you want to feel?</h1>
-<section id="mine" hidden><h2>My favorites</h2><div id="mixes"></div><p id="minenote" role="status"></p></section>
+<section id="incoming" hidden><h2></h2><ul></ul><div><button class="solid" id="keep">Save</button><button id="skip">No thanks</button></div></section>
+<section id="mine" hidden><h2>My favorites</h2><div id="mixes"></div><button id="shareall">Share all my favorites</button><p id="minenote" role="status"></p></section>
 <div id="feelings"></div>
 <footer><button id="openpower">Power mode: set your own frequencies</button>
+<button id="openpaste">Add favorites from a link</button>
+<form id="paste" hidden><input id="pasted" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here" aria-label="Shared link"><button>Add</button></form><p id="pastenote" role="status" hidden></p>
 <p>For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor first if you have epilepsy or a seizure history.</p><p>On iPhone, use a normal Safari tab. In a private tab, sound stops when the phone locks and favorites are lost when you close it. Still stopping? <a href="locktest.html" style="color:inherit">Run the lock test</a>.</p></footer>
 </main>
 
@@ -442,16 +449,70 @@ $('favform').onsubmit=e=>{e.preventDefault(); const name=$('favname').value.trim
   const old=favs.findIndex(x=>x.name===name); if(old<0)favs.unshift(f);else favs[old]=f;
   const kept=store(FKEY,favs); navigator.storage?.persist?.().catch(()=>{}); $('favname').blur(); $('favform').hidden=true; list(); buttons();
   $('note').textContent=kept?`Saved. "${name}" is at the top of the first screen.`:'Kept for now, but this browser will not remember it.'};
-function row(name,details,play,drop){
+function row(name,details,play,drop,send){
   const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'),m=document.createElement('small'); row.className='mix';
   a.textContent=name; m.textContent=details; a.append(m); a.onclick=play; d.textContent='Remove'; d.setAttribute('aria-label','Remove '+name);
-  d.onclick=()=>{if(d.textContent!=='Sure?'){d.textContent='Sure?';setTimeout(()=>d.textContent='Remove',3000);return}drop();list()}; row.append(a,d); return row;
+  d.onclick=()=>{if(d.textContent!=='Sure?'){d.textContent='Sure?';setTimeout(()=>d.textContent='Remove',3000);return}drop();list()};
+  const s=document.createElement('button'); s.className='share'; s.setAttribute('aria-label','Share '+name); s.onclick=send;
+  s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  row.append(a,s,d); return row;
 }
 function list(){
-  $('mine').hidden=!mixes.length&&!favs.length;
-  $('mixes').replaceChildren(...favs.map((f,i)=>row(f.name,favDetails(f),()=>playFav(f),()=>{favs.splice(i,1);store(FKEY,favs)})),
-    ...mixes.map((x,i)=>row(x.name,describe(x.mix).replace(/\. Plays.*/,''),()=>{open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix})},()=>{mixes.splice(i,1);store(MKEY,mixes)})));
+  $('mine').hidden=!mixes.length&&!favs.length; $('shareall').hidden=mixes.length+favs.length<2;
+  $('mixes').replaceChildren(...favs.map((f,i)=>row(f.name,favDetails(f),()=>playFav(f),()=>{favs.splice(i,1);store(FKEY,favs)},()=>share([f],[]))),
+    ...mixes.map((x,i)=>row(x.name,describe(x.mix).replace(/\. Plays.*/,''),()=>{open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix})},()=>{mixes.splice(i,1);store(MKEY,mixes)},()=>share([],[x]))));
 }
+
+// ---------- sharing favorites: everything is in the link itself, after #fav=, so nothing is uploaded ----------
+async function share(f,m){
+  const bytes=new TextEncoder().encode(JSON.stringify({f,m})), code=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const link=location.origin+location.pathname+'#fav='+code, say=t=>$('minenote').textContent=t; say('');
+  if(navigator.share)try{return await navigator.share({title:'Feel better sounds',url:link})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(link);say('Link copied. Paste it into a message.')}catch{prompt('Copy this link and send it:',link)}
+}
+// Links come from other people, so keep only known fields with sensible values, loudness above all.
+function readLink(text){
+  const code=/#fav=([\w-]+)/.exec(text)?.[1]; if(!code)return null;
+  try{
+    const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+    const name=x=>typeof x?.name==='string'?x.name.trim().slice(0,40):'', arr=a=>Array.isArray(a)?a.slice(0,100):[], known=id=>typeof id==='string'&&(!DANE.length||DANE.some(t=>t.id===id));
+    const f=arr(d.f).filter(x=>name(x)&&(x.dane!==undefined?known(x.dane):FEELINGS.some(y=>y.id===x.id)&&(x.sound===undefined||known(x.sound)))).map(x=>({
+      name:name(x),...(x.dane?{dane:x.dane}:{id:x.id}),...(x.sound&&!x.dane?{sound:x.sound}:{}),band:BANDS[x.band]?+x.band:-1,strength:STRENGTH[x.strength]?+x.strength:1,
+      minutes:['loop','voice','once'].includes(x.minutes)||Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=600?x.minutes:10}));
+    const m=arr(d.m).filter(x=>name(x)&&valid(x.mix)&&['l','r'].every(k=>x.mix[k]>=MIN&&x.mix[k]<=MAX)&&['ll','rl','bl'].every(k=>x.mix[k]>=0&&x.mix[k]<=100))
+      .map(x=>({name:name(x),mix:Object.fromEntries(Object.keys(state).map(k=>[k,x.mix[k]]))}));
+    return f.length+m.length?{f,m}:null;
+  }catch{return null}
+}
+let incoming=null;
+function offer(got){
+  incoming=got; $('incoming').hidden=!got; if(!got)return;
+  const n=got.f.length+got.m.length, item=(name,details)=>{const li=document.createElement('li'),sm=document.createElement('small');li.textContent=name;sm.textContent=details;li.append(sm);return li};
+  $('incoming').querySelector('h2').textContent=n===1?'Someone shared a favorite with you':`Someone shared ${n} favorites with you`; $('keep').textContent=n===1?'Save it':'Save all '+n;
+  $('incoming').querySelector('ul').replaceChildren(...got.f.map(f=>item(f.name,favDetails(f))),...got.m.map(m=>item(m.name,describe(m.mix).replace(/\. Plays.*/,''))));
+}
+// Never replace someone's own favorite: the same one is skipped, a different one with the same name gets a number.
+function merge(mine,theirs){
+  const same=(a,b)=>{const k=x=>JSON.stringify(Object.entries(x.mix||x).filter(e=>e[0]!=='name'&&e[1]!==undefined).sort());return k(a)===k(b)}; let added=0;
+  for(const x of theirs){
+    const base=x.name.replace(/ \(\d+\)$/,''), named=y=>y.name.replace(/ \(\d+\)$/,'')===base; if(mine.some(y=>named(y)&&same(x,y)))continue;
+    let name=x.name; for(let i=2;mine.some(y=>y.name===name);i++)name=`${base} (${i})`; mine.push({...x,name}); added++;
+  } return added;
+}
+const clearLink=()=>{if(/^#fav=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+$('keep').onclick=()=>{
+  const n=merge(favs,incoming.f)+merge(mixes,incoming.m), a=store(FKEY,favs), b=store(MKEY,mixes); navigator.storage?.persist?.().catch(()=>{});
+  offer(null); clearLink(); list(); $('minenote').textContent=!(a&&b)?'Kept for now, but this browser will not remember it.':n?`Saved ${n===1?'1 favorite':n+' favorites'}. Tap to play.`:'You already had this saved.'; $('mine').scrollIntoView({block:'start'})};
+$('shareall').onclick=()=>share(favs,mixes); $('skip').onclick=()=>{offer(null);clearLink()};
+async function fromAddress(){
+  if(!/^#fav=/.test(location.hash))return; await daneReady; const got=readLink(location.hash), busy=!!player.getAttribute('src')||living;
+  offer(got); if(!got){clearLink();$('pastenote').hidden=false;$('pastenote').textContent=BADLINK} if(!busy)show('home');else if(got)$('note').textContent='Shared favorites are waiting on the first screen.';
+}
+const BADLINK='That link has no favorites this app can use. Copy the whole link and try again.';
+addEventListener('hashchange',fromAddress);
+$('openpaste').onclick=()=>{$('paste').hidden=!$('paste').hidden;$('pastenote').hidden=true;if(!$('paste').hidden)$('pasted').focus()};
+$('paste').onsubmit=async e=>{e.preventDefault();await daneReady;const got=readLink($('pasted').value); $('pastenote').hidden=!!got; if(!got)return $('pastenote').textContent=BADLINK;
+  $('pasted').value='';$('pasted').blur();$('paste').hidden=true;offer(got);scrollTo(0,0)};
 $('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
   if(!name){$('pnote').textContent='Give the mix a name first.';$('mixname').focus();return}
   const old=mixes.findIndex(x=>x.name===name), item={name,mix:{...state}}; if(old<0)mixes.push(item);else mixes[old]=item;
@@ -460,7 +521,7 @@ $('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
 const ro=new ResizeObserver(draw); ro.observe($('wave'));
 window.app={$,open,show,daneReady}; // for sections added below, such as Thick Calves
 window.appTest={sessionFile,mixFile,trackFile,fetchBytes,player,state};
-list(); refresh(); frame();
+list(); refresh(); frame(); fromAddress();
 
 // ---------- a new version on claude.ai reloads the page: go back to the same place and moment ----------
 function snapshot(){

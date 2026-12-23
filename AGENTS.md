@@ -43,6 +43,9 @@ anything from the private repo except finished sounds.
 - Favorites (`favs-v1`) and power mode mixes (`mixes-v1`, `mix-v1`) are in each person's browser. Changing
   the keys or their shape loses them. A favorite refers to a track by its `id`, a beat by its place in
   `BANDS` and a strength by its place in `STRENGTH`, so do not rename ids or reorder those lists.
+- Shared favorites travel inside the link itself (`#fav=` plus base64 JSON); nothing is uploaded. `readLink`
+  treats a link as untrusted: keep its limits on names, tones and levels, and show its text only with
+  `textContent`. Links already sent must keep working, so the id and order rule above covers them too.
 - `window.claude` code at the end of the script is for a copy hosted on claude.ai. It does nothing here.
 
 ## Thick Calves
