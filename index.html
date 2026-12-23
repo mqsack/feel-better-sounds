@@ -35,11 +35,16 @@ h1,h2,p{margin:0}
 #beats{margin-bottom:14px}#beats h2{font-size:18px;margin-bottom:6px}#bandpick,#strength{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#strength{margin-top:6px}
 #bandpick button{min-height:54px;font-size:17px;line-height:1.2;padding:4px}#bandpick small{display:block;font-size:13px}
 .music #stage{min-height:150px}.music #circle,.music #cue{zoom:.72}
-#mine{padding:12px 20px 0}#mine summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:#fff3;cursor:pointer;list-style:none;touch-action:manipulation}
-#mine summary::-webkit-details-marker{display:none}#mine summary svg{width:20px;height:20px}#mine[open] summary svg{transform:rotate(180deg)}#mixes{margin-top:8px}#minenote,#pastenote{font-size:14px}
-.mix{display:flex;gap:4px;margin-bottom:4px}.mix button{border-radius:10px;font-size:13px}.mix .play{flex:1;overflow:hidden;text-align:left;padding:4px 12px;font-size:15px;font-weight:600;line-height:1.25}.mix small{display:block;font-size:12px;font-weight:400}
-.mix .play span{display:block;width:max-content;white-space:nowrap}.mix .far span{animation:slide var(--t) ease-in-out infinite alternate}@keyframes slide{0%,20%{transform:none}80%,100%{transform:translateX(var(--far))}}
-@media (prefers-reduced-motion:reduce){.mix .far span{animation:none;width:auto;white-space:normal}}
+.tile{position:relative;overflow:hidden;display:flex;align-items:end;width:100%;min-height:150px;border-radius:0;text-align:left;padding:16px;font-size:21px;font-weight:600;line-height:1.15;cursor:pointer;list-style:none;touch-action:manipulation}
+.tile::-webkit-details-marker{display:none}.tile>*{position:relative}.tile small{display:block;font-size:15px;font-weight:400;line-height:1.3;margin-top:4px}.tile .art{position:absolute;inset:0;width:100%;height:100%}
+#openpower{background:linear-gradient(90deg,#a8331f 50%,#17616a 50%)}#openpower .art{height:62%}#openpower .art path{vector-effect:non-scaling-stroke;animation:drift 9s linear infinite}#openpower .art path+path{animation-duration:6s}@keyframes drift{to{transform:translateX(-50px)}}
+#mine{background:#57307f}#mine .chev{width:26px;height:26px;margin-left:auto;transition:transform .2s}#mine[open] .chev{transform:rotate(180deg)}
+.heart{transform-box:fill-box;transform-origin:center}#mine[open] .heart{animation:beat 1.6s ease-in-out infinite}.heart+.heart{animation-delay:.2s!important}@keyframes beat{0%,40%,100%{transform:none}12%{transform:scale(1.14)}24%{transform:scale(1.02)}32%{transform:scale(1.08)}}
+#minebody{max-width:640px;margin:auto;padding:4px 16px 16px}
+#minenote,#pastenote{font-size:14px}
+.mix{display:flex;gap:4px;margin-bottom:6px}.mix button{border-radius:10px;font-size:13px}.mix .play{position:relative;flex:1;overflow:hidden;min-height:50px;background:var(--c);text-align:left;padding:4px 12px 4px 40px;font-size:15px;font-weight:600;line-height:1.25}.mix small{display:block;font-size:12px;font-weight:400}
+.mix .play::before{content:'';position:absolute;z-index:1;inset:0 auto 0 0;width:36px;background:#fff;clip-path:polygon(14px calc(50% - 7px),26px 50%,14px calc(50% + 7px))}.mix .play::after{content:'';position:absolute;inset:0 auto 0 0;width:36px;background:var(--c)}.mix .play span{display:block;width:max-content;white-space:nowrap}.mix .far span{animation:slide var(--t) ease-in-out infinite alternate}@keyframes slide{0%,20%{transform:none}80%,100%{transform:translateX(var(--far))}}
+@media (prefers-reduced-motion:reduce){#openpower .art path,#mine[open] .heart{animation:none}.mix .far span{animation:none;width:auto;white-space:normal}}
 .mix .share,.mix .drop{flex:none;display:grid;place-items:center;width:44px;padding:0}.mix svg{width:18px;height:18px}
 #incoming{margin:0 20px 20px;padding:16px;border:2px solid var(--ink);border-radius:16px}#incoming h2{font-size:22px;line-height:1.2}#incoming li small{display:block;font-size:14px}#incoming ul{margin:10px 0 14px;padding-left:20px}#incoming li{margin-bottom:6px}
 #incoming div{display:flex;gap:8px}#incoming .solid{flex:1}#incoming button+button{min-height:60px;border-radius:30px;padding:0 20px}
@@ -90,12 +95,12 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <h1>How do you want to feel?</h1>
 <section id="incoming" hidden><h2></h2><ul></ul><div><button class="solid" id="keep">Save</button><button id="skip">No thanks</button></div></section>
 <div id="feelings"></div>
-<details id="mine"><summary><span id="minetitle">My favorites</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+<button class="tile" id="openpower"><svg class="art" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" aria-hidden="true"><path d="M-10 30q12.5 -44 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0"/><path d="M-10 30q6.25 -44 12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0"/></svg><span>Power mode<small>Set your own left and right frequencies</small></span></button>
+<details id="mine"><summary class="tile"><svg class="art" viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="#fff" fill-opacity=".16" aria-hidden="true"><path class="heart" d="M126 22c-6-11-24-7-24 7 0 12 14 20 24 28 10-8 24-16 24-28 0-14-18-18-24-7Z"/><path class="heart" d="M172 11c-6-11-24-7-24 7 0 12 14 20 24 28 10-8 24-16 24-28 0-14-18-18-24-7Z"/></svg><span><span id="minetitle">My favorites</span><small id="minesub"></small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div id="minebody">
 <div id="mixes"></div><p id="minenote" role="status"></p>
 <div id="favtools"><button id="shareall">Share all</button><button id="openpaste">Add from a link</button></div>
-<form id="paste" hidden><input id="pasted" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here" aria-label="Shared link"><button>Add</button></form><p id="pastenote" role="status" hidden></p></details>
-<footer><button id="openpower">Power mode: set your own frequencies</button>
-<button id="update" style="margin-top:8px">Check for updates</button><p id="updatenote" role="status" hidden></p>
+<form id="paste" hidden><input id="pasted" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here" aria-label="Shared link"><button>Add</button></form><p id="pastenote" role="status" hidden></p></div></details>
+<footer><button id="update">Check for updates</button><p id="updatenote" role="status" hidden></p>
 <p>For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor first if you have epilepsy or a seizure history.</p><p>On iPhone, use a normal Safari tab. In a private tab, sound stops when the phone locks and favorites are lost when you close it. Still stopping? <a href="locktest.html" style="color:inherit">Run the lock test</a>.</p></footer>
 </main>
 
@@ -137,7 +142,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <h2>Background</h2><div class="row" id="beds" role="group" aria-label="Background"></div>
 <label for="bl">Background level <output id="blo"></output></label><input id="bl" type="range" min="0" max="100">
 <button class="solid" id="screenoff">Play with screen off</button>
-<form id="save"><input id="mixname" maxlength="40" autocomplete="off" placeholder="Name this mix" aria-label="Name this mix"><button>Save</button></form>
+<form id="save"><input id="mixname" maxlength="40" autocomplete="off" placeholder="Name this mix" aria-label="Name this mix"><button>Save</button><button type="button" id="sharemix">Share</button></form>
 <p id="pnote" role="status"></p>
 </div></main>
 
@@ -456,8 +461,8 @@ $('favform').onsubmit=e=>{e.preventDefault(); const name=$('favname').value.trim
   const old=favs.findIndex(x=>x.name===name); if(old<0)favs.unshift(f);else favs[old]=f;
   const kept=store(FKEY,favs); navigator.storage?.persist?.().catch(()=>{}); $('favname').blur(); $('favform').hidden=true; list(); buttons();
   $('note').textContent=kept?`Saved. "${name}" is in My favorites on the first screen.`:'Kept for now, but this browser will not remember it.'};
-function row(name,details,play,drop,send){
-  const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'),m=document.createElement('small'); row.className='mix';
+function row(name,details,color,play,drop,send){
+  const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'),m=document.createElement('small'); row.className='mix'; row.style.setProperty('--c',color);
   const text=document.createElement('span'), cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', ask=on=>{sure=on;on?d.textContent='Sure?':d.innerHTML=cross;d.setAttribute('aria-label',(on?'Really remove ':'Remove ')+name)}; let sure;
   text.textContent=name; m.textContent=details; text.append(m); a.append(text); a.className='play'; a.onclick=play; d.className='drop'; ask(false);
   d.onclick=()=>{if(!sure){ask(true);setTimeout(()=>ask(false),3000);return}drop();list()};
@@ -466,20 +471,20 @@ function row(name,details,play,drop,send){
   row.append(a,s,d); return row;
 }
 function list(){
-  const n=mixes.length+favs.length; $('minetitle').textContent='My favorites'+(n?` (${n})`:''); $('shareall').hidden=n<2;
+  const n=mixes.length+favs.length; $('minesub').textContent=n?n+(n===1?' sound':' sounds')+' saved':'Save a sound or mix and it lands here'; $('shareall').hidden=n<2;
   if(!n)$('minenote').textContent='Nothing here yet. Open a sound and tap Save as favorite.';else if(/^Nothing/.test($('minenote').textContent))$('minenote').textContent='';
-  $('mixes').replaceChildren(...favs.map((f,i)=>row(f.name,favDetails(f),()=>playFav(f),()=>{favs.splice(i,1);store(FKEY,favs)},()=>share([f],[]))),
-    ...mixes.map((x,i)=>row(x.name,describe(x.mix).replace(/\. Plays.*/,''),()=>{open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix})},()=>{mixes.splice(i,1);store(MKEY,mixes)},()=>share([],[x]))));
+  $('mixes').replaceChildren(...favs.map((f,i)=>row(f.name,favDetails(f),f.dane?'#2f3d1c':FEELINGS.find(x=>x.id===f.id).c,()=>playFav(f),()=>{favs.splice(i,1);store(FKEY,favs)},()=>share([f],[]))),
+    ...mixes.map((x,i)=>row(x.name,describe(x.mix).replace(/\. Plays.*/,''),'#4a2f27',()=>{open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix});$('play').click()},()=>{mixes.splice(i,1);store(MKEY,mixes)},()=>share([],[x]))));
   slide();
 }
 // Text too long for its button slides to its end and back.
-function slide(){for(const a of all('.mix .play')){a.classList.remove('far'); const far=a.firstChild.offsetWidth-(a.clientWidth-24); if(a.clientWidth&&far>0){a.style.setProperty('--far',-far+'px');a.style.setProperty('--t',2+far/30+'s');a.classList.add('far')}}}
+function slide(){for(const a of all('.mix .play')){a.classList.remove('far'); const far=a.firstChild.offsetWidth-(a.clientWidth-52); if(a.clientWidth&&far>0){a.style.setProperty('--far',-far+'px');a.style.setProperty('--t',2+far/30+'s');a.classList.add('far')}}}
 new ResizeObserver(slide).observe($('mixes'));
 
 // ---------- sharing favorites: everything is in the link itself, after #fav=, so nothing is uploaded ----------
-async function share(f,m){
+async function share(f,m,where='minenote'){
   const bytes=new TextEncoder().encode(JSON.stringify({f,m})), code=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  const link=location.origin+location.pathname+'#fav='+code, say=t=>$('minenote').textContent=t; say('');
+  const link=location.origin+location.pathname+'#fav='+code, say=t=>$(where).textContent=t; say('');
   if(navigator.share)try{return await navigator.share({title:'Feel better sounds',url:link})}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(link);say('Link copied. Paste it into a message.')}catch{prompt('Copy this link and send it:',link)}
 }
@@ -516,7 +521,7 @@ const clearLink=()=>{if(/^#fav=/.test(location.hash))history.replaceState(null,'
 $('keep').onclick=()=>{
   const n=merge(favs,incoming.f)+merge(mixes,incoming.m), a=store(FKEY,favs), b=store(MKEY,mixes); navigator.storage?.persist?.().catch(()=>{});
   offer(null); clearLink(); list(); $('mine').open=true; $('minenote').textContent=!(a&&b)?'Kept for now, but this browser will not remember it.':n?`Saved ${n===1?'1 favorite':n+' favorites'}. Tap to play.`:'You already had this saved.'; $('mine').scrollIntoView()};
-$('shareall').onclick=()=>share(favs,mixes); $('skip').onclick=()=>{offer(null);clearLink()};
+$('sharemix').onclick=()=>share([],[{name:$('mixname').value.trim()||`${state.l.toFixed(1)} / ${state.r.toFixed(1)} Hz mix`,mix:{...state}}],'pnote'); $('shareall').onclick=()=>share(favs,mixes); $('skip').onclick=()=>{offer(null);clearLink()};
 async function fromAddress(){
   if(!/^#fav=/.test(location.hash))return; await daneReady; const got=readLink(location.hash), busy=!!player.getAttribute('src')||living;
   offer(got); if(!got){clearLink();$('mine').open=true;$('pastenote').hidden=false;$('pastenote').textContent=BADLINK} if(!busy){show('home');if(!got)$('mine').scrollIntoView()}else if(got)$('note').textContent='Shared favorites are waiting on the first screen.';
