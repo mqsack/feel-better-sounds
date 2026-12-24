@@ -38,6 +38,8 @@ anything from the private repo except finished sounds.
 - Each feeling in `FEELINGS` has three files, joined on the phone as start + loop x n + end. They are
   48 kHz, 128 kbit/s constant MP3 with no tags, 384 bytes per 24 ms frame, 150 s per period. Do not
   re-encode, trim or tag them: the joins will click. Regenerate them in the private repo.
+- The endless (∞) length is start + loop x `ENDLESS` with no end. Near the end the player steps back a whole
+  number of 150 s periods, so the beat carries on in step; `loop=true` is the fallback.
 - `music.mp3` and `waves.mp3` are power mode backgrounds with loop points in the code. Leave them as is.
 - The left and right channels carry different tones. Never convert to mono.
 - Favorites (`favs-v1`) and power mode mixes (`mixes-v1`, `mix-v1`) are in each person's browser. Changing

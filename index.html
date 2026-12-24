@@ -61,8 +61,8 @@ h1,h2,p{margin:0}
 #stage{flex:1;min-height:230px;display:grid;place-items:center}
 #circle{grid-area:1/1;width:200px;height:200px;border-radius:50%;background:#fff3;transform:scale(.62)}
 #cue{grid-area:1/1;position:relative;font-size:24px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
-#lengths{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
-#lengths button{min-height:52px;line-height:1.15}
+#lengths{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:8px;margin-bottom:12px}
+#lengths button{min-height:52px;line-height:1.15;padding:4px 7px}.inf{font-size:30px;line-height:.7}
 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #go{display:flex;gap:10px;position:sticky;bottom:0;padding:8px 0;background:var(--c);box-shadow:0 0 0 2px var(--c)}#play{flex:1}#stop{min-height:60px;border-radius:30px;padding:0 24px}
 #note{font-size:15px;min-height:23px;margin-top:12px;text-align:center}
@@ -175,10 +175,12 @@ function fetchBytes(name,progress){
     return new Uint8Array(await new Blob(parts).arrayBuffer());
   })().catch(e=>{delete got[name];throw e});
 }
-// One real MP3 of the chosen length: start, the seamless loop as often as needed, end.
+// One real MP3 of the chosen length: start, the seamless loop as often as needed, end. Endless ('loop') has no
+// end: 45 minutes, and near the end the player steps back a whole number of loops, to the same point in the sound.
+const ENDLESS=17;
 async function sessionFile(id,minutes,progress){
-  const [a,b,c]=await Promise.all(['start','loop','end'].map(p=>fetchBytes(id+'-'+p,progress)));
-  return new Blob([a,...Array(minutes*60/PERIOD-3).fill(b),c],{type:'audio/mpeg'});
+  const [a,b,c]=await Promise.all((minutes==='loop'?['start','loop']:['start','loop','end']).map(p=>fetchBytes(id+'-'+p,progress)));
+  return new Blob(minutes==='loop'?[a,...Array(ENDLESS).fill(b)]:[a,...Array(minutes*60/PERIOD-3).fill(b),c],{type:'audio/mpeg'});
 }
 
 // ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
@@ -281,11 +283,15 @@ async function rebeat(){
 for(const e of['play','pause'])player.addEventListener(e,buttons); // also when paused from the lock screen or headphones
 player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
 
+const endless=()=>minutes==='loop'&&!!current&&!current.mix&&!track();
+player.addEventListener('timeupdate',()=>{ // if the phone holds this back, loop=true still starts the file again
+  if(ready&&endless()&&player.duration-player.currentTime<30)player.currentTime-=(ENDLESS-1)*PERIOD});
+
 function frame(){
   if(!$('session').hidden&&current){
-    const t=player.currentTime, on=ready&&!player.paused; let size=.8, text=current.mix?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?'Repeat':minutes+':00';
+    const t=player.currentTime, on=ready&&!player.paused; let size=.8, text=current.mix?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?track()?'Repeat':'∞':minutes+':00';
     if(ready){
-      const left=player.loop?'':clock((player.duration||0)-t); text=left;
+      const left=player.loop?'∞':clock((player.duration||0)-t); text=left;
       if(current.breathe){const c=t%10; size=.62+.38*(c<4?.5-.5*Math.cos(Math.PI*c/4):.5+.5*Math.cos(Math.PI*(c-4)/6)); if(on)text=(c<4?'Breathe in':'Breathe out')+'\n'+left}
       else if(player.loop)text=on?'Playing':'Paused';
     }
@@ -322,7 +328,7 @@ function trackList(name,tracks,pick){
     n.textContent=t.title; m.textContent=Math.round(t.seconds/60)+' min'; b.append(n,m); b.onclick=()=>pick(t); return b})];
 }
 function options(){
-  const item=current,t=track(),options=item.mix?[]:t?[['once','Once, '+Math.round(t.seconds/60)+' min'],['loop','Repeat']]:[...(item.guided?[['voice','Guided<br>22 min']]:[]),...[10,20,45].map(m=>[m,m+' min'])];
+  const item=current,t=track(),options=item.mix?[]:t?[['once','Once, '+Math.round(t.seconds/60)+' min'],['loop','<span class="inf">∞</span><br>Repeat']]:[...(item.guided?[['voice','Guided<br>22 min']]:[]),...[10,20,45].map(m=>[m,m+' min']),['loop','<span class="inf" role="img" aria-label="Endless">∞</span>']];
   if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t)minutes='voice';
   $('lengths').innerHTML=options.map(([m,l])=>`<button data-m="${m}">${l}</button>`).join(''); lengths(); buttons();
 }
@@ -354,7 +360,7 @@ function begin(at){
   if(item.mix)start(item,()=>mixFile(item.mix),true,at);
   else if(t)start({name:t.title},p=>trackFile(t,band,STRENGTH[strength][1],p),minutes==='loop',at);
   else if(minutes==='voice')start(item,async p=>new Blob([await fetchBytes('nidra',p)],{type:'audio/mpeg'}),false,at);
-  else start(item,p=>sessionFile(item.id,minutes,p),false,at);
+  else start(item,p=>sessionFile(item.id,minutes,p),minutes==='loop',at);
 }
 $('stop').onclick=stop;
 $('back').onclick=()=>{stop();show(current?.from||'home')};
@@ -447,7 +453,7 @@ let mixes=load(MKEY,[]); mixes=Array.isArray(mixes)?mixes.filter(x=>typeof x?.na
 const FKEY='favs-v1'; let favs=load(FKEY,[]); favs=Array.isArray(favs)?favs.filter(f=>typeof f?.name==='string'&&(typeof f.dane==='string'||FEELINGS.some(x=>x.id===f.id))):[];
 const favText=()=>{const t=track(), beat=t&&band>=0?BANDS[band][0]:''; return [current.dane?'':current.name,t?.title,beat].filter(Boolean).join(', ')};
 function favDetails(f){
-  const t=DANE.find(t=>t.id===(f.dane||f.sound)), length=f.minutes==='loop'?'on repeat':f.minutes==='voice'?'guided':f.minutes==='once'?'':f.minutes+' min';
+  const t=DANE.find(t=>t.id===(f.dane||f.sound)), length=f.minutes==='loop'?t?'on repeat':'endless':f.minutes==='voice'?'guided':f.minutes==='once'?'':f.minutes+' min';
   return [f.dane?'':FEELINGS.find(x=>x.id===f.id).name,t?.title,t&&BANDS[f.band]?`${BANDS[f.band][0]} ${BANDS[f.band][1]} Hz, ${(STRENGTH[f.strength]||STRENGTH[1])[0]}`:'',length].filter(Boolean).join(', ');
 }
 function playFav(f){
