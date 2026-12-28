@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Feel better TEST</title>
+<meta name="description" content="Pick a frequency, press play and feel it. Binaural beats for headphones, with music by Dane J.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<meta name="theme-color" content="#17110f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#17110f;--ink:#fff8f1;--dim:#e3d3c7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;background:#fff3;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+h1,h2,p{margin:0}
+.solid{background:var(--ink);color:var(--bg);font-weight:600;font-size:19px;min-height:60px;border-radius:30px;padding:0 28px}
+.quiet{background:none;padding:0 12px;margin-left:-12px}
+#home{min-height:100%;display:flex;flex-direction:column}
+#home h1{font-size:clamp(28px,8vw,40px);line-height:1.1;font-weight:600;padding:22px 20px 16px}
+#home h2{font-size:19px;padding:20px 20px 10px}
+#freqs,#feelings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(118px,auto)}
+#freqs{grid-auto-rows:minmax(128px,auto)}#extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto)}
+#freqs button,#feelings button,#extras button{position:relative;overflow:hidden;border-radius:0;text-align:left;padding:12px;display:flex;align-items:end;background:var(--c);font-size:18px;font-weight:600;line-height:1.15}
+#extras button{padding:16px;font-size:21px}#freqs small{display:block;font-size:15px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#feelings svg,#extras svg{position:absolute;inset:0;width:100%;height:100%}#freqs svg{position:absolute;left:0;top:10px;width:100%;height:52px}
+#freqs span,#feelings span,#extras span{position:relative}
+#dane{min-height:100%;background:#2f3d1c}#choose{min-height:100%;background:var(--c)}
+#dane>*,#choose>*{max-width:640px;margin-inline:auto;padding-inline:20px}
+#dane h1,#choose h1{font-size:34px;line-height:1.1}#dane h2,#choose h2{font-size:18px;margin:20px 0 8px}#dane a{color:inherit}#dane #toplayer{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}#toplayer svg{width:18px;height:18px}
+.tracks{padding-bottom:32px}.tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:8px 16px;margin-bottom:6px;font-size:18px}
+.tracks small{flex:none;font-size:15px}
+#pick{display:flex;align-items:center;gap:16px;min-height:76px;text-align:left;padding:10px 18px;margin-bottom:14px;border:2px solid var(--ink);border-radius:16px;font-size:22px;font-weight:600;line-height:1.2}
+#pick svg{flex:none;width:34px;height:34px}#pick small{display:block;font-size:15px;font-weight:400}
+#beats{margin-bottom:14px}#beats h2{font-size:18px;margin-bottom:6px}#bandpick,#strength{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#strength{margin-top:6px}
+#bandpick button{min-height:54px;font-size:17px;line-height:1.2;padding:4px}#bandpick small{display:block;font-size:13px}
+.music #stage{min-height:150px}.music #circle,.music #cue{zoom:.72}
+.tile{position:relative;overflow:hidden;display:flex;align-items:end;width:100%;min-height:150px;border-radius:0;text-align:left;padding:16px;font-size:21px;font-weight:600;line-height:1.15;cursor:pointer;list-style:none;touch-action:manipulation}
+.tile::-webkit-details-marker{display:none}.tile>*{position:relative}.tile small{display:block;font-size:15px;font-weight:400;line-height:1.3;margin-top:4px}.tile .art{position:absolute;inset:0;width:100%;height:100%}
+#openpower{background:linear-gradient(90deg,#a8331f 50%,#17616a 50%)}#openpower .art{height:62%}#openpower .art path{vector-effect:non-scaling-stroke;animation:drift 9s linear infinite}#openpower .art path+path{animation-duration:6s}@keyframes drift{to{transform:translateX(-50px)}}
+#mine{background:#57307f}#mine .chev{width:26px;height:26px;margin-left:auto;transition:transform .2s}#mine[open] .chev{transform:rotate(180deg)}
+.heart{transform-box:fill-box;transform-origin:center}#mine[open] .heart{animation:beat 1.6s ease-in-out infinite}.heart+.heart{animation-delay:.2s!important}@keyframes beat{0%,40%,100%{transform:none}12%{transform:scale(1.14)}24%{transform:scale(1.02)}32%{transform:scale(1.08)}}
+#minebody{max-width:640px;margin:auto;padding:4px 16px 16px}
+#minenote,#pastenote{font-size:14px}
+.mix{display:flex;gap:4px;margin-bottom:6px}.mix button{border-radius:10px;font-size:13px}.mix .play{position:relative;flex:1;overflow:hidden;min-height:50px;background:var(--c);text-align:left;padding:4px 12px 4px 40px;font-size:15px;font-weight:600;line-height:1.25}.mix small{display:block;font-size:12px;font-weight:400}
+.mix .play::before{content:'';position:absolute;z-index:1;inset:0 auto 0 0;width:36px;background:#fff;clip-path:polygon(14px calc(50% - 7px),26px 50%,14px calc(50% + 7px))}.mix .play::after{content:'';position:absolute;inset:0 auto 0 0;width:36px;background:var(--c)}.mix .play span{display:block;width:max-content;white-space:nowrap}.mix .far span{animation:slide var(--t) ease-in-out infinite alternate}@keyframes slide{0%,20%{transform:none}80%,100%{transform:translateX(var(--far))}}
+@media (prefers-reduced-motion:reduce){#openpower .art path,#mine[open] .heart{animation:none}.mix .far span{animation:none;width:auto;white-space:normal}}
+.mix .share,.mix .drop{flex:none;display:grid;place-items:center;width:44px;padding:0}.mix svg{width:18px;height:18px}
+#incoming{margin:0 20px 20px;padding:16px;border:2px solid var(--ink);border-radius:16px}#incoming h2{font-size:22px;line-height:1.2}#incoming li small{display:block;font-size:14px}#incoming ul{margin:10px 0 14px;padding-left:20px}#incoming li{margin-bottom:6px}
+#incoming div{display:flex;gap:8px}#incoming .solid{flex:1}#incoming button+button{min-height:60px;border-radius:30px;padding:0 20px}
+#favtools{display:flex;gap:4px;margin:8px 0}#favtools button{flex:1;margin:0;font-size:14px}
+#paste{display:flex;gap:8px;margin-top:8px}#paste input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#paste button{padding:0 20px}
+#home footer{padding:12px 20px 24px}
+#home footer button{width:100%}
+#home footer p{font-size:14px;color:var(--dim);margin-top:12px}
+#session{min-height:100%;background:var(--c);display:flex;flex-direction:column;padding:12px 20px 28px}
+#session>*{width:100%;max-width:520px;margin-inline:auto}
+#session h1{font-size:34px;line-height:1.1;margin-top:8px}
+#about{margin-top:10px}
+#now{margin-top:10px;padding-left:0}#now small,#now span{display:block;font-size:17px}#now strong{display:block;font-size:23px;line-height:1.2;margin:2px 0}
+#pair{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}#pair small{display:block;font-size:17px}#pair strong{font-size:clamp(52px,17vw,72px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}#pair div+div{text-align:right}
+#stage{flex:1;min-height:230px;display:grid;place-items:center}
+#circle{grid-area:1/1;width:200px;height:200px;border-radius:50%;background:#fff3;transform:scale(.62)}
+#cue{grid-area:1/1;position:relative;font-size:24px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+#lengths{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:8px;margin-bottom:12px}
+#lengths button{min-height:52px;line-height:1.15;padding:4px 7px}.inf{font-size:30px;line-height:.7}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#go{display:flex;gap:10px;position:sticky;bottom:0;padding:8px 0;background:var(--c);box-shadow:0 0 0 2px var(--c)}#play{flex:1}#stop{min-height:60px;border-radius:30px;padding:0 24px}
+#note{font-size:15px;min-height:23px;margin-top:12px;text-align:center}
+#power>header{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:0 20px}
+#power h1{font-size:17px;font-weight:500;color:var(--dim)}
+#beat{display:block;font-size:42px;font-weight:600;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+#live{min-width:104px;min-height:56px;padding:0 20px}
+#back2{margin:8px 0 0 8px}
+#wave{display:block;width:100%;height:72px;margin-top:8px}
+#say{text-align:center;font-size:14px;color:var(--dim);padding:0 20px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:12px 16px}
+.row button{padding:6px 2px;line-height:1.2;font-size:15px}.row small{display:block;font-size:13px}
+#sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sides section{padding:14px 16px 16px}#sl{background:#a8331f}#sr{background:#17616a}
+#sides h2{font-size:18px}
+.hz{display:flex;align-items:baseline;gap:6px}
+.hz input{width:100%;border:0;border-bottom:2px solid #fff6;border-radius:0;background:none;font-size:32px;font-weight:600;padding:2px 0;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
+label{display:block;margin-top:8px;font-size:15px}
+input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#fff}
+.lock{display:flex;align-items:center;gap:12px;min-height:44px}.lock input{width:24px;height:24px;accent-color:#fff;flex:none}
+#more{padding:8px 20px 32px;max-width:640px;margin:auto}#more h2{font-size:18px;margin-top:12px}#more .row{padding:8px 0 0}
+#more .solid{width:100%;margin-top:14px}
+#fav{min-height:52px;margin-bottom:6px}#favform{margin-bottom:6px}
+#save,#favform{display:flex;gap:8px}#save{margin-top:16px}#save input,#favform input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#save button,#favform button{padding:0 20px}
+#pnote{font-size:15px;margin-top:10px;min-height:22px}
+</style></head><body>
+
+<main id="home">
+<h1>How do you want to feel?</h1><p style="padding:0 20px 14px;color:var(--dim)">Test version</p>
+<section id="incoming" hidden><h2></h2><ul></ul><div><button class="solid" id="keep">Save</button><button id="skip">No thanks</button></div></section>
+<div id="freqs"></div>
+<h2>Sessions with music and voice</h2>
+<div id="feelings"></div>
+<button class="tile" id="openpower"><svg class="art" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" aria-hidden="true"><path d="M-10 30q12.5 -44 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0"/><path d="M-10 30q6.25 -44 12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0t12.5 0"/></svg><span>Power mode<small>Set your own left and right frequencies</small></span></button>
+<details id="mine"><summary class="tile"><svg class="art" viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="#fff" fill-opacity=".16" aria-hidden="true"><path class="heart" d="M126 22c-6-11-24-7-24 7 0 12 14 20 24 28 10-8 24-16 24-28 0-14-18-18-24-7Z"/><path class="heart" d="M172 11c-6-11-24-7-24 7 0 12 14 20 24 28 10-8 24-16 24-28 0-14-18-18-24-7Z"/></svg><span><span id="minetitle">My favorites</span><small id="minesub"></small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div id="minebody">
+<div id="mixes"></div><p id="minenote" role="status"></p>
+<div id="favtools"><button id="shareall">Share all</button><button id="openpaste">Add from a link</button></div>
+<form id="paste" hidden><input id="pasted" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here" aria-label="Shared link"><button>Add</button></form><p id="pastenote" role="status" hidden></p></div></details>
+<div id="extras"></div>
+<footer><button id="update">Check for updates</button><p id="updatenote" role="status" hidden></p>
+<p>For relaxation, not treatment. Keep the volume low and don't listen while driving. Ask a doctor first if you have epilepsy or a seizure history.</p><p>On iPhone, use a normal Safari tab. In a private tab, sound stops when the phone locks and favorites are lost when you close it. Still stopping? <a href="../locktest.html" style="color:inherit">Run the lock test</a>.</p></footer>
+</main>
+
+<main id="dane" hidden>
+<div style="padding:12px 20px 0;display:flex;justify-content:space-between;align-items:center"><button class="quiet" id="back3">Back</button><a id="toplayer" href="../player/?from=app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Player</a></div>
+<h1>Danesounds</h1><p style="margin-top:10px">Drones and ambient music by Dane J.</p>
+<div id="tracks" class="tracks"></div>
+</main>
+
+<main id="choose" hidden>
+<div style="padding:12px 20px 0"><button class="quiet" id="back4">Back</button></div>
+<h1>Add music</h1><p id="choosenote" style="margin:10px auto 16px"></p>
+<div id="choices" class="tracks"></div>
+</main>
+
+<main id="session" hidden>
+<div><button class="quiet" id="back">Back</button></div>
+<h1 id="name"></h1><div id="pair" hidden><div><small>Left</small><strong></strong></div><div><small>Right</small><strong></strong></div></div><p id="about"></p>
+<div id="now" hidden><small></small><strong></strong><span></span></div>
+<div id="stage"><div id="circle"></div><div id="cue" aria-live="off"></div></div>
+<button id="pick" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.3A4 4 0 1 0 11 18V8h8v6.3A4 4 0 1 0 21 18V3Z"/></svg><span id="picktext"></span></button>
+<section id="beats" hidden><h2>Add beats</h2><div id="bandpick" role="group" aria-label="Beats"></div><div id="strength" role="group" aria-label="Beat strength"></div></section>
+<div id="lengths" role="group" aria-label="Length"></div>
+<button id="fav">Save as favorite</button>
+<form id="favform" hidden><input id="favname" maxlength="40" autocomplete="off" aria-label="Name this favorite"><button>Save</button></form>
+<div id="go"><button class="solid" id="play">Play</button><button id="stop" hidden>Stop</button></div>
+<p id="note" role="status"></p>
+</main>
+
+<main id="power" hidden>
+<button class="quiet" id="back2">Back</button>
+<header><h1>Beat <output id="beat"></output></h1><button class="solid" id="live">Play</button></header>
+<svg id="wave" role="img" aria-label="How the two tones swell and fade together over one second"></svg>
+<p id="say"></p>
+<nav class="row" id="bands" aria-label="Beat starting points"></nav>
+<div id="sides"></div>
+<div id="more">
+<label class="lock"><input type="checkbox" id="lock"> Keep the beat when I change one side</label>
+<h2>Background</h2><div class="row" id="beds" role="group" aria-label="Background"></div>
+<label for="bl">Background level <output id="blo"></output></label><input id="bl" type="range" min="0" max="100">
+<button class="solid" id="screenoff">Play with screen off</button>
+<form id="save"><input id="mixname" maxlength="40" autocomplete="off" placeholder="Name this mix" aria-label="Name this mix"><button>Save</button><button type="button" id="sharemix">Share</button></form>
+<p id="pnote" role="status"></p>
+</div></main>
+
+<audio id="player" playsinline></audio>
+<script>
+{
+const asLoaded=[document.head.innerHTML,document.body.innerHTML]; // before anything changes, for the update check
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const FEELINGS=[
+{id:'calm',band:'Alpha',name:'Calm me down',c:'#17616a',about:'Breathe with the circle: in for 4, out for 6. Soft music and a 9.3 Hz beat sit underneath.',breathe:true,art:'<circle cx="75" cy="40" r="46"/><circle cx="75" cy="40" r="30"/><circle cx="75" cy="40" r="14"/>'},
+{id:'sleep',band:'Delta',name:'Help me sleep',c:'#33305c',about:'Slow waves and quiet music, settling to a 3 Hz beat. The last two minutes fade to silence.',art:'<path d="M88 8a34 34 0 1 0 14 48A28 28 0 1 1 88 8Z"/>'},
+{id:'rest',band:'Theta',name:'Deep rest',c:'#6b2d4c',about:'Yoga nidra. Lie down and follow the voice, or choose music only.',guided:true,art:'<path d="M0 62Q25 40 50 62T100 62V100H0ZM0 44Q25 22 50 44T100 44V60H0Z"/>'},
+{id:'focus',band:'Gamma',name:'Focus',c:'#8a4b0c',about:'Steady noise and a fast 40 Hz beat, with no voice or tune to follow.',art:'<path d="M62 8h8v64h-8zM76 20h8v40h-8zM48 20h8v40h-8zM90 32h8v16h-8zM34 32h8v16h-8z"/>'},
+{id:'ease',band:'Alpha',name:'Ease my body',c:'#a8331f',about:'Low tones you may feel as a gentle buzz, for tension and aches. Lie back and let everything go heavy.',art:'<path d="M0 10Q50 40 100 10V26Q50 56 0 26ZM0 42Q50 72 100 42V54Q50 84 0 54Z"/>'},
+{id:'mood',band:'Theta',name:'Set the mood',c:'#8e1f3f',about:'Warm, slow music for the two of you, on headphones or not.',art:'<circle cx="60" cy="36" r="28"/><circle cx="86" cy="36" r="28"/>'}];
+// Left and right tones in hertz. Whole numbers only: the sound file repeats on whole seconds.
+const FREQS=[['Focus',100,160,'#8a4b0c'],['Calm',432,440,'#17616a'],['Peace',222,213,'#2b5a3c'],['Sleep',95,98,'#33305c'],['Relief',200,210,'#a8331f'],['Bliss',111,108,'#6b2d4c'],['Love',528,534,'#8e1f3f'],['Positive',444,400,'#6f5a06'],['Abundance',88,111,'#3f5716']];
+const PERIOD=150, RATE=16000, SEG=60, SKEY='mix-v1', MKEY='mixes-v1';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), tidy=v=>Math.round(v*10)/10, gain=l=>(l/100)**2*.5;
+const clock=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+// ---------- getting audio ----------
+const got={};
+function fetchBytes(name,progress){
+  if(name.startsWith('dane-'))for(const k in got)if(k.startsWith('dane-')&&k!==name)delete got[k]; // these are big, so keep one
+  return got[name]??=(async()=>{
+    const r=await fetch('../audio/'+name+'.mp3'); if(!r.ok)throw Error(name+' '+r.status);
+    if(!r.body)return new Uint8Array(await r.arrayBuffer());
+    const reader=r.body.getReader(), parts=[]; for(;;){const{done,value}=await reader.read();if(done)break;parts.push(value);progress?.(value.length)}
+    return new Uint8Array(await new Blob(parts).arrayBuffer());
+  })().catch(e=>{delete got[name];throw e});
+}
+// One real MP3 of the chosen length: start, the seamless loop as often as needed, end. Endless ('loop') has no
+// end: 45 minutes, and near the end the player steps back a whole number of loops, to the same point in the sound.
+const ENDLESS=17;
+async function sessionFile(id,minutes,progress){
+  const [a,b,c]=await Promise.all((minutes==='loop'?['start','loop']:['start','loop','end']).map(p=>fetchBytes(id+'-'+p,progress)));
+  return new Blob(minutes==='loop'?[a,...Array(ENDLESS).fill(b)]:[a,...Array(minutes*60/PERIOD-3).fill(b),c],{type:'audio/mpeg'});
+}
+
+// Two plain tones, one per ear, as one WAV of the chosen length. Low tones carry the buzz people feel, so they are the
+// whole sound here. 8000 samples a second is plenty below 1500 Hz and keeps 45 minutes under 90 MB. Every minute is
+// identical, so one is made and repeated; timed lengths fade out over the last minute.
+const loud=(l,r)=>{const mid=(l+r)/2;return mid<130?90:mid<300?72:58}; // the ear hears high tones as louder
+function pairFile(m,minutes){
+  const rate=8000, n=rate*60, all=minutes==='loop'?45:minutes, L=gain(m.ll)*32767, R=gain(m.rl)*32767;
+  const minute=level=>{const pcm=new Int16Array(n*2); for(let i=0;i<n;i++){const g=level(i/rate); pcm[2*i]=g*L*Math.sin(2*Math.PI*(m.l*i%rate)/rate); pcm[2*i+1]=g*R*Math.sin(2*Math.PI*(m.r*i%rate)/rate)} return new Blob([pcm])};
+  const h=new DataView(new ArrayBuffer(44)); header(h,rate,2,n*all); const body=Array(all).fill(minute(()=>1));
+  body[0]=minute(t=>Math.min(1,t/3)); if(minutes!=='loop')body[all-1]=minute(t=>(1-t/60)**2);
+  return new Blob([h,...body],{type:'audio/wav'});
+}
+
+// ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
+const player=$('player'); let stale=false,checked=0,DANE=[],picked=null,band=-1,strength=1,swap=0,current,url,job=0,ready=false,minutes=10;
+const silence=(()=>{const n=800,b=new DataView(new ArrayBuffer(44+n*2));header(b,8000,1,n);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+function header(v,rate,ch,n){
+  const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  s(0,'RIFF');v.setUint32(4,36+n*ch*2,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n*ch*2,true);
+}
+async function start(item,build,loop,at=0){
+  const mine=++job; stopLive(); ready=false; buttons();
+  if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: ignore the silent switch
+  player.loop=true; player.src=silence; player.play().catch(()=>{}); // must begin inside the tap
+  $('note').textContent='Getting the sound ready';
+  try{
+    let bytes=0; const blob=await build(n=>{bytes+=n;if(mine===job)$('note').textContent='Getting the sound ready, '+(bytes/1e6).toFixed(1)+' MB'});
+    if(mine!==job)return;
+    if(url)URL.revokeObjectURL(url); url=URL.createObjectURL(blob);
+    if(at)player.addEventListener('loadedmetadata',()=>{if(mine===job)player.currentTime=at},{once:true});
+    player.loop=loop; player.src=url; ready=true; await player.play();
+    $('note').textContent='';
+    if('mediaSession' in navigator&&window.MediaMetadata){
+      navigator.mediaSession.setActionHandler('play',()=>player.play());navigator.mediaSession.setActionHandler('pause',()=>player.pause());
+    }
+  }catch(e){if(mine!==job)return; if(e.name==='NotAllowedError')$('note').textContent=at?'The app was updated. Tap Play to carry on from '+clock(at)+'.':'Ready. Tap Play.';
+    else{stop();$('note').textContent='That sound could not load. Check your connection and tap Play again.'}}
+  buttons();
+}
+function stop(){job++;ready=false;player.pause();player.removeAttribute('src');player.load();$('note').textContent='';buttons()}
+function buttons(){
+  const busy=!!player.getAttribute('src');
+  $('play').textContent=!busy?'Play':!ready?'Loading':player.paused?'Play':'Pause'; $('stop').hidden=!busy;
+  const plainMix=!!current?.mix&&!current.pair; $('lengths').hidden=busy||plainMix; $('pick').hidden=!DANE.length||!!current?.mix||!!current?.dane;
+  const t=track(); $('beats').hidden=!t; $('session').classList.toggle('music',!!t); $('strength').hidden=band<0; if(plainMix)$('favform').hidden=true; $('fav').hidden=plainMix||!$('favform').hidden;
+  all('#bandpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===band)); all('#strength button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===strength));
+  $('picktext').textContent=picked?picked.title:'Add music'; const small=document.createElement('small'); small.textContent=picked?'Tap to change the music':DANE.length+' tracks by Dane J'; $('picktext').append(small);
+  $('about').hidden=!!t; $('now').hidden=!t;
+  if(t){const [state,title,extra]=$('now').children; state.textContent=!busy?'Ready to play':!ready?'Loading':player.paused?'Paused':'Playing now'; title.textContent=current.dane?'By Dane J':t.title+' by Dane J'; extra.textContent=mixText(t)}
+  lockScreen();
+}
+function mixText(t){return band>=0?`with ${BANDS[band][0]==='Alpha'?'an':'a'} ${BANDS[band][0]} ${BANDS[band][1]} Hz beat on top`:t.beats?'with its own beats, nothing added':'with no beats added'}
+function lockScreen(){
+  if(!ready||!('mediaSession' in navigator)||!window.MediaMetadata)return; const t=track();
+  navigator.mediaSession.metadata=new MediaMetadata({title:t?t.title:current.name,artist:t?'Dane J, '+mixText(t):'Feel better sounds'});
+}
+const STRENGTH=[['Soft',.035],['Medium',.07],['Strong',.14]];
+// Where each MP3 frame starts, leaving out tags. Null if it is not plain MPEG-1 layer 3.
+function mp3Frames(b){
+  let i=0; const at=[]; let hz=0;
+  if(b[0]===73&&b[1]===68&&b[2]===51)i=10+(b[6]<<21|b[7]<<14|b[8]<<7|b[9]);
+  while(i+4<=b.length&&b[i]===255&&(b[i+1]&254)===250){
+    const rate=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320][b[i+2]>>4], f=[44100,48000,32000][b[i+2]>>2&3]; if(!rate||!f||hz&&f!==hz)return null;
+    const size=Math.floor(144000*rate/f)+(b[i+2]>>1&1); if(i+size>b.length)break; hz=f; at.push(i); i+=size;
+  }
+  if(at.length<100)return null;
+  if(/Xing|Info/.test(String.fromCharCode(...b.subarray(at[0],at[0]+64))))at.shift(); // an index, not sound
+  return {at:[...at,i],hz};
+}
+// A Dane J track with a beat mixed in, as ONE file. It must be one: iPhones stop a second sound, and all
+// Web Audio, when they lock. Decoded about a minute at a time, because a whole track would not fit in a
+// phone's memory. The beat is split evenly around one of the track's own notes, as the pitch people hear
+// is the middle of the two tones (Dane J's idea).
+async function trackFile(t,b,level,progress,alive=()=>true){
+  const bytes=await fetchBytes('dane-'+t.id,progress); if(b<0)return new Blob([bytes],{type:'audio/mpeg'});
+  const mp3=mp3Frames(bytes), rate=mp3?mp3.hz/2:24000, F=mp3?mp3.at.length-1:1, STEP=2500, PRE=12, POST=4, SIZE=576, MIXED=512;
+  const c=new OfflineAudioContext(2,1,rate), parts=[], mid=t.tone||200, half=BANDS[b][1]/2, w1=2*Math.PI*(mid-half)/rate, w2=2*Math.PI*(mid+half)/rate, fade=2*rate; let n=0, tail=null;
+  for(let k=0,e;k<F;k=e){
+    const a=Math.max(0,k-PRE), z=Math.min(F,(e=k+STEP>F-200?F:k+STEP)+POST); // no tiny last piece
+    const sound=await c.decodeAudioData(mp3?bytes.slice(mp3.at[a],mp3.at[z]).buffer:bytes.slice().buffer); if(!alive())return null;
+    const L=sound.getChannelData(0), R=sound.numberOfChannels>1?sound.getChannelData(1):L; let from=(k-a)*SIZE;
+    if(tail){ // line this piece up with the end of the last one, as browsers' decoders differ
+      let best=Infinity, shift=0; const wide=Math.min(1800,from);
+      for(let j=0;j<=2*wide;j++){const d=j%2?(j+1)/2:-j/2; let sum=0; for(let i=0;i<tail[0].length&&sum<best;i+=5)sum+=Math.abs((L[from+d+i]||0)-tail[0][i]); if(sum<best-1e-6){best=sum;shift=d}}
+      from+=shift;
+    }
+    const last=e===F, count=mp3&&!last?(e-k)*SIZE:L.length-from, pcm=new Int16Array(count*2), rest=mp3&&!last?0:n+count;
+    for(let i=0;i<count;i++,n++){
+      let l=L[from+i], q=R[from+i]; if(tail&&i<MIXED){const m=i/MIXED; l=l*m+tail[0][i]*(1-m); q=q*m+tail[1][i]*(1-m)}
+      const g=level*Math.min(1,n/fade,rest?(rest-1-n)/fade:1);
+      pcm[2*i]=clamp(l+g*Math.sin(w1*n),-1,1)*32767; pcm[2*i+1]=clamp(q+g*Math.sin(w2*n),-1,1)*32767;
+    }
+    tail=last?null:[L.slice(from+count,from+count+POST*SIZE),R.slice(from+count,from+count+POST*SIZE)];
+    parts.push(new Blob([pcm])); $('note').textContent='Blending the beat in, '+Math.round(100*e/F)+'%';
+  }
+  const h=new DataView(new ArrayBuffer(44)); header(h,rate,2,n); return new Blob([h,...parts],{type:'audio/wav'});
+}
+// Changing the beat while it plays: the old mix carries on until the new one is ready.
+async function rebeat(){
+  buttons(); const mine=++swap, on=job, t=track(), alive=()=>mine===swap&&on===job; if(!ready||!t)return;
+  try{
+    const blob=await trackFile(t,band,STRENGTH[strength][1],null,alive); if(!blob||!alive())return;
+    const paused=player.paused, old=url, at=player.currentTime; url=URL.createObjectURL(blob);
+    player.addEventListener('loadedmetadata',()=>{if(alive())player.currentTime=at},{once:true});
+    player.src=url; if(paused)player.load(); else await player.play(); URL.revokeObjectURL(old); if(alive())$('note').textContent='';
+  }catch(e){if(alive()&&e.name!=='AbortError')$('note').textContent='The beat could not be changed. Tap Stop, then Play.'}
+  buttons();
+}
+
+for(const e of['play','pause'])player.addEventListener(e,buttons); // also when paused from the lock screen or headphones
+player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
+
+const endless=()=>minutes==='loop'&&!!current&&(!current.mix||current.pair)&&!track(); // both kinds of endless file are 45 minutes
+player.addEventListener('timeupdate',()=>{ // if the phone holds this back, loop=true still starts the file again
+  if(ready&&endless()&&player.duration-player.currentTime<30)player.currentTime-=(ENDLESS-1)*PERIOD});
+
+function frame(){
+  if(!$('session').hidden&&current){
+    const t=player.currentTime, on=ready&&!player.paused; let size=.8, text=current.mix&&!current.pair?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?track()?'Repeat':'∞':minutes+':00';
+    if(ready){
+      const left=player.loop?'∞':clock((player.duration||0)-t); text=left;
+      if(current.breathe){const c=t%10; size=.62+.38*(c<4?.5-.5*Math.cos(Math.PI*c/4):.5+.5*Math.cos(Math.PI*(c-4)/6)); if(on)text=(c<4?'Breathe in':'Breathe out')+'\n'+left}
+      else if(player.loop)text=on?'Playing':'Paused';
+    }
+    const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    $('circle').style.transform='scale('+(calm?.8:size)+')'; $('cue').style.whiteSpace='pre-line';
+    if($('cue').textContent!==text)$('cue').textContent=text;
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---------- simple screens ----------
+$('feelings').innerHTML=FEELINGS.map((f,i)=>`<button data-i="${i}" style="--c:${f.c}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMin slice" fill="#fff" fill-opacity=".14" aria-hidden="true">${f.art}</svg><span>${f.name}</span></button>`).join('');
+// Each picture is the pair's own beat: how the two tones swell and fade together over half a second.
+const beatArt=hz=>{const n=hz/2,w=100/n; let d='M0 20'; for(let i=0;i<Math.ceil(n);i++)d+=`q${w/2} -36 ${w} 0`; d+='L0 20'; for(let i=0;i<Math.ceil(n);i++)d+=`q${w/2} 36 ${w} 0`; return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" fill="#fff" fill-opacity=".2" aria-hidden="true"><path d="${d}"/></svg>`};
+$('freqs').innerHTML=FREQS.map(([name,l,r,c],i)=>`<button data-f="${i}" style="--c:${c}" aria-label="${name}, ${l} hertz left, ${r} hertz right">${beatArt(Math.abs(l-r))}<span>${name}<small>${l} | ${r} Hz</small></span></button>`).join('');
+$('freqs').onclick=e=>{const b=e.target.closest('[data-f]');if(b){const [name,l,r]=FREQS[b.dataset.f],v=loud(l,r);open(pairItem(name,{...state,l,r,ll:v,rl:v,lock:false,bed:'none',bl:60}))}};
+const pairColor=m=>FREQS.find(([,l,r])=>l===m.l&&r===m.r)?.[3]||'#4a2f27';
+function pairItem(name,mix){
+  const hz=tidy(Math.abs(mix.l-mix.r)), low=Math.min(mix.l,mix.r)<=250;
+  return {name,c:pairColor(mix),mix,pair:true,about:(hz<=30?`${hz} Hz apart, heard as a pulse ${hz} times a second.`:`${hz} Hz apart. That is too fast to pulse for most people, so expect two steady tones.`)+(low?' Low tones like these give a light buzz on bone conduction headphones.':' High tones like these buzz less than low ones.')};
+}
+function show(id){for(const v of all('body>main'))v.hidden=v.id!==id;scrollTo(0,0);if(id==='power')refresh();if(id==='home'&&stale)update()}
+function open(item){
+  if(current!==item){stop();picked=null;band=-1;if(item.pair)minutes='loop';else if(current?.pair)minutes=10} $('favform').hidden=true; current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
+  $('pair').hidden=!item.pair; if(item.pair)all('#pair strong').forEach((e,i)=>e.textContent=i?item.mix.r:item.mix.l);
+  options(); show('session');
+}
+const daneItem=t=>({name:t.title,c:'#2f3d1c',dane:t,from:'dane'});
+const track=()=>current?.dane||picked;
+// "Add music" on a feeling: the feeling's kind of beat goes over the chosen track.
+function choose(){
+  const own=document.createElement('button'), mine=t=>t.for===current.id; own.textContent='No added music'; own.onclick=()=>add(null);
+  $('choose').style.setProperty('--c',current.c);
+  $('choosenote').textContent='By Dane J, with a beat on top. You can change the beat next.'+(current.guided?' This plays instead of the guided voice.':'');
+  $('choices').replaceChildren(...(picked?[own]:[]),...trackList('Good for this',DANE.filter(mine),add),...trackList('Everything else',DANE.filter(t=>!mine(t)),add)); show('choose');
+}
+function add(t){
+  const playing=!!player.getAttribute('src'); stop(); picked=t; band=t&&!t.beats?BANDS.findIndex(b=>b[0]===current.band):-1;
+  options(); show('session'); if(playing)begin();
+}
+function trackList(name,tracks,pick){
+  if(!tracks.length)return []; const h=document.createElement('h2'); h.textContent=name;
+  return [h,...tracks.map(t=>{const b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');
+    n.textContent=t.title; m.textContent=Math.round(t.seconds/60)+' min'; b.append(n,m); b.onclick=()=>pick(t); return b})];
+}
+function options(){
+  const item=current,t=track(),options=item.mix&&!item.pair?[]:t?[['once','Once, '+Math.round(t.seconds/60)+' min'],['loop','<span class="inf">∞</span><br>Repeat']]:[...(item.guided?[['voice','Guided<br>22 min']]:[]),...[10,20,45].map(m=>[m,m+' min']),['loop','<span class="inf" role="img" aria-label="Endless">∞</span>']];
+  if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t)minutes='voice';
+  $('lengths').innerHTML=options.map(([m,l])=>`<button data-m="${m}">${l}</button>`).join(''); lengths(); buttons();
+}
+function setUp(item,s){
+  open(item); picked=DANE.find(t=>t.id===s.sound)||null; if(track()){band=s.band>=0&&BANDS[s.band]?s.band:-1;strength=STRENGTH[s.strength]?s.strength:1} options();
+  if(all('#lengths button').some(b=>b.dataset.m===String(s.minutes))){minutes=s.minutes;lengths()}
+}
+function lengths(){all('#lengths button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(minutes)))}
+$('feelings').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(FEELINGS[b.dataset.i])};
+$('pick').onclick=choose; $('back4').onclick=()=>show('session');
+$('bandpick').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&band!==+b.dataset.b){band=+b.dataset.b;rebeat()}};
+$('strength').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&strength!==+b.dataset.s){strength=+b.dataset.s;rebeat()}};
+$('back3').onclick=()=>show('home');
+// Dane's tracks: his own section, and a choice under the feeling each one suits.
+const daneReady=fetch('../dane.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(tracks=>{
+  DANE=tracks; if(!tracks.length)return;
+  $('extras').insertAdjacentHTML('beforeend','<button id="opendane" style="--c:#2f3d1c"><svg viewBox="0 0 200 60" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" aria-hidden="true"><path d="M60 30Q80 2 100 30T140 30T180 30T220 30M60 30Q80 58 100 30T140 30T180 30T220 30M60 30Q80 16 100 30T140 30T180 30T220 30M60 30Q80 44 100 30T140 30T180 30T220 30"/></svg><span>Danesounds</span></button>'); $('opendane').onclick=()=>show('dane');
+  const groups=[...FEELINGS.map(f=>[f.id,f.name]),['tunings','528, 432 and other tunings']];
+  for(const [id,name] of groups)$('tracks').append(...trackList(name,tracks.filter(t=>t.for===id),t=>open(daneItem(t))));
+  buttons(); list();
+}).catch(()=>{});
+$('lengths').onclick=e=>{const b=e.target.closest('[data-m]');if(b){minutes=+b.dataset.m||b.dataset.m;lengths()}};
+$('play').onclick=()=>{
+  if(ready)return player.paused?player.play():player.pause();
+  if(!player.getAttribute('src'))begin();
+};
+function begin(at){
+  const item=current,t=track();
+  if(item.pair)start(item,async()=>pairFile(item.mix,minutes),minutes==='loop',at);
+  else if(item.mix)start(item,()=>mixFile(item.mix),true,at);
+  else if(t)start({name:t.title},p=>trackFile(t,band,STRENGTH[strength][1],p),minutes==='loop',at);
+  else if(minutes==='voice')start(item,async p=>new Blob([await fetchBytes('nidra',p)],{type:'audio/mpeg'}),false,at);
+  else start(item,p=>sessionFile(item.id,minutes,p),minutes==='loop',at);
+}
+$('stop').onclick=stop;
+$('back').onclick=()=>{stop();show(current?.from||'home')};
+$('openpower').onclick=()=>show('power'); $('back2').onclick=()=>{stopLive();show('home')};
+
+// ---------- power mode ----------
+const MIN=20,MAX=1500,BANDS=[['Delta',2.5,0,4],['Theta',6,4,8],['Alpha',10,8,13],['Beta',18,13,30],['Gamma',40,30,101]],BEDS=[['none','None'],['music','Music'],['waves','Waves']];
+$('bandpick').innerHTML='<button data-b="-1">None<small>just music</small></button>'+BANDS.map(([n,hz],i)=>`<button data-b="${i}">${n}<small>${['sleep','deep rest','calm','alert','focus'][i]}, ${hz} Hz</small></button>`).join('');
+$('strength').innerHTML=STRENGTH.map(([n],i)=>`<button data-s="${i}">${n}</button>`).join('');
+const state={l:200,r:210,ll:50,rl:50,lock:false,bed:'none',bl:60};
+const valid=m=>m&&Object.keys(state).every(k=>typeof m[k]===typeof state[k]&&(typeof m[k]!=='number'||isFinite(m[k])))&&BEDS.some(b=>b[0]===m.bed);
+{const s=load(SKEY);if(valid(s))for(const k in state)state[k]=s[k]}
+$('bands').innerHTML=BANDS.map(([n,hz],i)=>`<button data-band="${i}">${n}<small>${hz} Hz</small></button>`).join('');
+$('beds').innerHTML=BEDS.map(([k,n])=>`<button data-bed="${k}">${n}</button>`).join('');
+$('sides').innerHTML=[['l','Left'],['r','Right']].map(([s,n])=>`<section id="s${s}"><h2>${n}</h2>
+<div class="hz"><input id="${s}" type="text" inputmode="decimal" autocomplete="off" aria-label="${n} frequency in hertz"><span>Hz</span></div>
+<div class="steps">${[-1,1,-.1,.1].map(d=>`<button data-side="${s}" data-step="${d}" aria-label="${n} ${d>0?'up':'down'} ${Math.abs(d)} hertz">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div>
+<input id="${s}s" type="range" min="60" max="600" step="0.5" aria-label="${n} frequency">
+<label for="${s}l">Level <output id="${s}o"></output></label><input id="${s}l" type="range" min="0" max="100"></section>`).join('');
+
+const buffers={};
+async function bedBuffer(c,name){ // two repeats in the file; loop from the middle of one to the middle of the next
+  const bytes=await fetchBytes(name); return buffers[name+c.sampleRate]??=await c.decodeAudioData(bytes.slice().buffer);
+}
+function graph(c,m,bed){
+  const join=c.createChannelMerger(2), master=c.createGain(), out={master};
+  for(const [i,s] of['l','r'].entries()){const osc=c.createOscillator(),g=c.createGain();osc.frequency.value=m[s];g.gain.value=gain(m[s+'l']);osc.connect(g).connect(join,0,i);osc.start();out[s]={osc,g}}
+  join.connect(master); out.bg=c.createGain(); out.bg.gain.value=(m.bl/100)**2*3; out.bg.connect(master); master.connect(c.destination);
+  if(bed)out.src=bedSource(c,bed,out.bg); return out;
+}
+function bedSource(c,buffer,to){const s=c.createBufferSource();s.buffer=buffer;s.loop=true;s.loopStart=SEG/2;s.loopEnd=SEG*1.5;s.connect(to);s.start(0,SEG/2);return s}
+// Ten minutes made of one exact minute, as a WAV the <audio> element repeats.
+async function mixFile(m){
+  const c=new OfflineAudioContext(2,SEG*RATE,RATE), bed=m.bed==='none'?null:await bedBuffer(c,m.bed);
+  graph(c,m,bed); const b=await c.startRendering(), L=b.getChannelData(0),R=b.getChannelData(1), pcm=new Int16Array(L.length*2);
+  for(let i=0;i<L.length;i++){pcm[2*i]=clamp(L[i],-1,1)*32767;pcm[2*i+1]=clamp(R[i],-1,1)*32767}
+  const h=new DataView(new ArrayBuffer(44)); header(h,RATE,2,L.length*10); return new Blob([h,...Array(10).fill(pcm)],{type:'audio/wav'});
+}
+let ctx,nodes,living=false,quiet,bedJob=0;
+async function toggleLive(){
+  if(living)return stopLive(); stop(); living=true; clearTimeout(quiet); $('live').textContent='Stop';
+  if(!ctx){if(navigator.audioSession)navigator.audioSession.type='playback'; ctx=new(window.AudioContext||window.webkitAudioContext)(); nodes=graph(ctx,state); nodes.master.gain.value=0}
+  try{await ctx.resume()}catch{return stopLive()}
+  if(living){nodes.master.gain.setTargetAtTime(1,ctx.currentTime,.25);liveBed()}
+}
+function stopLive(){if(!living)return;living=false;$('live').textContent='Play';nodes?.master.gain.setTargetAtTime(0,ctx.currentTime,.08);clearTimeout(quiet);quiet=setTimeout(()=>ctx.suspend(),500)}
+async function liveBed(){
+  if(!nodes||nodes.bed===state.bed)return; const mine=++bedJob,want=state.bed; let b=null;
+  try{if(want!=='none')b=await bedBuffer(ctx,want)}catch{if(mine===bedJob)$('pnote').textContent='That background could not load.';return}
+  if(mine!==bedJob)return; nodes.src?.stop(); nodes.src=b&&bedSource(ctx,b,nodes.bg); nodes.bed=want;
+}
+function draw(){
+  const w=$('wave').clientWidth,h=72; if(!w)return; const a=gain(state.ll),b=gain(state.rl),beat=Math.abs(state.r-state.l),n=Math.min(w*2,1600),top=[],low=[];
+  for(let i=0;i<=n;i++){const y=Math.sqrt(Math.max(0,a*a+b*b+2*a*b*Math.cos(2*Math.PI*beat*i/n)))/(a+b||1)*(h/2-3),x=(i/n*w).toFixed(1);top.push(x+' '+(h/2-y).toFixed(1));low.unshift(x+' '+(h/2+y).toFixed(1))}
+  $('wave').innerHTML=`<path d="M${top.join('L')}L${low.join('L')}Z" fill="#f2a48c"/>`;
+}
+function refresh(typing){
+  const beat=Math.abs(state.r-state.l); $('beat').textContent=beat.toFixed(1)+' Hz';
+  const band=BANDS.findIndex(([,,lo,hi])=>beat>0&&beat>=lo&&beat<hi);
+  all('[data-band]').forEach((e,i)=>e.setAttribute('aria-pressed',i===band)); all('[data-bed]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.bed===state.bed));
+  $('say').textContent=beat<.05?'Same tone on both sides, so no beat':beat>40?'Above about 40 Hz most people hear two tones, not a beat':'One second of the beat';
+  for(const s of['l','r']){
+    if(typing!==s)$(s).value=state[s].toFixed(1); $(s+'s').value=state[s]; $(s+'l').value=state[s+'l']; $(s+'o').textContent=state[s+'l']+'%';
+    if(nodes){nodes[s].osc.frequency.setTargetAtTime(state[s],ctx.currentTime,.03);nodes[s].g.gain.setTargetAtTime(gain(state[s+'l']),ctx.currentTime,.03)}
+  }
+  $('bl').value=state.bl; $('blo').textContent=state.bl+'%'; nodes?.bg.gain.setTargetAtTime((state.bl/100)**2*3,ctx.currentTime,.05);
+  $('lock').checked=state.lock; draw(); store(SKEY,state);
+}
+function setHz(s,v,typing){
+  const o=s==='l'?'r':'l'; let move=tidy(clamp(v,MIN,MAX))-state[s];
+  if(state.lock)move=clamp(state[o]+move,MIN,MAX)-state[o];
+  state[s]=tidy(state[s]+move); if(state.lock)state[o]=tidy(state[o]+move); refresh(typing);
+}
+$('live').onclick=toggleLive;
+$('bands').onclick=e=>{const b=e.target.closest('[data-band]');if(b){const hz=BANDS[b.dataset.band][1];state.l=Math.min(state.l,MAX-hz);state.r=tidy(state.l+hz);refresh()}};
+$('beds').onclick=e=>{const b=e.target.closest('[data-bed]');if(b){state.bed=b.dataset.bed;refresh();if(living)liveBed()}};
+$('sides').onclick=e=>{const b=e.target.closest('[data-step]');if(b)setHz(b.dataset.side,state[b.dataset.side]+ +b.dataset.step)};
+for(const s of['l','r']){
+  $(s).oninput=()=>{const v=parseFloat($(s).value.replace(',','.'));if(v>=MIN&&v<=MAX)setHz(s,v,s)};
+  $(s).onfocus=()=>$(s).select(); $(s).onblur=()=>refresh(); $(s).onkeydown=e=>{if(e.key==='Enter')$(s).blur()};
+  $(s+'s').oninput=()=>setHz(s,+$(s+'s').value); $(s+'l').oninput=()=>{state[s+'l']=+$(s+'l').value;refresh()};
+}
+$('bl').oninput=()=>{state.bl=+$('bl').value;refresh()}; $('lock').onchange=()=>{state.lock=$('lock').checked;refresh()};
+const describe=m=>`${m.l.toFixed(1)} Hz left, ${m.r.toFixed(1)} Hz right`+(m.bed==='none'?'':', with '+m.bed)+'. Plays until you stop it.';
+$('screenoff').onclick=()=>{const m={...state};open({name:'Your mix',about:describe(m),c:'#4a2f27',mix:m,from:'power'});$('play').click()};
+
+// ---------- saved mixes ----------
+const pairOk=x=>['loop',10,20,45].includes(x.minutes)&&x.mix.bed==='none'&&Number.isInteger(x.mix.l)&&Number.isInteger(x.mix.r); // a frequency from the first screen
+let mixes=load(MKEY,[]); mixes=Array.isArray(mixes)?mixes.filter(x=>typeof x?.name==='string'&&valid(x.mix)):[];
+// Favorites: any session with its music, beat, strength and length. Kept in this browser only.
+const FKEY='favs-v1'; let favs=load(FKEY,[]); favs=Array.isArray(favs)?favs.filter(f=>typeof f?.name==='string'&&(typeof f.dane==='string'||FEELINGS.some(x=>x.id===f.id))):[];
+const favText=()=>{const t=track(), beat=t&&band>=0?BANDS[band][0]:''; return [current.dane?'':current.name,t?.title,beat].filter(Boolean).join(', ')};
+function favDetails(f){
+  const t=DANE.find(t=>t.id===(f.dane||f.sound)), length=f.minutes==='loop'?t?'on repeat':'endless':f.minutes==='voice'?'guided':f.minutes==='once'?'':f.minutes+' min';
+  return [f.dane?'':FEELINGS.find(x=>x.id===f.id).name,t?.title,t&&BANDS[f.band]?`${BANDS[f.band][0]} ${BANDS[f.band][1]} Hz, ${(STRENGTH[f.strength]||STRENGTH[1])[0]}`:'',length].filter(Boolean).join(', ');
+}
+function playFav(f){
+  const want=f.dane||f.sound, t=DANE.find(t=>t.id===want);
+  if(want&&!t)return $('minenote').textContent=DANE.length?'That track is no longer in the app.':'Still loading. Tap it again in a moment.';
+  $('minenote').textContent=''; stop(); setUp(f.dane?{...daneItem(t),from:'home'}:FEELINGS.find(x=>x.id===f.id),f); begin();
+}
+$('fav').onclick=()=>{$('favform').hidden=false;$('favname').value=favText().slice(0,40);buttons();$('favname').focus();$('favname').select()};
+$('favform').onsubmit=e=>{e.preventDefault(); const name=$('favname').value.trim(); if(!name)return $('favname').focus();
+  if(current.pair){ // kept with the mixes, plus a length, so older links and copies of the app can read it
+    const n=merge(mixes,[{name,mix:current.mix,minutes}]), kept=store(MKEY,mixes); navigator.storage?.persist?.().catch(()=>{}); $('favname').blur(); $('favform').hidden=true; list(); buttons();
+    $('note').textContent=!kept?'Kept for now, but this browser will not remember it.':n?`Saved. "${mixes.at(-1).name}" is in My favorites on the first screen.`:'You already saved this.'; return}
+  const f={name,sound:picked?.id,band,strength,minutes}; if(current.dane)f.dane=current.dane.id;else f.id=current.id;
+  const old=favs.findIndex(x=>x.name===name); if(old<0)favs.unshift(f);else favs[old]=f;
+  const kept=store(FKEY,favs); navigator.storage?.persist?.().catch(()=>{}); $('favname').blur(); $('favform').hidden=true; list(); buttons();
+  $('note').textContent=kept?`Saved. "${name}" is in My favorites on the first screen.`:'Kept for now, but this browser will not remember it.'};
+function row(name,details,color,play,drop,send){
+  const row=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button'),m=document.createElement('small'); row.className='mix'; row.style.setProperty('--c',color);
+  const text=document.createElement('span'), cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', ask=on=>{sure=on;on?d.textContent='Sure?':d.innerHTML=cross;d.setAttribute('aria-label',(on?'Really remove ':'Remove ')+name)}; let sure;
+  text.textContent=name; m.textContent=details; text.append(m); a.append(text); a.className='play'; a.onclick=play; d.className='drop'; ask(false);
+  d.onclick=()=>{if(!sure){ask(true);setTimeout(()=>ask(false),3000);return}drop();list()};
+  const s=document.createElement('button'); s.className='share'; s.setAttribute('aria-label','Share '+name); s.onclick=send;
+  s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  row.append(a,s,d); return row;
+}
+const mixDetails=x=>x.minutes?`${x.mix.l} | ${x.mix.r} Hz, ${x.minutes==='loop'?'endless':x.minutes+' min'}`:describe(x.mix).replace(/\. Plays.*/,'');
+function list(){
+  const n=mixes.length+favs.length; $('minesub').textContent=n?n+(n===1?' sound':' sounds')+' saved':'Save a sound or mix and it lands here'; $('shareall').hidden=n<2;
+  if(!n)$('minenote').textContent='Nothing here yet. Open a sound and tap Save as favorite.';else if(/^Nothing/.test($('minenote').textContent))$('minenote').textContent='';
+  $('mixes').replaceChildren(...favs.map((f,i)=>row(f.name,favDetails(f),f.dane?'#2f3d1c':FEELINGS.find(x=>x.id===f.id).c,()=>playFav(f),()=>{favs.splice(i,1);store(FKEY,favs)},()=>share([f],[]))),
+    ...mixes.map((x,i)=>row(x.name,mixDetails(x),x.minutes?pairColor(x.mix):'#4a2f27',()=>{if(x.minutes){stop();setUp(pairItem(x.name,x.mix),x);return begin()} open({name:x.name,about:describe(x.mix),c:'#4a2f27',mix:x.mix});$('play').click()},()=>{mixes.splice(i,1);store(MKEY,mixes)},()=>share([],[x]))));
+  slide();
+}
+// Text too long for its button slides to its end and back.
+function slide(){for(const a of all('.mix .play')){a.classList.remove('far'); const far=a.firstChild.offsetWidth-(a.clientWidth-52); if(a.clientWidth&&far>0){a.style.setProperty('--far',-far+'px');a.style.setProperty('--t',2+far/30+'s');a.classList.add('far')}}}
+new ResizeObserver(slide).observe($('mixes'));
+
+// ---------- sharing favorites: everything is in the link itself, after #fav=, so nothing is uploaded ----------
+async function share(f,m,where='minenote'){
+  const bytes=new TextEncoder().encode(JSON.stringify({f,m})), code=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const link=location.origin+location.pathname+'#fav='+code, say=t=>$(where).textContent=t; say('');
+  if(navigator.share)try{return await navigator.share({title:'Feel better sounds',url:link})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(link);say('Link copied. Paste it into a message.')}catch{prompt('Copy this link and send it:',link)}
+}
+// Links come from other people, so keep only known fields with sensible values, loudness above all.
+function readLink(text){
+  const code=/#fav=([\w-]+)/.exec(text)?.[1]; if(!code)return null;
+  try{
+    const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+    const name=x=>typeof x?.name==='string'?x.name.trim().slice(0,40):'', arr=a=>Array.isArray(a)?a.slice(0,100):[], known=id=>typeof id==='string'&&(!DANE.length||DANE.some(t=>t.id===id));
+    const f=arr(d.f).filter(x=>name(x)&&(x.dane!==undefined?known(x.dane):FEELINGS.some(y=>y.id===x.id)&&(x.sound===undefined||known(x.sound)))).map(x=>({
+      name:name(x),...(x.dane?{dane:x.dane}:{id:x.id}),...(x.sound&&!x.dane?{sound:x.sound}:{}),band:BANDS[x.band]?+x.band:-1,strength:STRENGTH[x.strength]?+x.strength:1,
+      minutes:['loop','voice','once'].includes(x.minutes)||Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=600?x.minutes:10}));
+    const m=arr(d.m).filter(x=>name(x)&&valid(x.mix)&&['l','r'].every(k=>x.mix[k]>=MIN&&x.mix[k]<=MAX)&&['ll','rl','bl'].every(k=>x.mix[k]>=0&&x.mix[k]<=100))
+      .map(x=>({name:name(x),mix:Object.fromEntries(Object.keys(state).map(k=>[k,x.mix[k]])),...(pairOk(x)?{minutes:x.minutes}:{})}));
+    return f.length+m.length?{f,m}:null;
+  }catch{return null}
+}
+let incoming=null;
+function offer(got){
+  incoming=got; $('incoming').hidden=!got; if(!got)return;
+  const n=got.f.length+got.m.length, item=(name,details)=>{const li=document.createElement('li'),sm=document.createElement('small');li.textContent=name;sm.textContent=details;li.append(sm);return li};
+  $('incoming').querySelector('h2').textContent=n===1?'Someone shared a favorite with you':`Someone shared ${n} favorites with you`; $('keep').textContent=n===1?'Save it':'Save all '+n;
+  $('incoming').querySelector('ul').replaceChildren(...got.f.map(f=>item(f.name,favDetails(f))),...got.m.map(m=>item(m.name,mixDetails(m))));
+}
+// Never replace someone's own favorite: the same one is skipped, a different one with the same name gets a number.
+function merge(mine,theirs){
+  const same=(a,b)=>{const k=x=>JSON.stringify(Object.entries({...(x.mix||x),minutes:x.minutes}).filter(e=>e[0]!=='name'&&e[1]!==undefined).sort());return k(a)===k(b)}; let added=0;
+  for(const x of theirs){
+    const base=x.name.replace(/ \(\d+\)$/,''), named=y=>y.name.replace(/ \(\d+\)$/,'')===base; if(mine.some(y=>named(y)&&same(x,y)))continue;
+    let name=x.name; for(let i=2;mine.some(y=>y.name===name);i++)name=`${base} (${i})`; mine.push({...x,name}); added++;
+  } return added;
+}
+const clearLink=()=>{if(/^#fav=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+$('keep').onclick=()=>{
+  const n=merge(favs,incoming.f)+merge(mixes,incoming.m), a=store(FKEY,favs), b=store(MKEY,mixes); navigator.storage?.persist?.().catch(()=>{});
+  offer(null); clearLink(); list(); $('mine').open=true; $('minenote').textContent=!(a&&b)?'Kept for now, but this browser will not remember it.':n?`Saved ${n===1?'1 favorite':n+' favorites'}. Tap to play.`:'You already had this saved.'; $('mine').scrollIntoView()};
+$('sharemix').onclick=()=>share([],[{name:$('mixname').value.trim()||`${state.l.toFixed(1)} / ${state.r.toFixed(1)} Hz mix`,mix:{...state}}],'pnote'); $('shareall').onclick=()=>share(favs,mixes); $('skip').onclick=()=>{offer(null);clearLink()};
+async function fromAddress(){
+  if(!/^#fav=/.test(location.hash))return; await daneReady; const got=readLink(location.hash), busy=!!player.getAttribute('src')||living;
+  offer(got); if(!got){clearLink();$('mine').open=true;$('pastenote').hidden=false;$('pastenote').textContent=BADLINK} if(!busy){show('home');if(!got)$('mine').scrollIntoView()}else if(got)$('note').textContent='Shared favorites are waiting on the first screen.';
+}
+const BADLINK='That link has no favorites this app can use. Copy the whole link and try again.';
+addEventListener('hashchange',fromAddress);
+$('openpaste').onclick=()=>{$('paste').hidden=!$('paste').hidden;$('pastenote').hidden=true;if(!$('paste').hidden)$('pasted').focus()};
+$('paste').onsubmit=async e=>{e.preventDefault();await daneReady;const got=readLink($('pasted').value); $('pastenote').hidden=!!got; if(!got)return $('pastenote').textContent=BADLINK;
+  $('pasted').value='';$('pasted').blur();$('paste').hidden=true;offer(got);scrollTo(0,0)};
+$('save').onsubmit=e=>{e.preventDefault();const name=$('mixname').value.trim();
+  if(!name){$('pnote').textContent='Give the mix a name first.';$('mixname').focus();return}
+  const old=mixes.findIndex(x=>x.name===name), item={name,mix:{...state}}; if(old<0)mixes.push(item);else mixes[old]=item;
+  $('pnote').textContent=store(MKEY,mixes)?`Saved. "${name}" is in My favorites on the first screen.`:'Kept for now, but this browser will not remember it.'; $('mixname').value='';list()};
+
+const ro=new ResizeObserver(draw); ro.observe($('wave'));
+window.app={$,open,show,daneReady}; // for sections added below, such as Thick Calves
+window.appTest={pairFile,FREQS,readLink,sessionFile,mixFile,trackFile,fetchBytes,player,state};
+list(); refresh(); frame(); fromAddress();
+if(location.hash==='#dane'){history.replaceState(null,'',location.pathname+location.search);show('dane')} // back from the player
+
+// ---------- updates: a Home Screen app keeps an old copy and has no refresh button, so look for a new page ourselves ----------
+const rest=doc=>[...doc.querySelectorAll('body style,body script')].map(e=>e.textContent).join('\n');
+const idle=()=>!$('home').hidden&&!player.getAttribute('src')&&!living&&$('incoming').hidden&&!$('pasted').value&&!location.hash;
+async function update(asked){
+  if(window.claude||!asked&&(document.hidden||!stale&&Date.now()-checked<60000))return; checked=Date.now();
+  const say=t=>{if(asked){$('updatenote').hidden=false;$('updatenote').textContent=t}}; say('Checking');
+  try{
+    const r=await fetch(location.pathname+location.search,{cache:'reload'}); if(!r.ok)throw 0; // also replaces the browser's saved copy
+    fetch('../player/?from=app',{cache:'reload'}).catch(()=>{});
+    const text=await r.text(), doc=new DOMParser().parseFromString(text,'text/html');
+    if(doc.head.innerHTML===asLoaded[0]&&doc.body.innerHTML.startsWith(asLoaded[1])&&rest(doc)===rest(document)){stale=false;return say('You have the latest version.')}
+    stale=true; let tried; try{tried=sessionStorage.getItem('updated-to')}catch{tried=text} // once per version, so it can never loop
+    if(asked||idle()&&tried!==text){try{sessionStorage.setItem('updated-to',text)}catch{} say('Updating'); location.reload()}else if(tried===text)stale=false;
+  }catch{say('Could not check. Are you online?')}
+}
+document.addEventListener('visibilitychange',()=>update()); $('update').onclick=()=>update(true); update();
+
+// ---------- a new version on claude.ai reloads the page: go back to the same place and moment ----------
+function snapshot(){
+  const view=['session','power','dane'].find(v=>!$(v).hidden); if(!view)return {};
+  const s={view}; if(view!=='session')return s;
+  if(current.mix)s.mix={name:current.name,about:current.about,c:current.c,mix:current.mix,from:current.from,pair:current.pair}; else if(current.dane)s.dane=current.dane.id; else s.id=current.id;
+  s.sound=picked?.id; s.band=band; s.strength=strength; s.minutes=minutes;
+  if(player.getAttribute('src')){s.at=ready?player.currentTime:0; s.playing=!ready||!player.paused} return s;
+}
+async function restore(s){
+  if(!s?.view)return; await daneReady; if($('home').hidden)return; // they already moved on
+  if(s.view!=='session')return show(s.view);
+  const t=s.dane&&DANE.find(t=>t.id===s.dane), item=s.mix||(t?daneItem(t):FEELINGS.find(f=>f.id===s.id)); if(!item)return;
+  setUp(item,s);
+  if(s.playing)begin(s.at); else if(s.at)$('note').textContent='The app was updated, so this starts again from the beginning.';
+}
+const hot=window.claude?.hot; hot?.snapshot?.(snapshot); if(hot?.ready)hot.ready(restore); else restore(hot?.data);
+}
+</script>
+<!-- THICK CALVES, a joke section. Everything for it is between these two marks: delete the lot to remove it. -->
+<style>
+#calves{min-height:100%;background:#1d4a66}#calves>*{max-width:640px;margin-inline:auto;padding-inline:20px}
+#calves h1{font-size:34px;line-height:1.1}#calves h2{font-size:18px;margin:20px 0 8px}#calves p{margin-top:10px}
+#calves>svg{display:block;width:100%;height:auto;max-height:52vh;margin-top:12px}
+#extras #opencalves svg{left:auto;right:-6px;width:62%}
+#extras #opencalves span{max-width:40%}
+</style>
+<main id="calves" hidden>
+<div style="padding:12px 20px 0"><button class="quiet" id="back5">Back</button></div>
+<h1>Thick Calves</h1><p>Frequencies for the severely overcalved, by Dane J. Results may vary by calf.</p>
+<svg viewBox="0 -4 200 178" role="img" aria-label="Cartoon legs from behind, with two giant calves and an anchor tattoo on each">
+<defs>
+<g id="calfleg" stroke="#2a1512" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#eeb083" d="M-15 0C-14 16-11 26-12 36C-32 40-48 58-47 82C-46 108-13 116-9 146H9C13 116 46 108 47 82C48 58 32 40 12 36C11 26 14 16 15 0Z"/>
+<path fill="none" stroke="#c97f55" d="M-7 37Q0 42 7 37M-37 98C-26 113-7 112 0 101C7 112 26 113 37 98M-38 66Q-34 56-26 51"/>
+<path fill="#fff" d="M-11 130Q0 134 11 130L12 150H-12Z"/><path fill="none" stroke="#d23b2e" d="M-9 137Q0 140 9 137"/>
+<path fill="#d23b2e" d="M-15 162C-17 150-12 145 0 145C12 145 17 150 15 162Z"/><path fill="#fff" d="M-18 161H18V169H-18Z"/>
+<g fill="none" stroke="#1c3f6e" stroke-width="4"><circle cy="58" r="4.5"/><path d="M0 63V94M-9 69H9M-18 80C-16 90-8 95 0 95C8 95 16 90 18 80M-23 85L-18 79L-12 84M12 84L18 79L23 85"/></g>
+</g>
+<g id="calfpic"><use href="#calfleg" x="50"/><use href="#calfleg" x="150"/>
+<path fill="#f2c230" stroke="#2a1512" stroke-width="3" stroke-linejoin="round" d="M32-20H168L176 22H110L100 8L90 22H24Z"/></g>
+</defs><use href="#calfpic"/></svg>
+<div id="calflist" class="tracks"></div>
+</main>
+<script>
+{
+const {$,open,show,daneReady}=window.app;
+const CALVES=[['Delta: Deep Recovery & Growth',[
+[100,101.5,'Overnight Soleus Restoration','Encourages deep cellular repair specifically in the lower gastrocnemius while sleeping.'],
+[110,112,'Nocturnal Cramp Suppression','Prevents mid-sleep "charley horse" misfires in overdeveloped lower-leg tissue.'],
+[128,130.5,'Tendon Elasticity Reset','Relaxes the Achilles tendon after a long day of carrying around bowling-ball-sized calves.'],
+[140,143,'Structural Load Decompression','Triggers rest-mode blood pooling relief for legs that legally qualify as load-bearing pillars.'],
+[160,163.8,'Lactic Acid Purge','Signals the lymphatic system to clear metabolic waste from high-density calf fibers.']]],
+['Theta: Flexibility & Circulation',[
+[174,178.5,'Solfeggio Calf Soothing','Grounding frequency tuned to ease tension across the medial and lateral heads of the calf.'],
+[180,185,'Venous Return Optimization','Gently encourages upward blood flow so the "second heart" doesn\'t work overtime.'],
+[196,201.5,'Micro-Tear Meditation','Ideal for visualizing your calves becoming only 15% more vascular.'],
+[210,216,'Ankle Mobility Unlock','Synchronizes deep fascia release right where the calf meets the ankle bone.'],
+[220,227,'Subconscious Stretch Reflex','Promotes passive lengthening for people who can no longer wear skinny jeans.']]],
+['Alpha: Symmetry & Endurance',[
+[240,248,'Left-to-Right Symmetry Alignment','Specifically calibrated to nudge the smaller leg into keeping up with the dominant calf.'],
+[256,265,'Stair-Climbing Flow State','Induces calm rhythmic breathing during prolonged uphill walks or flights of stairs.'],
+[264,274,'Classic 10 Hz Vascularity','The standard alpha bridge. Promotes relaxed arterial flow to dense lower-leg musculature.'],
+[285,296,'Tissue Density Harmony','Helps balance stubbornly muscular lower legs with the rest of your body\'s proportions.'],
+[300,312,'Tip-Toe Equilibrium','Enhances neuromuscular poise when casually reaching for the top shelf.']]]];
+for(const [group,sounds] of CALVES){
+  const h=document.createElement('h2'); h.textContent=group; $('calflist').append(h);
+  for(const [l,r,name,joke] of sounds){
+    const b=document.createElement('button'), n=document.createElement('span'), m=document.createElement('small'); n.textContent=name; m.textContent=+(r-l).toFixed(1)+' Hz'; b.append(n,m);
+    b.onclick=()=>open({name,about:`${joke} ${l} Hz left, ${r} Hz right.`,c:'#1d4a66',from:'calves',mix:{l,r,ll:50,rl:50,lock:false,bed:'music',bl:60}}); $('calflist').append(b);
+  }
+}
+$('back5').onclick=()=>show('home');
+daneReady.then(()=>{ // after Danesounds
+  $('extras').insertAdjacentHTML('beforeend','<button id="opencalves" style="--c:#1d4a66"><svg viewBox="0 -4 200 178" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#calfpic"/></svg><span>Thick Calves</span></button>');
+  $('opencalves').onclick=()=>show('calves');
+});
+}
+</script>
+<!-- end of THICK CALVES --></body></html>
