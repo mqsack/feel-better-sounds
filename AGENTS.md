@@ -35,6 +35,10 @@ anything from the private repo except finished sounds.
   touches playback needs a test on a real iPhone with the screen locked.
 - **Test in a normal Safari tab.** In a private tab on iOS, all sound stops on lock, even a plain MP3
   (found 2026-12-22 with `locktest.html`).
+- **Frequencies come first on the home screen, and play tones only.** Music is an extra, never the default. Each
+  is one line in `FREQS`: name, left, right, color. Use whole numbers of hertz, because `pairFile` repeats one
+  minute of sound. It makes the file on the phone; nothing is downloaded. The names are themes, not promises.
+- A saved frequency is a mix in `mixes-v1` with an extra `minutes`. That is what tells it apart from a power mode mix.
 - Each feeling in `FEELINGS` has three files, joined on the phone as start + loop x n + end. They are
   48 kHz, 128 kbit/s constant MP3 with no tags, 384 bytes per 24 ms frame, 150 s per period. Do not
   re-encode, trim or tag them: the joins will click. Regenerate them in the private repo.

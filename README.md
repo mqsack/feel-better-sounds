@@ -4,8 +4,9 @@
 
 **Just the music, all of Dane J's library: https://mqsack.github.io/feel-better-sounds/player/**
 
-Pick how you want to feel, choose a length and press play. Best on headphones. There is also a
-power mode for setting your own left and right frequencies, and a section of music by Dane J.
+Pick a frequency, press play and feel it: a different tone in each ear, and nothing else. Below that are
+longer sessions with music and voice, a power mode for setting your own left and right frequencies, and a
+section of music by Dane J. Best on headphones.
 
 App by Matthew Cusack. Music in Danesounds by Dane J, who
 keeps all rights to it.
