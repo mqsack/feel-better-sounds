@@ -92,6 +92,12 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 #fav{min-height:52px;margin-bottom:6px}#favform{margin-bottom:6px}
 #save,#favform{display:flex;gap:8px}#save{margin-top:16px}#save input,#favform input{flex:1;min-height:48px;border:2px solid #fff6;border-radius:12px;background:none;padding:0 14px}#save button,#favform button{padding:0 20px}
 #pnote{font-size:15px;margin-top:10px;min-height:22px}
+#mini{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;display:flex;align-items:center;gap:4px;padding:6px;border-radius:34px;background:var(--ink);color:var(--bg);box-shadow:0 4px 18px #0009}
+#mini button{background:none}#mini :focus-visible{outline-color:var(--bg)}
+#mini #miniplay{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff}#mini svg{width:22px;height:22px}
+#miniopen{flex:1;min-width:0;text-align:left;padding:4px 8px;line-height:1.25}#miniopen strong,#miniopen small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#miniopen strong{font-weight:600}#miniopen small{font-size:14px}
+#ministop{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0}
+body.mini>main{padding-bottom:92px}body.mini>#session{padding-bottom:0}body.mini #go{padding-bottom:88px;order:1}
 </style></head><body>
 
 <main id="home">
@@ -152,6 +158,7 @@ input[type=range]{width:100%;height:44px;margin:0;display:block;accent-color:#ff
 <p id="pnote" role="status"></p>
 </div></main>
 
+<div id="mini" role="region" aria-label="Now playing" hidden><button id="miniplay"></button><button id="miniopen"><strong></strong><small></small></button><button id="ministop" aria-label="Stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <audio id="player" playsinline></audio>
 <script>
 {
@@ -205,6 +212,11 @@ function pairFile(m,minutes){
 
 // ---------- player: an ordinary <audio> element, so it can go on when the phone locks ----------
 const player=$('player'); let stale=false,checked=0,DANE=[],picked=null,band=-1,strength=1,swap=0,current,url,job=0,ready=false,minutes=10;
+// "current" is the sound on the play screen. "live" is the one you hear, which keeps going while you look around. "lost" is one that failed to load.
+let live=null,lost=null,liveNote='';
+const key=i=>i.dane?'d'+i.dane.id:i.mix?JSON.stringify([i.pair?'':i.name,...['l','r','ll','rl','bed','bl'].map(k=>i.mix[k])]):i.id;
+const here=()=>!!live&&!!current&&key(live.item)===key(current);
+const tell=t=>{liveNote=t;if(here())$('note').textContent=t};
 const silence=(()=>{const n=800,b=new DataView(new ArrayBuffer(44+n*2));header(b,8000,1,n);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
 function header(v,rate,ch,n){
   const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -215,37 +227,49 @@ async function start(item,build,loop,at=0){
   const mine=++job; stopLive(); ready=false; buttons();
   if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: ignore the silent switch
   player.loop=true; player.src=silence; player.play().catch(()=>{}); // must begin inside the tap
-  $('note').textContent='Getting the sound ready';
+  tell('Getting the sound ready');
   try{
-    let bytes=0; const blob=await build(n=>{bytes+=n;if(mine===job)$('note').textContent='Getting the sound ready, '+(bytes/1e6).toFixed(1)+' MB'});
+    let bytes=0; const blob=await build(n=>{bytes+=n;if(mine===job)tell('Getting the sound ready, '+(bytes/1e6).toFixed(1)+' MB')});
     if(mine!==job)return;
     if(url)URL.revokeObjectURL(url); url=URL.createObjectURL(blob);
     if(at)player.addEventListener('loadedmetadata',()=>{if(mine===job)player.currentTime=at},{once:true});
     player.loop=loop; player.src=url; ready=true; await player.play();
-    $('note').textContent='';
+    tell('');
     if('mediaSession' in navigator&&window.MediaMetadata){
       navigator.mediaSession.setActionHandler('play',()=>player.play());navigator.mediaSession.setActionHandler('pause',()=>player.pause());
     }
-  }catch(e){if(mine!==job)return; if(e.name==='NotAllowedError')$('note').textContent=at?'The app was updated. Tap Play to carry on from '+clock(at)+'.':'Ready. Tap Play.';
-    else{stop();$('note').textContent='That sound could not load. Check your connection and tap Play again.'}}
+  }catch(e){if(mine!==job)return; if(e.name==='NotAllowedError')tell(at?'The app was updated. Tap Play to carry on from '+clock(at)+'.':'Ready. Tap Play.');
+    else{const was=live,seen=here();stop();if(seen)$('note').textContent='That sound could not load. Check your connection and tap Play again.';if(!seen||$('session').hidden)lost=was}}
   buttons();
 }
-function stop(){job++;ready=false;player.pause();player.removeAttribute('src');player.load();$('note').textContent='';buttons()}
+function stop(){if(here())$('note').textContent='';job++;ready=false;live=lost=null;liveNote='';player.pause();player.removeAttribute('src');player.load();buttons()}
 function buttons(){
-  const busy=!!player.getAttribute('src');
+  const busy=!!player.getAttribute('src')&&here();
   $('play').textContent=!busy?'Play':!ready?'Loading':player.paused?'Play':'Pause'; $('stop').hidden=!busy;
   const plainMix=!!current?.mix&&!current.pair; $('lengths').hidden=busy||plainMix; $('pick').hidden=!DANE.length||!!current?.mix||!!current?.dane;
   const t=track(); $('beats').hidden=!t; $('session').classList.toggle('music',!!t); $('strength').hidden=band<0; if(plainMix)$('favform').hidden=true; $('fav').hidden=plainMix||!$('favform').hidden;
   all('#bandpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===band)); all('#strength button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===strength));
   $('picktext').textContent=picked?picked.title:'Add music'; const small=document.createElement('small'); small.textContent=picked?'Tap to change the music':DANE.length+' tracks by Dane J'; $('picktext').append(small);
   $('about').hidden=!!t; $('now').hidden=!t;
-  if(t){const [state,title,extra]=$('now').children; state.textContent=!busy?'Ready to play':!ready?'Loading':player.paused?'Paused':'Playing now'; title.textContent=current.dane?'By Dane J':t.title+' by Dane J'; extra.textContent=mixText(t)}
-  lockScreen();
+  if(t){const [state,title,extra]=$('now').children; state.textContent=!busy?'Ready to play':!ready?'Loading':player.paused?'Paused':'Playing now'; title.textContent=current.dane?'By Dane J':t.title+' by Dane J'; extra.textContent=mixText(t,band)}
+  lockScreen(); mini();
 }
-function mixText(t){return band>=0?`with ${BANDS[band][0]==='Alpha'?'an':'a'} ${BANDS[band][0]} ${BANDS[band][1]} Hz beat on top`:t.beats?'with its own beats, nothing added':'with no beats added'}
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.5v15l12-7.5Z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function mini(){ // the floating player, on every screen but the sound's own
+  const p=live||lost, bad=!!lost&&!live, on=living?$('power').hidden:!!p&&($('session').hidden||!here()); $('mini').hidden=!on; document.body.classList.toggle('mini',on); if(!on)return;
+  const t=p&&(p.item.dane||p.picked), m=living?state:p.item.mix, going=living||ready&&!player.paused, [name,note]=$('miniopen').children;
+  $('mini').style.setProperty('--c',living?'#4a2f27':p.item.c); name.textContent=living?'Your mix':t?t.title:p.item.name;
+  note.textContent=(living?'Playing':bad?'Could not load. Tap to try again':!ready?'Loading':player.paused?'Paused':'Playing')+(m&&(living||!bad)?`, ${tidy(m.l)} | ${tidy(m.r)} Hz`:'');
+  const label=going?'Pause':'Play'; if($('miniplay').getAttribute('aria-label')!==label){$('miniplay').setAttribute('aria-label',label);$('miniplay').innerHTML=going?PAUSE:PLAY}
+  $('miniplay').hidden=living||bad;
+}
+$('miniplay').onclick=()=>{if(ready)player.paused?player.play():player.pause()};
+$('ministop').onclick=()=>{stopLive();stop()};
+$('miniopen').onclick=()=>{if(living)return show('power');const p=live||lost;if(p)open(p.item)};
+function mixText(t,band){return band>=0?`with ${BANDS[band][0]==='Alpha'?'an':'a'} ${BANDS[band][0]} ${BANDS[band][1]} Hz beat on top`:t.beats?'with its own beats, nothing added':'with no beats added'}
 function lockScreen(){
-  if(!ready||!('mediaSession' in navigator)||!window.MediaMetadata)return; const t=track();
-  navigator.mediaSession.metadata=new MediaMetadata({title:t?t.title:current.name,artist:t?'Dane J, '+mixText(t):'Feel better sounds'});
+  if(!ready||!('mediaSession' in navigator)||!live||!window.MediaMetadata)return; const t=live.item.dane||live.picked;
+  navigator.mediaSession.metadata=new MediaMetadata({title:t?t.title:live.item.name,artist:t?'Dane J, '+mixText(t,live.band):'Feel better sounds'});
 }
 const STRENGTH=[['Soft',.035],['Medium',.07],['Strong',.14]];
 // Where each MP3 frame starts, leaving out tags. Null if it is not plain MPEG-1 layer 3.
@@ -284,33 +308,33 @@ async function trackFile(t,b,level,progress,alive=()=>true){
       pcm[2*i]=clamp(l+g*Math.sin(w1*n),-1,1)*32767; pcm[2*i+1]=clamp(q+g*Math.sin(w2*n),-1,1)*32767;
     }
     tail=last?null:[L.slice(from+count,from+count+POST*SIZE),R.slice(from+count,from+count+POST*SIZE)];
-    parts.push(new Blob([pcm])); $('note').textContent='Blending the beat in, '+Math.round(100*e/F)+'%';
+    parts.push(new Blob([pcm])); tell('Blending the beat in, '+Math.round(100*e/F)+'%');
   }
   const h=new DataView(new ArrayBuffer(44)); header(h,rate,2,n); return new Blob([h,...parts],{type:'audio/wav'});
 }
 // Changing the beat while it plays: the old mix carries on until the new one is ready.
 async function rebeat(){
-  buttons(); const mine=++swap, on=job, t=track(), alive=()=>mine===swap&&on===job; if(!ready||!t)return;
+  buttons(); const mine=++swap, on=job, t=track(), alive=()=>mine===swap&&on===job; if(!ready||!t||!here())return; Object.assign(live,{band,strength});
   try{
     const blob=await trackFile(t,band,STRENGTH[strength][1],null,alive); if(!blob||!alive())return;
     const paused=player.paused, old=url, at=player.currentTime; url=URL.createObjectURL(blob);
     player.addEventListener('loadedmetadata',()=>{if(alive())player.currentTime=at},{once:true});
-    player.src=url; if(paused)player.load(); else await player.play(); URL.revokeObjectURL(old); if(alive())$('note').textContent='';
-  }catch(e){if(alive()&&e.name!=='AbortError')$('note').textContent='The beat could not be changed. Tap Stop, then Play.'}
+    player.src=url; if(paused)player.load(); else await player.play(); URL.revokeObjectURL(old); if(alive())tell('');
+  }catch(e){if(alive()&&e.name!=='AbortError')tell('The beat could not be changed. Tap Stop, then Play.')}
   buttons();
 }
 
 for(const e of['play','pause'])player.addEventListener(e,buttons); // also when paused from the lock screen or headphones
-player.addEventListener('ended',()=>{stop();$('note').textContent='Finished'});
+player.addEventListener('ended',()=>{const seen=here();stop();if(seen)$('note').textContent='Finished'});
 
-const endless=()=>minutes==='loop'&&!!current&&(!current.mix||current.pair)&&!track(); // both kinds of endless file are 45 minutes
+const endless=()=>live?.minutes==='loop'&&(!live.item.mix||live.item.pair)&&!live.item.dane&&!live.picked; // both kinds of endless file are 45 minutes
 player.addEventListener('timeupdate',()=>{ // if the phone holds this back, loop=true still starts the file again
   if(ready&&endless()&&player.duration-player.currentTime<30)player.currentTime-=(ENDLESS-1)*PERIOD});
 
 function frame(){
   if(!$('session').hidden&&current){
-    const t=player.currentTime, on=ready&&!player.paused; let size=.8, text=current.mix&&!current.pair?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?track()?'Repeat':'∞':minutes+':00';
-    if(ready){
+    const t=player.currentTime, mine=ready&&here(), on=mine&&!player.paused; let size=.8, text=current.mix&&!current.pair?'':minutes==='voice'?'22:00':minutes==='once'?clock(track().seconds):minutes==='loop'?track()?'Repeat':'∞':minutes+':00';
+    if(mine){
       const left=player.loop?'∞':clock((player.duration||0)-t); text=left;
       if(current.breathe){const c=t%10; size=.62+.38*(c<4?.5-.5*Math.cos(Math.PI*c/4):.5+.5*Math.cos(Math.PI*(c-4)/6)); if(on)text=(c<4?'Breathe in':'Breathe out')+'\n'+left}
       else if(player.loop)text=on?'Playing':'Paused';
@@ -333,11 +357,13 @@ function pairItem(name,mix){
   const hz=tidy(Math.abs(mix.l-mix.r)), low=Math.min(mix.l,mix.r)<=250;
   return {name,c:pairColor(mix),mix,pair:true,about:(hz<=30?`${hz} Hz apart, heard as a pulse ${hz} times a second.`:`${hz} Hz apart. That is too fast to pulse for most people, so expect two steady tones.`)+(low?' Low tones like these give a light buzz on bone conduction headphones.':' High tones like these buzz less than low ones.')};
 }
-function show(id){for(const v of all('body>main'))v.hidden=v.id!==id;scrollTo(0,0);if(id==='power')refresh();if(id==='home'&&stale)update()}
+function show(id){for(const v of all('body>main'))v.hidden=v.id!==id;scrollTo(0,0);mini();if(id==='power')refresh();if(id==='home'&&stale)update()}
 function open(item){
-  if(current!==item){stop();picked=null;band=-1;if(item.pair)minutes='loop';else if(current?.pair)minutes=10} $('favform').hidden=true; current=item; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
+  const kept=[live,lost].find(p=>p&&key(p.item)===key(item)); lost=null; // looking at another sound does not stop the one playing
+  if(kept)({picked,band,strength,minutes}=kept);else if(current!==item){picked=null;band=-1;if(item.pair)minutes='loop';else if(current?.pair)minutes=10}
+  $('favform').hidden=true; current=item; $('note').textContent=here()?liveNote:''; $('session').style.setProperty('--c',item.c); $('name').textContent=item.name; $('about').textContent=item.about;
   $('pair').hidden=!item.pair; if(item.pair)all('#pair strong').forEach((e,i)=>e.textContent=i?item.mix.r:item.mix.l);
-  options(); show('session');
+  options(!!kept); show('session');
 }
 const daneItem=t=>({name:t.title,c:'#2f3d1c',dane:t,from:'dane'});
 const track=()=>current?.dane||picked;
@@ -349,7 +375,7 @@ function choose(){
   $('choices').replaceChildren(...(picked?[own]:[]),...trackList('Good for this',DANE.filter(mine),add),...trackList('Everything else',DANE.filter(t=>!mine(t)),add)); show('choose');
 }
 function add(t){
-  const playing=!!player.getAttribute('src'); stop(); picked=t; band=t&&!t.beats?BANDS.findIndex(b=>b[0]===current.band):-1;
+  const playing=here(); if(playing)stop(); picked=t; band=t&&!t.beats?BANDS.findIndex(b=>b[0]===current.band):-1;
   options(); show('session'); if(playing)begin();
 }
 function trackList(name,tracks,pick){
@@ -357,9 +383,9 @@ function trackList(name,tracks,pick){
   return [h,...tracks.map(t=>{const b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');
     n.textContent=t.title; m.textContent=Math.round(t.seconds/60)+' min'; b.append(n,m); b.onclick=()=>pick(t); return b})];
 }
-function options(){
+function options(kept){
   const item=current,t=track(),options=item.mix&&!item.pair?[]:t?[['once','Once, '+Math.round(t.seconds/60)+' min'],['loop','<span class="inf">∞</span><br>Repeat']]:[...(item.guided?[['voice','Guided<br>22 min']]:[]),...[10,20,45].map(m=>[m,m+' min']),['loop','<span class="inf" role="img" aria-label="Endless">∞</span>']];
-  if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t)minutes='voice';
+  if(!options.some(o=>o[0]===minutes))minutes=options[0]?.[0]??10; if(item.guided&&!t&&!kept)minutes='voice';
   $('lengths').innerHTML=options.map(([m,l])=>`<button data-m="${m}">${l}</button>`).join(''); lengths(); buttons();
 }
 function setUp(item,s){
@@ -382,11 +408,11 @@ const daneReady=fetch('dane.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).
 }).catch(()=>{});
 $('lengths').onclick=e=>{const b=e.target.closest('[data-m]');if(b){minutes=+b.dataset.m||b.dataset.m;lengths()}};
 $('play').onclick=()=>{
-  if(ready)return player.paused?player.play():player.pause();
-  if(!player.getAttribute('src'))begin();
+  if(!here())return begin();
+  if(ready)player.paused?player.play():player.pause();
 };
 function begin(at){
-  const item=current,t=track();
+  const item=current,t=track(); live={item,picked,band,strength,minutes}; lost=null;
   if(item.pair)start(item,async()=>pairFile(item.mix,minutes),minutes==='loop',at);
   else if(item.mix)start(item,()=>mixFile(item.mix),true,at);
   else if(t)start({name:t.title},p=>trackFile(t,band,STRENGTH[strength][1],p),minutes==='loop',at);
@@ -394,8 +420,8 @@ function begin(at){
   else start(item,p=>sessionFile(item.id,minutes,p),minutes==='loop',at);
 }
 $('stop').onclick=stop;
-$('back').onclick=()=>{stop();show(current?.from||'home')};
-$('openpower').onclick=()=>show('power'); $('back2').onclick=()=>{stopLive();show('home')};
+$('back').onclick=()=>show(current?.from||'home');
+$('openpower').onclick=()=>show('power'); $('back2').onclick=()=>show('home');
 
 // ---------- power mode ----------
 const MIN=20,MAX=1500,BANDS=[['Delta',2.5,0,4],['Theta',6,4,8],['Alpha',10,8,13],['Beta',18,13,30],['Gamma',40,30,101]],BEDS=[['none','None'],['music','Music'],['waves','Waves']];
@@ -437,7 +463,7 @@ async function toggleLive(){
   try{await ctx.resume()}catch{return stopLive()}
   if(living){nodes.master.gain.setTargetAtTime(1,ctx.currentTime,.25);liveBed()}
 }
-function stopLive(){if(!living)return;living=false;$('live').textContent='Play';nodes?.master.gain.setTargetAtTime(0,ctx.currentTime,.08);clearTimeout(quiet);quiet=setTimeout(()=>ctx.suspend(),500)}
+function stopLive(){if(!living)return;living=false;$('live').textContent='Play';nodes?.master.gain.setTargetAtTime(0,ctx.currentTime,.08);clearTimeout(quiet);quiet=setTimeout(()=>ctx.suspend(),500);mini()}
 async function liveBed(){
   if(!nodes||nodes.bed===state.bed)return; const mine=++bedJob,want=state.bed; let b=null;
   try{if(want!=='none')b=await bedBuffer(ctx,want)}catch{if(mine===bedJob)$('pnote').textContent='That background could not load.';return}
@@ -476,7 +502,7 @@ for(const s of['l','r']){
 }
 $('bl').oninput=()=>{state.bl=+$('bl').value;refresh()}; $('lock').onchange=()=>{state.lock=$('lock').checked;refresh()};
 const describe=m=>`${m.l.toFixed(1)} Hz left, ${m.r.toFixed(1)} Hz right`+(m.bed==='none'?'':', with '+m.bed)+'. Plays until you stop it.';
-$('screenoff').onclick=()=>{const m={...state};open({name:'Your mix',about:describe(m),c:'#4a2f27',mix:m,from:'power'});$('play').click()};
+$('screenoff').onclick=()=>{const m={...state};stop();open({name:'Your mix',about:describe(m),c:'#4a2f27',mix:m,from:'power'});$('play').click()};
 
 // ---------- saved mixes ----------
 const pairOk=x=>['loop',10,20,45].includes(x.minutes)&&x.mix.bed==='none'&&Number.isInteger(x.mix.l)&&Number.isInteger(x.mix.r); // a frequency from the first screen
@@ -566,7 +592,7 @@ $('keep').onclick=()=>{
 $('sharemix').onclick=()=>share([],[{name:$('mixname').value.trim()||`${state.l.toFixed(1)} / ${state.r.toFixed(1)} Hz mix`,mix:{...state}}],'pnote'); $('shareall').onclick=()=>share(favs,mixes); $('skip').onclick=()=>{offer(null);clearLink()};
 async function fromAddress(){
   if(!/^#fav=/.test(location.hash))return; await daneReady; const got=readLink(location.hash), busy=!!player.getAttribute('src')||living;
-  offer(got); if(!got){clearLink();$('mine').open=true;$('pastenote').hidden=false;$('pastenote').textContent=BADLINK} if(!busy){show('home');if(!got)$('mine').scrollIntoView()}else if(got)$('note').textContent='Shared favorites are waiting on the first screen.';
+  offer(got); if(!got){clearLink();$('mine').open=true;$('pastenote').hidden=false;$('pastenote').textContent=BADLINK} if(!busy||!$('home').hidden){show('home');if(!got)$('mine').scrollIntoView()}else if(got)$('note').textContent='Shared favorites are waiting on the first screen.';
 }
 const BADLINK='That link has no favorites this app can use. Copy the whole link and try again.';
 addEventListener('hashchange',fromAddress);
@@ -607,7 +633,7 @@ function snapshot(){
   const s={view}; if(view!=='session')return s;
   if(current.mix)s.mix={name:current.name,about:current.about,c:current.c,mix:current.mix,from:current.from,pair:current.pair}; else if(current.dane)s.dane=current.dane.id; else s.id=current.id;
   s.sound=picked?.id; s.band=band; s.strength=strength; s.minutes=minutes;
-  if(player.getAttribute('src')){s.at=ready?player.currentTime:0; s.playing=!ready||!player.paused} return s;
+  if(here()){s.at=ready?player.currentTime:0; s.playing=!ready||!player.paused} return s;
 }
 async function restore(s){
   if(!s?.view)return; await daneReady; if($('home').hidden)return; // they already moved on
