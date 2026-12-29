@@ -4,7 +4,8 @@
 
 **Just the music, all of Dane J's library: https://mqsack.github.io/feel-better-sounds/player/**
 
-Pick a frequency, press play and feel it: a different tone in each ear, and nothing else. Below that are
+Pick a frequency, press play and feel it: a different tone in each ear, over soft music. Drag the dot to blend
+the two and set the strength, or stack up to three frequencies. Drift moves through the beat ranges. Below are
 longer sessions with music and voice, a power mode for setting your own left and right frequencies, and a
 section of music by Dane J. Best on headphones.
 

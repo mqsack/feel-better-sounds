@@ -35,10 +35,15 @@ anything from the private repo except finished sounds.
   touches playback needs a test on a real iPhone with the screen locked.
 - **Test in a normal Safari tab.** In a private tab on iOS, all sound stops on lock, even a plain MP3
   (found 2026-12-22 with `locktest.html`).
-- **Frequencies come first on the home screen, and play tones only.** Music is an extra, never the default. Each
-  is one line in `FREQS`: name, left, right, color. Use whole numbers of hertz, because `pairFile` repeats one
+- **Frequencies come first on the home screen, with strong tones over quiet soft music.** Dane J's tracks are a
+  choice, never the default. Each frequency is one line in `FREQS`: name, left, right, color. Use whole numbers of hertz, because `pairFile` repeats one
   minute of sound. It makes the file on the phone; nothing is downloaded. The names are themes, not promises.
-- A saved frequency is a mix in `mixes-v1` with an extra `minutes`. That is what tells it apart from a power mode mix.
+- The mixer pad's `[sound to tones, gentler to stronger]` becomes loudness in `levels()`, which also stops
+  clipping. While dragging you hear Web Audio; on letting go, `pairFile` or `trackFile` makes a real file, because
+  only a file plays on a locked iPhone. Drift (`DRIFT`) must complete a whole number of waves in ten minutes.
+- `current` is the sound on screen and `live` the one you hear. Going back does not stop it: see `mini()`.
+- A saved frequency is a mix in `mixes-v1` with an extra `minutes`, and `pad`, `more`, `sound` or `move` if used
+  (cleaned by `extras`). `minutes` is what tells it apart from a power mode mix.
 - Each feeling in `FEELINGS` has three files, joined on the phone as start + loop x n + end. They are
   48 kHz, 128 kbit/s constant MP3 with no tags, 384 bytes per 24 ms frame, 150 s per period. Do not
   re-encode, trim or tag them: the joins will click. Regenerate them in the private repo.
